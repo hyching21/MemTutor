@@ -1,322 +1,203 @@
-> **Course project:** this copy of MemCoach adds input-dependent steering and a re-examination of the evaluation. Start with [README_PROJECT.md](README_PROJECT.md). Below is the authors' original README.
+# Input-dependent steering for MemCoach (course project)
 
-<div align="center">
-    
-<a href="https://laitifranz.github.io/MemCoach/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Project_Page-green" alt="Project Page"></a>
-<a href="https://arxiv.org/abs/2602.21877"><img alt="arXiv" src="https://img.shields.io/badge/arXiv_2602.21877-b31b1b?logo=arxiv&logoColor=white"></a>
-<a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/-Python_3.12-blue?logo=python&logoColor=white"></a>
-<a href="https://pytorch.org/get-started/locally/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch_2.9-ee4c2c?logo=pytorch&logoColor=white"></a>
-<a href="https://github.com/huggingface/transformers"><img alt="transformers" src="https://img.shields.io/badge/transformers 4.57-FFBE00?logo=huggingface&logoColor=white&"></a>
-<img alt="CVPR 2026" src="https://img.shields.io/badge/CVPR_2026-2563eb?style=flat&logo=ieee&logoColor=white">
+This repository is a copy of [laitifranz/MemCoach](https://github.com/laitifranz/MemCoach) (CVPR 2026) plus our own work.
+MemCoach adds one fixed steering vector to InternVL3.5-8B so that it suggests how to make a photo more memorable.
+We let the steering **depend on the photo**, without training the language model, and check how reliable the evaluation is.
 
-<div align="center">
-    <a href=#setup>Setup</a>
-    •
-    <a href=#pipeline>Pipeline</a>
-    •
-    <a href=#interactive-demo >Interactive Demo</a>
-    •
-    <a href=#reproducing-paper-results >Results</a>
-    •
-    <a href=#citation >Citation</a>
-</div>
+Our code is all in [`src/analysis/steering_direction/`](src/analysis/steering_direction). The authors' code is unchanged.
 
-</div>
+## Idea in short
 
----
+1. The paper's vector pushes most suggestions towards posing ("face the camera").
+2. We found a direction `u` (posing <-> other advice) at layer 12 and add it to the paper's vector:
+   `v_beta = v_paper + beta * |v_paper| * u`. `beta > 0` gives more posing advice, `beta < 0` more about objects, background, light.
+3. A small ridge regression on the photo's activations predicts which kind of advice the photo needs and picks `beta`.
 
-<div align="center">
+| Group | Meaning |
+|---|---|
+| `paper_beta0` | the paper's method (`beta = 0`), our baseline |
+| `orig_fixed_m0p5` / `dorth_fixed_m0p3` | the same `beta` for every photo (-0.5 / -0.3) |
+| `orig_per_image` / `dorth_per_image` | one of two `beta` values chosen per photo (+0.5 or -0.5 / +0.5 or -0.3) |
+| `orig_per_image_cont` | one of three `beta` values chosen per photo (-0.5, 0, +0.5) |
+| `flux_empty` | no suggestion given to FLUX, the lower reference |
 
-<h1>How to Take a Memorable Picture?<br>Empowering Users with Actionable Feedback</h1>
+`orig` uses `u` as it is; `dorth` removes the part of `u` that overlaps with the paper's vector.
 
-[Francesco Laiti](https://laitifranz.github.io/), [Davide Talon](https://davidetalon.github.io/), [Jacopo Staiano](https://www.staiano.net/), [Elisa Ricci](https://eliricci.eu/)
+## Main results (310 test photos)
 
-<img src="docs/static/images/paper/teaser.webp" alt="Teaser" width="50%">
+IR = share of photos whose predicted memorability rises after the edit. RM = mean relative change.
 
-</div>
+| Group | IR | RM | RM with ResMem | Posing share | Repeated clauses |
+|---|---|---|---|---|---|
+| `paper_beta0` | 77.4% | +6.93% | +4.55% | .87 | .213 |
+| `orig_fixed_m0p5` | 72.9% | +6.96% | +3.72% | .26 | .114 |
+| `dorth_fixed_m0p3` | 78.1% | +7.55% | +4.45% | .54 | .193 |
+| `orig_per_image` | 75.8% | +6.86% | +3.57% | .57 | .103 |
+| `dorth_per_image` | 77.7% | +6.70% | +4.49% | .71 | .195 |
+| `orig_per_image_cont` | 74.5% | +7.42% | +4.12% | .43 | .075 |
+| `flux_empty` | 66.5% | +3.82% | +1.68% | - | - |
 
+- Suggestions are more varied, but **memorability is not significantly better than the paper's method**.
+  With ResMem, `orig_per_image` is slightly worse (-0.98, 95% CI [-1.99, -0.02]).
+- Only cropping the original to a square, without FLUX, already gives RM +3.91%.
+- FLUX carries out about 55% of posing clauses but only 28% of semantic ones (judged by InternVL; 82% agreement with one human on 57 clauses).
+- The two memorability predictors agree only weakly (r = 0.29 on the original photos).
 
-## Updates
+## Folders
 
-- **[Jun 17, 2026]** Demos are live!
-- **[Mar 02, 2026]** MemCoach is live!
-- **[Feb 28, 2026]** MemBench is live!
-- **[Feb 26, 2026]** Arxiv paper is live!
+| Path | Content |
+|---|---|
+| `src/analysis/steering_direction/` | **our code** (table below) |
+| `src/pipelines/`, `src/models/`, `src/utils/`, `config/`, `scripts/`, `web/` | the authors' code |
+| `ckpt/memcoach/`, `ckpt/target_predictor/` | the paper's steering vector and memorability predictor |
+| `dataset/` | MemBench photos (download, not in git) |
+| `experiments/steering_direction/` | direction analysis, steering vectors, suggestion labels (`llm_eval/`) |
+| `experiments/steering_slider/<run>/` | suggestions generated with each vector |
+| `experiments/steering_eval/` | all evaluation results; every subfolder has a `report.txt` |
+| `experiments/ppr10k_data_student/` | suggestions of the model without steering |
 
+Inside `experiments/steering_direction/` (finding the direction and building the vectors):
+
+| Path | Content |
+|---|---|
+| `analysis_paired_acts_.../` | is the teacher-student difference one direction or several: `report.txt`; `_paper2` / `_paper4` = the same analysis with 2 / 4 suggestion categories; `overview.png` and per-photo tables in the subfolders |
+| `layer_check.txt`, `.json` | comparison of layers 8, 12, 16, 20 |
+| `slider/` | the `orig` direction: `axis.pt` (the direction `u`), `vectors/` (one steering vector per `beta`, plus random controls), `manifest.json` (list of runs) |
+| `slider_dorth/`, `slider_torth/` | the same for the `dorth` and `torth` directions |
+| `slider/slider_report.txt`, `slider.png`, `slider_examples.txt` | effect of `beta` on the kind of advice, with examples |
+| `slider/per_image_beta*.txt` | offline test of choosing `beta` per photo; `_llm` = Gemma labels (the version we report), `_dorth` = `dorth` direction, `_no-1...` = without the listed `beta` values |
+| `slider_compare/` | `orig`, `dorth`, `torth` and random directions in one table |
+| `llm_eval/` | `items.json` (suggestions to label), `llm_labels.json` (Gemma labels), `llm_report.txt` (summary), `human_*` and `agreement.txt` (human check) |
+| `paired_acts_*.pt` | activations (**not in git**) |
+
+Inside `experiments/steering_slider/` (generated suggestions, one folder per vector). The name is `<direction>_<beta>`, where `m` = minus, `p` = plus and `0p5` = 0.5, so `beta_m0p5` is the `orig` direction with `beta = -0.5`:
+
+| Folder | Direction |
+|---|---|
+| `beta_0` | none, the paper's vector |
+| `beta_*` | `orig` |
+| `dorth_*` | `dorth`: `orig` without the part that overlaps with the paper's vector |
+| `torth_*` | like `dorth`, but computed from the teacher activations only (tried, not used in the final groups) |
+| `rand_*` | random direction of the same size, as a control |
+
+In each one, `ppr10k/InternVL3_5-8B-HF/inference_prompt/dataset.jsonl` has one suggestion per photo (field `actions`) and `metadata.json` has the settings.
+
+Inside `experiments/steering_eval/`:
+
+| Path | Content |
+|---|---|
+| `report.txt` | main IR / RM table |
+| `index.csv` | which edited image belongs to which photo, group and suggestion |
+| `<group>/dataset.jsonl` | the suggestions of each group |
+| `edits/`, `edits_aspect/` | FLUX images (**images not in git**), scores; `edits_aspect` keeps the photo's aspect ratio (100 photos) |
+| `compare/` | original next to all edits, one sheet per photo (**not in git**) |
+| `perplexity/`, `template/` | fluency; repeated suggestions |
+| `follow/` | did FLUX follow the suggestion, and the human check (`audit/`) |
+| `crop_baseline/`, `resmem/`, `preserve/`, `aesthetic/` | crop only; second predictor; similarity to the original; aesthetics |
+
+## Scripts
+
+In order of use. Each file starts with a description and its usage.
+
+| Script | What it does | GPU |
+|---|---|---|
+| `extract_paired_activations.py` | activations for teacher and student suggestions on the same photo | yes |
+| `analyze_directions.py`, `interpret_residuals.py`, `layer_check.py` | is there more than one direction, what does it mean, which layer | no |
+| `build_slider_vectors.py` | builds the steering vectors for each `beta` | no |
+| `run_slider.sh` | generates suggestions with each vector | yes |
+| `analyze_slider.py` | did `beta` change the kind of advice | no |
+| `llm_label.py`, `llm_report.py`, `llm_agreement.py` | label the suggestions with Gemma 3, summary, human check | first one |
+| `per_image_beta.py` | offline test of choosing `beta` per photo | no |
+| `assemble_groups.py` | writes the `dataset.jsonl` of the groups | no |
+| `run_edit_eval.sh`, `edit_eval.py` | edits the photos with FLUX and scores them | yes |
+| `edit_report.py`, `edit_index.py` | IR / RM table; `index.csv` and `compare/` sheets | no |
+| `ppl_eval.py`, `template_eval.py` | perplexity; repeated suggestions | first one |
+| `follow_eval.py`, `follow_vs_mem.py` | did FLUX follow the suggestion; effect on memorability | first one |
+| `follow_audit_make.py`, `follow_audit_agreement.py` | sheets for the human check; agreement | no |
+| `crop_baseline.py`, `resmem_eval.py`, `preserve_eval.py` | extra evaluations (run `preserve_eval.py` before `aesthetic_eval.py`) | yes |
+| `aesthetic_eval.py`, `category_vs_memorability.py` | aesthetics; kind of advice vs memorability | no |
+| `hf_cache.py`, `git_add_project.sh` | helper for the model cache; stages the files for GitHub | no |
 
 ## Setup
-### 1. Install dependencies
+
+Python 3.12, Linux, NVIDIA GPU (we used 24 GB cards). Run everything from the project folder.
 
 ```bash
-# clone project
-git clone https://github.com/laitifranz/MemCoach
-cd MemCoach
-
-# (recommended) use uv to set up the python version
-# and to install the required dependencies
-curl -LsSf https://astral.sh/uv/install.sh | sh
-# --frozen ensures uv.lock is respected strictly and not modified,
-# guaranteeing you get the exact same environment as intended
 uv sync --frozen
-
-# (alternative) use pip to install the required dependencies
-python3.12 -m venv .venv
-source .venv/bin/activate
-pip install -e .
+uv pip install matplotlib
 ```
 
-> [!NOTE] 
-For those who are not familiar with uv, `uv run` is a command that activate at runtime the virtual environment while running the command.
+Photos (needed by everything that opens an image):
 
-#### CUDA 13 / newer GPUs
-
-The default lockfile targets the standard PyTorch wheels for maximum compatibility. If your machine requires CUDA 13 (e.g. newer NVIDIA driver/GPU stacks), you can install the cu130 builds of PyTorch and a prebuilt flash-attn wheel instead, without modifying the project files:
-
-```bash
-uv pip install -U torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu130
-uv pip install https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.9.0/flash_attn-2.8.3+cu130torch2.9-cp312-cp312-linux_x86_64.whl
-```
-Check out this awesome page [mjunya.com/flash-attention-prebuild-wheels](https://mjunya.com/flash-attention-prebuild-wheels/) for pre-built flash attn wheels.
-
-Note that after running these commands, `uv sync` or `uv run` would restore the locked versions; **activate** instead the virtual environment and run python normally to use the new versions, or use `bash scripts/schedule_python.sh`.
-
-
-### 2. (Optional) Setup environment variables
-> You can skip this step if you are not using OpenRouter API or if you are using the default paths.
-
-```bash
-# copy .env.example to .env
-cp .env.example .env
-
-# edit .env file
-vim .env
-```
-
-### 3. Download the dataset MemBench
-
-[MemBench](https://huggingface.co/datasets/laitifranz/MemBench) is a benchmark dataset, hosted on HuggingFace, introduced alongside MemCoach.
 ```bash
 uv run hf download --repo-type dataset laitifranz/MemBench --local-dir dataset/
-unzip dataset/images.zip -d dataset/ && mv dataset/images dataset/ppr10k # rename the folder to ppr10k
+unzip dataset/images.zip -d dataset/ && mv dataset/images dataset/ppr10k
 ```
 
+FLUX.1-Kontext-dev and Gemma 3 are gated: accept their terms on Hugging Face, then run `uv run hf auth login`.
 
-## Pipeline
+Only for `aesthetic_eval.py`:
 
-### General information
-> [!IMPORTANT]
-Launch the scripts from the project root directory.
-
-> [!TIP]
->The repository keeps a portable Python wrapper to activate the virtual environment and set the `PYTHONPATH` to the project root:
->```bash
->bash scripts/schedule_python.sh <PATH_TO_PYTHON_SCRIPT> <ARGUMENTS_FOR_THE_SCRIPT>
->```
->You can also use the following command with `uv` to run the script:
->```bash
->PYTHONPATH=$(pwd) uv run <PATH_TO_PYTHON_SCRIPT> <ARGUMENTS_FOR_THE_SCRIPT>
->```
-
-> [!TIP]
-The `scripts` directory contains various utility scripts for job scheduling on SLURM clusters. Use `bash scripts/schedule_sbatch.sh -h` to get more information. Take a look at the examples in the `scripts/slurm_configs` directory to see how to setup a SLURM environment.
-
----
-
-### Preliminary Stage - Memorability scores generation
-
-Generate the memorability scores with our target predictor model.
 ```bash
+mkdir -p ckpt/aesthetic && curl -L -o "ckpt/aesthetic/sac+logos+ava1-l14-linearMSE.pth" "https://github.com/christophschuhmann/improved-aesthetic-predictor/raw/main/sac%2Blogos%2Bava1-l14-linearMSE.pth"
+```
+
+Only for `resmem_eval.py` (about 490 MB):
+
+```bash
+mkdir -p ckpt/resmem && curl -L -o resmem.zip "https://files.pythonhosted.org/packages/03/2d/4f163c5ff98d1557191ff3d09d2ca843f7b9a75d8939a7cbb14670d2a4ac/resmem-1.1.6-py3-none-any.whl" && unzip resmem.zip "resmem/*" -d ckpt/resmem && rm resmem.zip
+```
+
+## How to run
+
+**Just read the results:** open the `report.txt` files. Nothing to install.
+
+**Recompute tables without photos or GPU** (the inputs are in git):
+
+```bash
+bash scripts/schedule_python.sh src/analysis/steering_direction/follow_vs_mem.py
+bash scripts/schedule_python.sh src/analysis/steering_direction/follow_audit_agreement.py
+bash scripts/schedule_python.sh src/analysis/steering_direction/category_vs_memorability.py
+bash scripts/schedule_python.sh src/analysis/steering_direction/llm_report.py
+```
+
+**Make the FLUX images again** (GPU ids as in `nvidia-smi`; each card needs about 22 GB free). It can be stopped and started again.
+
+```bash
+bash src/analysis/steering_direction/run_edit_eval.sh "0 1"
+bash scripts/schedule_python.sh src/analysis/steering_direction/edit_report.py
+bash scripts/schedule_python.sh src/analysis/steering_direction/edit_index.py
+```
+
+**From the beginning** (activations -> vectors -> photo scores -> suggestions -> labels -> groups):
+
+```bash
+bash scripts/schedule_python.sh src/analysis/steering_direction/extract_paired_activations.py --layers 8,12,16,20
+bash scripts/schedule_python.sh src/analysis/steering_direction/build_slider_vectors.py
+bash scripts/schedule_python.sh src/analysis/steering_direction/build_slider_vectors.py --orthogonalize=True --prefix=dorth --betas="-0.3,0,0.5" --random_betas="" --reuse_baseline=steering_slider/beta_0 --out_dir=experiments/steering_direction/slider_dorth
 bash scripts/schedule_python.sh src/pipelines/membench_gen/generate_target_scores.py --mlp_checkpoint_path "ckpt/target_predictor/memorability/ours/model_weights.pth"
+bash src/analysis/steering_direction/run_slider.sh "0 1"
+MANIFEST=experiments/steering_direction/slider_dorth/manifest.json bash src/analysis/steering_direction/run_slider.sh "0 1"
+bash scripts/schedule_python.sh src/analysis/steering_direction/llm_label.py
+bash scripts/schedule_python.sh src/analysis/steering_direction/assemble_groups.py
 ```
 
----
+These commands overwrite the results that are in git. `flux_empty/dataset.jsonl` is not made by `assemble_groups.py`; keep the one in git.
 
-### Stage A - Contrastive generation
-> [!TIP] 
-If you run the scripts on a SLURM environment cluster, you can parallelize the generation by using SLURM array argument. 
+## Not in git
 
-> [!NOTE]
-The model settings provided in the config files are for the [InternVL3.5-8B](https://huggingface.co/OpenGVLab/InternVL3_5-8B-HF) model. You can change the model settings by editing the config files.
-
-#### A1. Teacher generation (MemBench-style generation)
-
-```bash
-bash scripts/schedule_python.sh src/pipelines/membench_gen/constr_data_gen/runner.py --config_path config/data_generation/teacher/internvl3_5_8B.yaml
-```
-
-#### A2. Student generation (Zero-shot generation)
-
-```bash
-bash scripts/schedule_python.sh src/pipelines/zero_shot/runner.py --config_path config/data_generation/student/internvl3_5_8B.yaml
-```
-
----
-
-### Stage B - Steering vector extraction
-#### B1. Positive activation extraction
-
-```bash
-bash scripts/schedule_python.sh src/pipelines/method/training.py --config_path config/method_steering/training/internvl3_5_8B_positive.yaml
-```
-
-#### B2. Negative activation extraction
-
-```bash
-bash scripts/schedule_python.sh src/pipelines/method/training.py --config_path config/method_steering/training/internvl3_5_8B_negative.yaml
-```
-
-> [!NOTE]
-We provide the pre-built steering vectors for the [InternVL3.5-8B](https://huggingface.co/OpenGVLab/InternVL3_5-8B-HF) model used for the paper experiments in the [ckpt/memcoach](ckpt/memcoach) directory. You can use them to skip the activation extraction stage.
-
----
-
-### Stage C - MemCoach inference
-
-Run inference using the exact activation files produced in Stage B:
-
-```bash
-bash scripts/schedule_python.sh src/pipelines/method/inference.py # add --config-name config_paper to use our steering pre-built vectors
-```
-> [!TIP]
-> By default, Hydra will use the `config/method_steering/inference/config.yaml` file pointing to `config/method_steering/inference/internvl3_5_8B.yaml`. You can override the key dicts in the config file by passing them as arguments to the script, e.g.:
-> ```bash
->bash scripts/schedule_python.sh src/pipelines/method/inference.py activation_settings.coeff=55 activation_settings.target_layer=12 runtime.include_datetime=true
->```
-
----
-
-### Run the editing evaluation pipeline
-
-Based on the editing evaluation you want to perform, you can choose the appropriate config file. We provide config files for the flux baseline, teacher oracle, zero-shot, and MemCoach editing evaluation.
-
-- For the MemCoach evaluation:
-```bash
-bash scripts/schedule_python.sh src/pipelines/evaluation/editing/runner.py --config_path config/evaluation/editing/memcoach.yaml
-```
-
----
-
-### Run the analysis pipeline
-
-```bash
-bash scripts/schedule_python.sh src/analysis/editing_metrics.py --root experiments/evaluation/editing --run-scope latest
-```
-
-## Interactive Demo
-
-We provide two interactive demos to test out MemCoach in real time:
-
-| Demo | What it does | Entry point |
+| What | Size | How to get it |
 |---|---|---|
-| **Demo 1 — Live Camera Coach** | Capture a photo from your mobile device and receive a memorability score plus actionable feedback in real time | `src/api/camera_app.py` |
-| **Demo 2 — Before/After Studio** | Upload a photo; MemCoach scores it, generates feedback, automatically applies the edit with FLUX.2-klein, re-scores the result, and ranks your improvement on a live leaderboard | `src/api/studio_app.py` |
+| MemBench photos | 15 GB | download, see Setup |
+| FLUX images (`edits/`, `edits_aspect/`) and `compare/` sheets | 2.4 GB | ask the team, or run the FLUX step |
+| activations `paired_acts_*.pt` | 1.6 GB | `extract_paired_activations.py` |
+| image embeddings `preserve/emb.npz` | 15 MB | `preserve_eval.py` |
+| `experiments/target_predictor/`: memorability scores of the original photos, needed by `run_slider.sh` | 13 MB | `generate_target_scores.py`, see above |
+| `experiments/steering_repro/`: three reruns of `beta = 0` that check reproducibility, not used by any script | 1 MB | not needed |
+| ResMem and aesthetic weights | 500 MB | see Setup |
 
-### Demo 1 — Live Camera Coach
+MemBench is licensed CC BY-NC-ND 4.0, so please do not publish the photos or edited versions of them.
 
-Capture images directly from your mobile device through a FastAPI backend exposed via ngrok. You take a picture from your phone and MemCoach returns a memorability score and actionable feedback to improve your shot.
+## Credits
 
-> [!NOTE]
-> - Since the camera access on mobile devices requires a secure context, we need to use a proxy to forward the requests to the FastAPI server via HTTPS. We use ngrok for this purpose
-> - API requests are logged in the `outputs/api_requests` directory. Check [web/camera/README.md](web/camera/README.md) for more information
->- The default steering settings loaded in the MemCoach API are configured in the `config/method_steering/inference/internvl3_5_8B_paper.yaml` file.
-
-#### 1. Open two terminals:
-
-##### 1.1 Get an ngrok authtoken and install ngrok:
-```bash
-NGROK_AUTHTOKEN=<your_token_here> uvx ngrok http 8000
-```
-
-Save the ngrok forward URL for later use.
-
-##### 1.2 Start the FastAPI server:
-
-```bash
-bash scripts/schedule_python.sh -m uvicorn src.api.camera_app:app --host 0.0.0.0 --port 8000
-```
-
-#### 2. Connect to the ngrok tunnel from your mobile device via browser:
-```bash
-https://<your_ngrok_subdomain>.ngrok-free.dev/camera/
-```
-
-#### 3. Enjoy! :tada:
-
-### Demo 2 — Before/After Studio
-
-Upload or capture a photo and let MemCoach do the full makeover: the server scores the memorability of your image, generates actionable feedback, applies the suggested edit automatically with [FLUX.2-klein](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B), and re-scores the edited result. You get the before/after images side by side, both memorability scores, and a live leaderboard ranking the best improvements across all participants.
-
-#### 1. Start the FastAPI server:
-
-```bash
-bash scripts/schedule_python.sh -m uvicorn src.api.studio_app:app --host 0.0.0.0 --port 8020
-```
-
-#### 2. Open the web UI in a browser:
-
-```bash
-https://<your_ngrok_subdomain>.ngrok-free.dev/studio/
-```
-
-#### 3. Enjoy! :tada:
-
-> [!NOTE]
-> - Demo settings (FLUX model, memorability checkpoint, steering config) are configured in the `config/api/studio_server.yaml` file
-> - All three models (memorability predictor, feedback VLM, FLUX.2-klein) are loaded at startup, so the first launch may take a while (model weights are downloaded on first use) and requires a GPU with significant memory
-> - Each request is logged in the `outputs/studio_requests` directory (source image, edited image, and metadata), and leaderboard entries are stored in `outputs/studio_leaderboard.db`
-
-
-## Reproducing Paper Results
-
-For transparency and reproducibility, we provide [our evaluation artifacts](https://huggingface.co/datasets/laitifranz/MemBench-InternVL3.5-Eval) for MemCoach on InternVL3.5-8B model. We report the IR and RM metrics.
-
-**Option A — Compact download (recommended):** A single zip archive containing all 4 experiment folders is available to avoid hitting the Hugging Face rate limit:
-
-```bash
-uv run hf download --repo-type dataset laitifranz/MemBench-InternVL3.5-Eval MemBench-InternVL3.5-Eval-Artifacts.zip --local-dir artifacts/
-unzip artifacts/MemBench-InternVL3.5-Eval-Artifacts.zip -d artifacts/hf_internvl3_5_8B_eval
-```
-
-**Option B — Full dataset download (for individual downloads):**
-
-```bash
-HF_XET_HIGH_PERFORMANCE=1 uv run hf download --repo-type dataset laitifranz/MemBench-InternVL3.5-Eval --include "teacher_oracle/*" --local-dir artifacts/hf_internvl3_5_8B_eval
-```
-> [!NOTE]
-You may need to resume the download if you hit the Hugging Face rate limit.
-
-Then run the analysis pipeline:
-```bash
-bash scripts/schedule_python.sh src/analysis/editing_metrics.py --root artifacts/hf_internvl3_5_8B_eval --run-scope latest
-```
-
-## Maintenance
-
-```bash
-make setup-pre-commit # one-time setup: install pre-commit globally with uv + install git hooks + autoupdate
-make check # run pre-commit hooks (format + lint via ruff + security checks via gitleaks)
-make clean-logs # clean logs
-make run-tests # run tests via pytest
-```
-
-## Citation
-
-If you find this work useful to your research, please consider citing as:
-
-```bibtex
-@inproceedings{laiti2026memcoach,
-  title={How to Take a Memorable Picture? Empowering Users with Actionable Feedback},
-  author={Laiti, Francesco and Talon, Davide and Staiano, Jacopo and Ricci, Elisa},
-  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  year={2026}
-}
-```
-
-## Acknowledgments
-Thanks to these great repositories: [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines) to make structured output easy with LLMs, [google/python-fire](https://github.com/google/python-fire) to make CLI management easy, [PPR10K](https://github.com/csjliang/PPR10K) for the PPR10M dataset, and [web-haptics](https://github.com/lochie/web-haptics) for the experimental haptic feedback solution in the web demo.
-
-The needs of this project led to a contribution back to the community: [PR #1728](https://github.com/dottxt-ai/outlines/pull/1728) was merged into `dottxt-ai/outlines`, improving the handling of multimodal chat inputs for Transformers models.
-
-
-## Disclaimers
-Since this project relies a lot on automatic generation of data, the generated feedback can be different due to the stochastic nature of models. We tried to make the pipeline as reproducible as possible, but there might be some variations in the generated feedback using your machine and virtual env setup. See [Reproducing Paper Results](#reproducing-paper-results) for more information.
+Method, data and base code: Laiti et al., *How to Take a Memorable Picture? Empowering Users with Actionable Feedback*, CVPR 2026. Code licence: see [LICENSE](LICENSE).
