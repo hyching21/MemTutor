@@ -1,4 +1,4 @@
-# Input-dependent steering for MemCoach (course project)
+# Input-dependent steering for MemCoach
 
 This repository is a copy of [laitifranz/MemCoach](https://github.com/laitifranz/MemCoach) (CVPR 2026) plus our own work.
 MemCoach adds one fixed steering vector to InternVL3.5-8B so that it suggests how to make a photo more memorable.
