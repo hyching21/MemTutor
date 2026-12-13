@@ -1,0 +1,157 @@
+=== mean_response/12  (train 1253) ===
+residual variance = teacher 0.70 + student 0.42 + cross-term -0.12
+
+--- PC1: 12.0% of residual variance; teacher-side share of its spread 53% ---
+  covariates (Spearman): frac_pose_expression +0.52, frac_add_replace_object -0.35, frac_background_scene -0.26, n_student_actions +0.24, frac_remove_object -0.22, frac_interaction -0.19
+  (+) teacher words: ['raise', 'head', 'shift', 'rest', 'gaze', 'left', 'hand', 'leg', 'body', 'weight', 'tilt', 'arm']
+  (-) teacher words: ['background', 'change', 'replace', 'setting', 'introduce', 'modify', 'scene', 'individuals', 'standing', 'remove', 'attire', 'suit']
+  (+) student words: ['dynamic', 'pose', 'lighting', 'include', 'angle', 'depth', 'reposition', 'modify', 'interest', 'introduce', 'background', 'outfit']
+  (-) student words: ['increase', 'sharpen', 'image', 'bring', 'saturation', 'vignette', 'focus', 'brightness', 'center', 'colors', 'contrast', 'out']
+  [+] 684/684_3.jpg score=+17.5
+       T: ['Adjust the position of the person to face more forward, ensuring the head is centered and ', 'Raise the right hand to hold the scarf, bringing it closer to the face.', 'Shift the left leg slightly forward and adjust the foot position to rest more naturally on']
+       S: ["Add a unique accessory to the child's outfit", "Introduce a playful prop or toy in the child's hands", 'Adjust the lighting to create a more dynamic and engaging atmosphere']
+  [+] 1565/1565_10.jpg score=+17.1
+       T: ['Shift the weight to one leg, lifting the other foot slightly off the ground.', 'Raise one arm outward and bend the elbow, letting the hand hang loosely.', 'Tilt the head slightly to the side, maintaining a neutral facial expression.']
+       S: ['Adjust the lighting to create a more dramatic effect', 'Add a prop or accessory to enhance the composition', 'Change the angle or perspective for a different view']
+  [+] 1357/1357_1.jpg score=+16.6
+       T: ['Raise the left hand to shoulder height with fingers slightly spread', 'Lower the right hand to rest on the hip', 'Adjust the head to face slightly more forward']
+       S: ['Adjust lighting to enhance facial features', 'Add more contrast to the background', 'Include additional props or elements in the scene']
+  [+] 640/640_0.jpg score=+16.4
+       T: ['Adjust the head to face slightly more towards the camera.', 'Shift the body weight to one side to create a more dynamic pose.', 'Raise the left arm and bend it at the elbow, placing the hand on the hip.']
+       S: ['Add a unique accessory to create a focal point', 'Incorporate a dynamic pose to convey emotion or action', 'Introduce a contrasting background to enhance visual interest']
+  [-] 1517/1517_4.jpg score=-10.9
+       T: ['Change the indoor setting to an outdoor environment with lush greenery and trees.', 'Replace the indoor furniture and objects with natural elements like leaves and flowers.', 'Adjust the lighting to create a brighter and more natural ambiance.']
+       S: ['Increase contrast to highlight details', 'Adjust lighting to reduce shadows', 'Sharpen the image for clarity']
+  [-] 1150/1150_2.jpg score=-10.6
+       T: ['Replace the red apples with a large sunflower held by the person.', "Change the person's clothing from a casual outfit to a white lace dress.", 'Adjust the lighting to create a softer, more diffused effect, suggesting a different time ']
+       S: ['Enhance the contrast to make the colors pop', 'Sharpen the image slightly for more detail', 'Adjust the exposure to balance the highlights and shadows']
+  [-] 1302/1302_3.jpg score=-10.1
+       T: ['Replace the floral headpiece with a dense arrangement of green leaves and red berries.', 'Introduce a second person into the scene, positioned closely to the first person.', 'Adjust the facial expressions to reflect a joyful and affectionate interaction between the']
+       S: ['Enhance the contrast to make the colors pop', 'Sharpen the image slightly for more detail', 'Adjust the saturation to bring out the greens and purples']
+  [-] 1562/1562_3.jpg score=-10.1
+       T: ['Replace the rocky path with a rocky shoreline', 'Change the attire of the individuals to formal wedding attire', 'Introduce a large driftwood sculpture behind the individuals']
+       S: ['Adjust the composition to center the subjects', 'Increase the contrast to enhance details', 'Sharpen the image for clarity']
+
+--- PC2: 9.8% of residual variance; teacher-side share of its spread 54% ---
+  covariates (Spearman): frac_pose_expression +0.52, frac_remove_object -0.30, n_student_actions -0.29, frac_add_replace_object -0.24, frac_lighting_color -0.20, frac_background_scene -0.10
+  (+) teacher words: ['shift', 'gaze', 'head', 'raise', 'rest', 'left', 'hand', 'position', 'arm', 'right', 'forward', 'tilt']
+  (-) teacher words: ['remove', 'crop', 'image', 'white', 'background', 'replace', 'removing', 'upper', 'scene', 'change', 'attire', 'introduce']
+  (+) student words: ['saturation', 'sharpen', 'vignette', 'increase', 'image', 'draw', 'against', 'detail', 'out', 'focus', 'stand', 'colors']
+  (-) student words: ['reposition', 'dynamic', 'angle', 'depth', 'pose', 'composition', 'include', 'engaging', 'lighting', 'camera', 'capture', 'context']
+  [+] 932/932_0.jpg score=+11.6
+       T: ['Adjust the position of the left arm to rest on the hip', 'Raise the right hand to adjust the hat', 'Shift the weight slightly to the left leg']
+       S: ['Enhance the contrast to make the subject stand out more against the background', "Sharpen the image slightly to bring out more details in the subject's clothing and face", 'Adjust the color balance to make the greens in the background more vibrant']
+  [+] 279/279_2.jpg score=+11.3
+       T: ['Adjust the position of the head to face slightly more to the side.', 'Shift the gaze to look away from the camera.', 'Move the right hand from the waist to rest on the hip.']
+       S: ['Enhance the contrast to make the colors pop', 'Sharpen the image slightly for more detail', 'Adjust the saturation to make the colors more vibrant']
+  [+] 70/70_1.jpg score=+10.4
+       T: ['Raise the right hand to the face, positioning the fingers near the cheek', 'Adjust the left hand to rest on the chest area', 'Tilt the head slightly to the left for a more engaging expression']
+       S: ['Enhance the contrast to make the details in the attire stand out more', 'Adjust the lighting to reduce shadows on the face', 'Sharpen the image slightly to increase clarity']
+  [+] 489/489_0.jpg score=+10.3
+       T: ['Lower the raised leg to a standing position', 'Bring the arms down to the sides', 'Adjust the posture to a more relaxed stance']
+       S: ['Enhance the contrast to make the subject stand out more against the background.', "Adjust the saturation to bring out the colors in the subject's outfit and the sky.", "Sharpen the image slightly to increase detail in the subject's features and the background"]
+  [-] 1126/1126_0.jpg score=-12.6
+       T: ['Remove the person sitting against the wall and the cactus beside them.', 'Remove the person sitting on the floor and the flowers beside them.', 'Add two people standing on the edge of the pool, holding glasses.']
+       S: ['Adjust the lighting to create a softer, more diffused effect', 'Reposition the subjects to create a more dynamic composition', 'Add more depth by including additional elements in the background']
+  [-] 218/218_1.jpg score=-11.4
+       T: ['Replace the ripped jeans with white Calvin Klein underwear', 'Add a tattoo on the left arm', 'Add a tattoo on the left thigh']
+       S: ['Adjust lighting to enhance facial features', 'Add a subtle background texture to create depth', 'Include a distinctive accessory to add interest']
+  [-] 807/807_3.jpg score=-11.2
+       T: ['Crop the image to focus on the upper body, removing the lower part of the dress and the ha', 'Adjust the angle to capture a more side-profile view, emphasizing the facial features and ', 'Increase the brightness and contrast slightly to enhance the details in the hair and facia']
+       S: ['Adjust the lighting to create a softer, more diffused effect', 'Reposition the subject to face slightly more towards the camera', 'Enhance the contrast to bring out the details in the dress']
+  [-] 501/501_2.jpg score=-10.9
+       T: ['Replace the graphic t-shirt with a black dress featuring lace details and a floral pattern', 'Swap the red leather gloves for white ruffled cuffs on the sleeves.', 'Exchange the red tote bag for a small red handbag with a white design.']
+       S: ['Add dynamic lighting to create depth and interest', 'Introduce a unique background element to add context', "Adjust the subject's pose for a more engaging stance"]
+
+--- PC3: 7.3% of residual variance; teacher-side share of its spread 90% ---
+  covariates (Spearman): frac_camera_composition -0.53, frac_lighting_color -0.48, frac_add_replace_object +0.28, teacher_resp_tokens -0.22, frac_remove_object +0.21, frac_pose_expression +0.20
+  (+) teacher words: ['replace', 'white', 'black', 'change', 'wearing', 'sitting', 'remove', 'standing', 'shirt', 'introduce', 'place', 'suit']
+  (-) teacher words: ['focus', 'angle', 'lighting', 'image', 'crop', 'enhance', 'upper', 'removing', 'subject', 'face', 'reposition', 'effect']
+  (+) student words: ['dynamic', 'context', 'additional', 'composition', 'balanced', 'softer', 'angle', 'diffused', 'depth', 'background', 'lighting', 'clothing']
+  (-) student words: ['sharpen', 'exposure', 'sky', 'unique', 'increase', 'reveal', 'dress', 'foreground', 'vignette', 'framing', 'leaves', 'between']
+  [+] 1126/1126_0.jpg score=+10.4
+       T: ['Remove the person sitting against the wall and the cactus beside them.', 'Remove the person sitting on the floor and the flowers beside them.', 'Add two people standing on the edge of the pool, holding glasses.']
+       S: ['Adjust the lighting to create a softer, more diffused effect', 'Reposition the subjects to create a more dynamic composition', 'Add more depth by including additional elements in the background']
+  [+] 1075/1075_5.jpg score=+9.9
+       T: ['Stand up from the bench', 'Adjust hair with hand', 'Put on sunglasses']
+       S: ["Adjust the subject's pose to create a more dynamic angle", 'Enhance the lighting to add warmth and contrast', 'Add a pop of color to the outfit for visual interest']
+  [+] 271/271_1.jpg score=+9.6
+       T: ['Introduce a man wearing a blue shirt and orange shorts standing next to the woman on the s', 'Introduce a young boy wearing a blue Superman shirt and blue shorts standing in front of t', 'Have the man lean in to kiss the woman on the cheek.']
+       S: ['Adjust the lighting to reduce harsh shadows and enhance details', 'Reposition the subject to a more central and prominent location', 'Increase the contrast to make the image more visually striking']
+  [+] 634/634_3.jpg score=+9.5
+       T: ['Stand up from the floor', 'Move from the wooden staircase area to a ballet barre', 'Adjust hair into a ponytail']
+       S: ['Adjust the lighting to create a more dramatic effect', 'Reposition the subject to a more central location', 'Enhance the contrast to make the subject stand out more']
+  [-] 374/374_1.jpg score=-10.3
+       T: ['Adjust the lighting to create a darker ambiance, reducing the overall brightness and incre', 'Reposition the subject slightly to the right to alter the angle of the view, ensuring the ', 'Enhance the contrast to emphasize the details in the lace and the tattoo, making them more']
+       S: ['Enhance the contrast to make the subject stand out more against the background', "Adjust the lighting to reduce shadows on the subject's face", 'Sharpen the details on the lace to add texture']
+  [-] 1039/1039_3.jpg score=-10.0
+       T: ['Crop the image to focus more closely on the upper body, removing the lower part of the fra', 'Adjust the angle slightly to the right to capture more of the window and less of the left ', 'Ensure the lighting remains consistent to maintain the soft, natural look.']
+       S: ['Adjust the lighting to create a more dramatic effect', 'Add a pop of color to the outfit with accessories', 'Introduce a focal point in the background to draw attention']
+  [-] 534/534_4.jpg score=-9.9
+       T: ['Increase overall brightness to reveal more details in the background and subject.', "Adjust the contrast to bring out the features of the subject's face and clothing.", 'Enhance the visibility of the background elements by increasing their exposure slightly.']
+       S: ['Increase overall brightness to reveal more details', 'Adjust contrast to enhance facial features', 'Add a subtle highlight to the hair to make it stand out']
+  [-] 475/475_5.jpg score=-9.9
+       T: ['Reposition the subject to face slightly downward and to the side, creating a more introspe', "Adjust the angle of the horse's head to face more towards the camera, giving a clearer vie", 'Shift the background to a more neutral, overcast sky, removing any visible greenery or dis']
+       S: ['Enhance the contrast to make the colors pop', 'Sharpen the details on the clothing and accessories', 'Adjust the lighting to reduce shadows on the face']
+
+--- PC4: 5.9% of residual variance; teacher-side share of its spread 43% ---
+  covariates (Spearman): student_resp_tokens -0.54, frac_attire -0.14, frac_interaction +0.13, teacher_resp_tokens +0.11, frac_camera_composition +0.09, n_teacher_actions -0.09
+  (+) teacher words: ['person', 'individuals', 'right', 'left', 'move', 'towards', 'holding', 'second', 'other', 'facing', 'remaining', 'standing']
+  (-) teacher words: ['hairstyle', 'change', 'modify', 'replace', 'diffused', 'alter', 'softer', 'neutral', 'effect', 'facial', 'dress', 'style']
+  (+) student words: ['clarity', 'subjects', 'vibrancy', 'balance', 'facial', 'exposure', 'adjusting', 'highlights', 'color', 'pose', 'modify', 'depth']
+  (-) student words: ['against', 'stand', 'face', 'out', 'background', 'towards', 'subject', 'dress', 'effect', 'draw', 'clothing', 'subtle']
+  [+] 1608/1608_1.jpg score=+12.5
+       T: ['Adjust the position of the person in the background to be closer to the person in the fore', 'Move the person in the foreground slightly to the right to align with the person in the ba', 'Shift the gaze of the person in the foreground to look up towards the person in the backgr']
+       S: ['Increase contrast to highlight details', 'Sharpen the image for clarity', 'Adjust exposure to balance lighting']
+  [+] 1469/1469_6.jpg score=+11.8
+       T: ['Adjust the position of the child to face slightly more towards the camera.', 'Move the giraffe toy from the left side to the right side of the child.', 'Introduce an elephant toy on the left side of the child.']
+       S: ['Increase contrast to enhance details', 'Adjust saturation for more vibrant colors', 'Sharpen the image to bring out textures']
+  [+] 236/236_3.jpg score=+11.3
+       T: ['Adjust the position of the person on the left to be more upright and facing forward.', 'Move the person on the right to sit behind the person on the left, with one hand resting o', 'Remove the rifle and handgun from the scene.']
+       S: ['Increase contrast to emphasize shadows and highlights', 'Adjust color grading to enhance mood', 'Sharpen details to improve clarity']
+  [+] 553/553_2.jpg score=+11.2
+       T: ['Adjust the position of the person so they are lying on their side with their head resting ', "Move the person's legs so they are bent at the knees and feet are touching the ground.", "Shift the person's arms so one is resting on their stomach and the other is holding the sw"]
+       S: ['Adjust lighting to enhance contrast', 'Reposition subject for a more dynamic pose', 'Sharpen background details for depth']
+  [-] 847/847_1.jpg score=-9.7
+       T: ['Adjust the facial expression to a neutral or serious look.', 'Straighten the posture slightly for a more formal stance.']
+       S: ['Adjust lighting to reduce shadows on the face', 'Reposition the subject to be more centered', 'Enhance the background contrast to make the subject stand out']
+  [-] 766/766_0.jpg score=-8.9
+       T: ['Change the outfit from a plaid shirt and denim shorts to a sports bra and leggings', 'Adjust the pose from standing with arms crossed to a side-leaning position with one arm be', 'Modify the hairstyle from a ponytail to loose curls']
+       S: ['Enhance the contrast to make the subject stand out more against the background.', "Adjust the lighting to reduce shadows on the subject's face and body.", 'Sharpen the image slightly to bring out more details in the tattoo and clothing.']
+  [-] 489/489_0.jpg score=-8.5
+       T: ['Lower the raised leg to a standing position', 'Bring the arms down to the sides', 'Adjust the posture to a more relaxed stance']
+       S: ['Enhance the contrast to make the subject stand out more against the background.', "Adjust the saturation to bring out the colors in the subject's outfit and the sky.", "Sharpen the image slightly to increase detail in the subject's features and the background"]
+  [-] 35/35_3.jpg score=-8.2
+       T: ['Replace the brick building with a wooden cabin structure', 'Change the paved pathway to a wooden deck', 'Remove the pond and rocks, replacing them with grass and a wooden bench']
+       S: ['Adjust the framing to include more of the surrounding environment, such as the water and r', 'Increase the contrast and saturation slightly to make the colors pop, especially the reds ', "Sharpen the image to bring out more details in the brick wall and the subjects' clothing."]
+
+--- PC5: 4.3% of residual variance; teacher-side share of its spread 68% ---
+  covariates (Spearman): teacher_resp_tokens -0.48, student_resp_tokens +0.36, n_teacher_actions -0.28, frac_remove_object +0.28, frac_camera_composition +0.26, frac_attire -0.20
+  (+) teacher words: ['crop', 'image', 'removing', 'remove', 'focus', 'remaining', 'lower', 'upper', 'blur', 'frame', 'stand', 'part']
+  (-) teacher words: ['modify', 'change', 'lighting', 'softer', 'diffused', 'effect', 'one', 'resting', 'shift', 'reducing', 'relaxed', 'alter']
+  (+) student words: ['draw', 'effect', 'out', 'against', 'bring', 'stand', 'saturation', 'subtle', 'vignette', 'center', 'subjects', 'brightness']
+  (-) student words: ['subject', 'better', 'reposition', 'reduce', 'facial', 'context', 'features', 'pose', 'angle', 'crop', 'vibrancy', 'lighting']
+  [+] 784/784_2.jpg score=+12.0
+       T: ['Crop the image to focus on the upper body, removing the lower body and hands from the fram']
+       S: ['Adjust the lighting to create more contrast and highlight facial features', 'Add a subtle background element to create depth', 'Modify the pose to add dynamism, such as a slight turn or gesture']
+  [+] 1578/1578_2.jpg score=+10.0
+       T: ['Remove the seated individual from the scene', 'Isolate the standing individual', 'Zoom in on the standing individual to fill the frame']
+       S: ['Enhance the contrast to make the subjects stand out more against the background.', 'Adjust the lighting to reduce shadows on the faces for a softer look.', 'Sharpen the details on the traditional clothing to highlight the intricate patterns.']
+  [+] 1566/1566_4.jpg score=+9.3
+       T: ['Remove the person on the left from the scene.', 'Adjust the position of the remaining person to be centered.', 'Ensure the remaining person is facing forward with a neutral expression.']
+       S: ['Adjust the lighting to create a softer, more diffused effect, enhancing the overall mood a', 'Reposition the subjects to create a more dynamic angle, possibly tilting the camera slight', 'Add a subtle bokeh effect in the background to draw more attention to the subjects.']
+  [+] 1241/1241_1.jpg score=+8.3
+       T: ['Remove the person sitting on the right side.', 'Adjust the position of the remaining person to be more centered in the frame.', 'Crop the image to focus solely on the person sitting, removing the background elements on ']
+       S: ['Adjust the lighting to create a softer, more diffused effect', 'Reposition the couple to create a more dynamic pose', 'Enhance the background details to add depth and interest']
+  [-] 1392/1392_4.jpg score=-9.0
+       T: ['Remove the background elements such as the shelves, bottles, and framed pictures, replacin', 'Adjust the lighting to create a softer, more diffused effect, reducing shadows and enhanci', 'Reposition the subject to face slightly more towards the camera, with a gentle tilt of the']
+       S: ['Increase contrast to highlight details', 'Adjust lighting to reduce shadows', 'Sharpen the image for clarity']
+  [-] 646/646_2.jpg score=-7.7
+       T: ["Adjust the person's position from lying down to sitting up on the bed.", 'Change the clothing from a black sleeveless top to a white off-shoulder garment.', 'Style the hair from loose and flowing to an updo with some strands framing the face.']
+       S: ['Adjust lighting to enhance facial features', 'Reposition subject for a more dynamic pose', 'Add more contrast to the background']
+  [-] 322/322_6.jpg score=-7.2
+       T: ['Adjust the lighting to create a brighter and more evenly lit scene, reducing shadows and e', 'Reposition the subject to a seated posture with a relaxed pose, ensuring the head is turne', 'Replace the background with a rich red curtain to create a dramatic and elegant setting.']
+       S: ['Adjust lighting to reduce shadows on the face', 'Reposition the subject to face more towards the light source', 'Enhance the contrast to make the subject stand out more']
+  [-] 1143/1143_1.jpg score=-7.2
+       T: ["Adjust the person's posture to a seated position on the bed with one leg bent and the othe", "Shift the person's gaze slightly to the side for a more contemplative expression.", "Reposition the person's arms so one rests on the knee and the other is placed on the bed f"]
+       S: ['Adjust lighting to enhance facial features', 'Add depth by incorporating more background elements', "Modify composition to include more of the subject's upper body"]

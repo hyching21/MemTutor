@@ -1,0 +1,65 @@
+{
+  "acts_path": "experiments/steering_direction/paired_acts_lowest_L8-12-16-20.pt",
+  "key": "mean_response/12",
+  "base_vector": "ckpt/memcoach/memcoach_internvl_paper.pt",
+  "layer": 12,
+  "n_train_posing": 532,
+  "n_train_non_posing": 721,
+  "base_norm_at_layer": 0.6329997181892395,
+  "axis_source": "d",
+  "orthogonalize": true,
+  "cos(u_raw, base vector)": 0.36118394829372313,
+  "cos(u, base vector)": -3.334134817123413e-07,
+  "runs": [
+    {
+      "name": "dorth_m1",
+      "kind": "axis",
+      "beta": -1.0,
+      "vector_path": "experiments/steering_direction/slider_dorth/vectors/dorth_m1.pt",
+      "task_name": "steering_slider/dorth_m1"
+    },
+    {
+      "name": "dorth_m0p5",
+      "kind": "axis",
+      "beta": -0.5,
+      "vector_path": "experiments/steering_direction/slider_dorth/vectors/dorth_m0p5.pt",
+      "task_name": "steering_slider/dorth_m0p5"
+    },
+    {
+      "name": "dorth_m0p3",
+      "kind": "axis",
+      "beta": -0.3,
+      "vector_path": "experiments/steering_direction/slider_dorth/vectors/dorth_m0p3.pt",
+      "task_name": "steering_slider/dorth_m0p3"
+    },
+    {
+      "name": "dorth_m0p2",
+      "kind": "axis",
+      "beta": -0.2,
+      "vector_path": "experiments/steering_direction/slider_dorth/vectors/dorth_m0p2.pt",
+      "task_name": "steering_slider/dorth_m0p2"
+    },
+    {
+      "name": "dorth_m0p1",
+      "kind": "axis",
+      "beta": -0.1,
+      "vector_path": "experiments/steering_direction/slider_dorth/vectors/dorth_m0p1.pt",
+      "task_name": "steering_slider/dorth_m0p1"
+    },
+    {
+      "name": "beta_0",
+      "kind": "axis",
+      "beta": 0.0,
+      "vector_path": "experiments/steering_direction/slider_dorth/vectors/beta_0.pt",
+      "task_name": "steering_slider/beta_0",
+      "reused": true
+    },
+    {
+      "name": "dorth_p0p5",
+      "kind": "axis",
+      "beta": 0.5,
+      "vector_path": "experiments/steering_direction/slider_dorth/vectors/dorth_p0p5.pt",
+      "task_name": "steering_slider/dorth_p0p5"
+    }
+  ]
+}

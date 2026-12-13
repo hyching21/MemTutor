@@ -1,0 +1,44 @@
+{
+  "acts_path": "experiments/steering_direction/paired_acts_lowest_L8-12-16-20.pt",
+  "key": "mean_response/12",
+  "base_vector": "ckpt/memcoach/memcoach_internvl_paper.pt",
+  "layer": 12,
+  "n_train_posing": 532,
+  "n_train_non_posing": 721,
+  "base_norm_at_layer": 0.6329997181892395,
+  "axis_source": "teacher",
+  "orthogonalize": true,
+  "cos(u_raw, base vector)": 0.3795945968745158,
+  "cos(u, base vector)": -3.5762786865234375e-07,
+  "runs": [
+    {
+      "name": "torth_m1",
+      "kind": "axis",
+      "beta": -1.0,
+      "vector_path": "experiments/steering_direction/slider_torth/vectors/torth_m1.pt",
+      "task_name": "steering_slider/torth_m1"
+    },
+    {
+      "name": "torth_m0p5",
+      "kind": "axis",
+      "beta": -0.5,
+      "vector_path": "experiments/steering_direction/slider_torth/vectors/torth_m0p5.pt",
+      "task_name": "steering_slider/torth_m0p5"
+    },
+    {
+      "name": "beta_0",
+      "kind": "axis",
+      "beta": 0.0,
+      "vector_path": "experiments/steering_direction/slider_torth/vectors/beta_0.pt",
+      "task_name": "steering_slider/beta_0",
+      "reused": true
+    },
+    {
+      "name": "torth_p0p5",
+      "kind": "axis",
+      "beta": 0.5,
+      "vector_path": "experiments/steering_direction/slider_torth/vectors/torth_p0p5.pt",
+      "task_name": "steering_slider/torth_p0p5"
+    }
+  ]
+}

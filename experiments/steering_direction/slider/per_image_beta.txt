@@ -1,0 +1,20 @@
+teacher posing share (test) 0.421;  image-only predictor test R2 +0.232
+cross-fitted: 5 random half-splits x 2 (choose on one half, evaluate on the other)
+chosen on val halves: fixed beta {-0.5: 10}; oracle_bin (pos,neg) {(0.5, -1.0): 4, (1.0, -1.0): 6}; pred_bin (pos,neg) {(0.5, -1.0): 6, (1.0, -1.0): 3, (0.0, -1.0): 1}
+
+policy        posing          corr  agree    mae   shuffled corr shuffled agree p(corr)
+fixed_-1.0     0.075 +0.200±0.048  0.403  0.367
+fixed_-0.5     0.413 +0.162±0.052  0.497  0.354
+fixed_+0.0     0.863 +0.106±0.069  0.513  0.514
+fixed_+0.5     0.962 -0.025±0.058  0.526  0.564
+fixed_+1.0     0.968 +0.037±0.088  0.542  0.565
+fixed_chosen   0.413 +0.162±0.052  0.497  0.354          +0.162          0.497   1.000
+oracle_bin     0.536 +0.774±0.026  0.905  0.296          +0.036          0.473   0.000
+oracle_cont    0.392 +0.584±0.053  0.648  0.282          +0.115          0.474   0.000
+pred_bin       0.453 +0.413±0.060  0.595  0.365          +0.055          0.458   0.000
+pred_cont      0.374 +0.351±0.059  0.570  0.349          +0.114          0.472   0.000
+
+corr ± = sd over the evaluation halves. A per-image policy carries real per-image
+information only if it beats its shuffled control (same betas, random images).
+fixed_chosen / *_bin pairs / calibration curve are picked on the other half only;
+pred_* use only train statistics for thresholds and quantile mapping.

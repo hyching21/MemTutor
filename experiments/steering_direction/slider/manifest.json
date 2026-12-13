@@ -1,0 +1,75 @@
+{
+  "acts_path": "experiments/steering_direction/paired_acts_lowest_L8-12-16-20.pt",
+  "key": "mean_response/12",
+  "base_vector": "ckpt/memcoach/memcoach_internvl_paper.pt",
+  "layer": 12,
+  "n_train_posing": 532,
+  "n_train_non_posing": 721,
+  "base_norm_at_layer": 0.6329997181892395,
+  "cos(u, base vector)": 0.3611839711666107,
+  "runs": [
+    {
+      "name": "beta_m1",
+      "kind": "axis",
+      "beta": -1.0,
+      "vector_path": "experiments/steering_direction/slider/vectors/beta_m1.pt",
+      "task_name": "steering_slider/beta_m1"
+    },
+    {
+      "name": "beta_m0p5",
+      "kind": "axis",
+      "beta": -0.5,
+      "vector_path": "experiments/steering_direction/slider/vectors/beta_m0p5.pt",
+      "task_name": "steering_slider/beta_m0p5"
+    },
+    {
+      "name": "beta_0",
+      "kind": "axis",
+      "beta": 0.0,
+      "vector_path": "experiments/steering_direction/slider/vectors/beta_0.pt",
+      "task_name": "steering_slider/beta_0"
+    },
+    {
+      "name": "beta_p0p5",
+      "kind": "axis",
+      "beta": 0.5,
+      "vector_path": "experiments/steering_direction/slider/vectors/beta_p0p5.pt",
+      "task_name": "steering_slider/beta_p0p5"
+    },
+    {
+      "name": "beta_p1",
+      "kind": "axis",
+      "beta": 1.0,
+      "vector_path": "experiments/steering_direction/slider/vectors/beta_p1.pt",
+      "task_name": "steering_slider/beta_p1"
+    },
+    {
+      "name": "rand_m1",
+      "kind": "random",
+      "beta": -1.0,
+      "vector_path": "experiments/steering_direction/slider/vectors/rand_m1.pt",
+      "task_name": "steering_slider/rand_m1"
+    },
+    {
+      "name": "rand_m0p5",
+      "kind": "random",
+      "beta": -0.5,
+      "vector_path": "experiments/steering_direction/slider/vectors/rand_m0p5.pt",
+      "task_name": "steering_slider/rand_m0p5"
+    },
+    {
+      "name": "rand_p0p5",
+      "kind": "random",
+      "beta": 0.5,
+      "vector_path": "experiments/steering_direction/slider/vectors/rand_p0p5.pt",
+      "task_name": "steering_slider/rand_p0p5"
+    },
+    {
+      "name": "rand_p1",
+      "kind": "random",
+      "beta": 1.0,
+      "vector_path": "experiments/steering_direction/slider/vectors/rand_p1.pt",
+      "task_name": "steering_slider/rand_p1"
+    }
+  ]
+}

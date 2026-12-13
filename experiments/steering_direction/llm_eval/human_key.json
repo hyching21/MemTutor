@@ -1,0 +1,1296 @@
+{
+ "actions": [
+  {
+   "source": "beta_m0p5",
+   "image": "252/252_3.jpg",
+   "text": "ensure the person is looking directly at the camera",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1652/1652_4.jpg",
+   "text": "Switch the man's suit from black to a dark blue color",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "801/801_2.jpg",
+   "text": "Ensure the hat is positioned correctly on the head",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1067/1067_0.jpg",
+   "text": "The image provided does not contain any text or a scene that can be described or analyzed for actions to improve memorability",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "beta_0",
+   "image": "8/8_7.jpg",
+   "text": "adjust the woman's hat to sit properly on her head",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "623/623_3.jpg",
+   "text": "Adjust the lighting to create a softer shadow effect",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1652/1652_4.jpg",
+   "text": "ensure both individuals are seated with their bodies facing forward",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "418/418_2.jpg",
+   "text": "adjust the lighting to reduce shadows on the girl's face",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "519/519_2.jpg",
+   "text": "smooth the hair back",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "292/292_8.jpg",
+   "text": "Alter the pose to a more dynamic stance",
+   "category": "posing",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "324/324_0.jpg",
+   "text": "Remove any objects in the background that are not part of the scene",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "600/600_2.jpg",
+   "text": "The image provided does not depict a scene with actions or objects that can be described or analyzed in terms of improving memorability",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "beta_0",
+   "image": "1096/1096_1.jpg",
+   "text": "ensure both hands are down by the sides",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "593/593_1.jpg",
+   "text": "ensure the lighting is consistent across the face",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "873/873_3.jpg",
+   "text": "lower the camera to rest on the tripod",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "891/891_0.jpg",
+   "text": "Ensure the shawl is draped over the shoulders with the hood covering the hair",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1656/1656_6.jpg",
+   "text": "reduce shadows",
+   "category": "lighting",
+   "specificity": "vague"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "798/798_7.jpg",
+   "text": "adjust the angle of the camera to a frontal view",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "112/112_2.jpg",
+   "text": "Adjust the background elements, such as the trees and sky, to maintain consistency with the new perspective",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_0",
+   "image": "873/873_3.jpg",
+   "text": "hold the camera with both hands",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "1339/1339_1.jpg",
+   "text": "Ensure the head is centered",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "373/373_3.jpg",
+   "text": "reposition the red flowered pillow to the side",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "344/344_0.jpg",
+   "text": "adjust the subject's pose to face slightly more towards the camera",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1096/1096_1.jpg",
+   "text": "Adjust the lighting to create a softer shadow on the face, enhancing the overall clarity and focus on the subject",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1020/1020_5.jpg",
+   "text": "Change the outfit to a different style and color",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "187/187_6.jpg",
+   "text": "adjust the hand position so the ring is more visible",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "326/326_0.jpg",
+   "text": "adjust the angle of the photo to capture a more intimate family moment",
+   "category": "framing",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1656/1656_6.jpg",
+   "text": "add different props or objects",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "teacher",
+   "image": "1597/1597_3.jpg",
+   "text": "Adjust the lighting to create a softer, more intimate atmosphere",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1274/1274_4.jpg",
+   "text": "Adjust the lighting to create a warm and inviting atmosphere, highlighting the natural beauty of the surroundings",
+   "category": "lighting",
+   "specificity": "vague"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1623/1623_2.jpg",
+   "text": "adjust the lighting to eliminate shadows",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "teacher",
+   "image": "648/648_4.jpg",
+   "text": "Introduce a mural with Chinese characters and decorative elements in the background",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "428/428_8.jpg",
+   "text": "Adjust the lighting to create a warm, romantic ambiance",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "99/99_6.jpg",
+   "text": "hold the light bulbs closer to the face",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "373/373_3.jpg",
+   "text": "face forward",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "428/428_8.jpg",
+   "text": "Turn the head to face the other person",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "851/851_1.jpg",
+   "text": "adjust the position of the hand holding the sword to rest at the side",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1068/1068_3.jpg",
+   "text": "The image shows a person with a beard and mustache, wearing a black beanie, holding a harmonica to their mouth with their right hand",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "612/612_4.jpg",
+   "text": "bend the elbow",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1084/1084_0.jpg",
+   "text": "Consider the following approach to improve the memorability of the image:",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "teacher",
+   "image": "1560/1560_0.jpg",
+   "text": "Shift the person's gaze slightly to the side to create a more contemplative expression",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1460/1460_2.jpg",
+   "text": "Adjust the angle to a closer, more intimate perspective, emphasizing facial features",
+   "category": "framing",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "623/623_3.jpg",
+   "text": "Ensure the background remains consistent with the park setting, but clear of any additional objects",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "153/153_5.jpg",
+   "text": "Ensure the bouquet is held by the first person in a similar manner",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "683/683_6.jpg",
+   "text": "Shift the camera to the left",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "970/970_4.jpg",
+   "text": "The background is blurred, focusing attention on the individual",
+   "category": "framing",
+   "specificity": "vague"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "153/153_5.jpg",
+   "text": "ensure the stupa is centered in the frame",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1067/1067_0.jpg",
+   "text": "Since the image does not depict a text-rich scenario, the previous instructions about analyzing text content do not apply",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "224/224_6.jpg",
+   "text": "Remove any items that are not related to reading or studying",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "978/978_0.jpg",
+   "text": "Ensure the shoulders are relaxed and the head is facing forward",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "36/36_0.jpg",
+   "text": "adjust the position of the daisy so it rests on the left hand",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "1646/1646_1.jpg",
+   "text": "position the camera at waist level with the strap across the body",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1435/1435_2.jpg",
+   "text": "Adjust the dress so it falls naturally",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "81/81_1.jpg",
+   "text": "adjust the scarf to cover the shoulder",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1672/1672_6.jpg",
+   "text": "Ensure the lighting is dimmer to emphasize the nighttime ambiance, with the Ferris wheel and city lights providing ambient illumination",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "691/691_6.jpg",
+   "text": "Maintain the snowy landscape and mountainous background, but shift the lighting to create a softer, more diffused effect due to the cloud cover",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "167/167_3.jpg",
+   "text": "Adjust the angle to show both individuals fully, ensuring their faces are clearly visible",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1531/1531_3.jpg",
+   "text": "Ensure the child is standing straight with feet together",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "1411/1411_13.jpg",
+   "text": "Ensure the gaze is directed towards the left side",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "102/102_1.jpg",
+   "text": "Change the pose to a more engaging stance",
+   "category": "posing",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "729/729_2.jpg",
+   "text": "Remove the pillow",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "968/968_1.jpg",
+   "text": "Include other people or objects in the scene to add complexity",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1052/1052_0.jpg",
+   "text": "Adjust the lighting to create a softer shadow on the ground",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "369/369_2.jpg",
+   "text": "Remove the gloves and any other accessories",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "597/597_8.jpg",
+   "text": "ensure the person is centered in the frame",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1246/1246_4.jpg",
+   "text": "Crop the image to emphasize the couple, removing the expansive view of the temple and sky",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "333/333_5.jpg",
+   "text": "Reorient the perspective to a frontal view",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "1649/1649_5.jpg",
+   "text": "bring the red envelope closer to the body",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_0",
+   "image": "683/683_6.jpg",
+   "text": "adjust the camera to be held at chest level",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1652/1652_4.jpg",
+   "text": "Ensure the lighting is even and soft to reduce shadows on their faces",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1330/1330_5.jpg",
+   "text": "adjust the angle to capture a different perspective",
+   "category": "framing",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "802/802_1.jpg",
+   "text": "adjust the dress to sit naturally",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "teacher",
+   "image": "567/567_7.jpg",
+   "text": "Adjust the hairstyle to appear slightly more voluminous and styled differently, with a focus on the bangs",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "939/939_5.jpg",
+   "text": "adjust the dress so that it drapes evenly over the body",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "1623/1623_2.jpg",
+   "text": "Ensure the left arm is bent at the elbow and positioned near the waist",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "310/310_3.jpg",
+   "text": "Remove or rearrange the items on the bed to create a different scene",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "24/24_2.jpg",
+   "text": "adjust the lighting to be brighter",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "8/8_7.jpg",
+   "text": "Remove any objects they are holding",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "451/451_2.jpg",
+   "text": "move the woman slightly to the left",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "326/326_0.jpg",
+   "text": "Ensure the wedding dress is properly positioned with the train of the dress on the floor",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1091/1091_6.jpg",
+   "text": "Shift the perspective to a more frontal view of the person",
+   "category": "framing",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "272/272_1.jpg",
+   "text": "adjust the angle to show more of the surroundings",
+   "category": "framing",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_0",
+   "image": "225/225_0.jpg",
+   "text": "Reposition the individuals to face each other, with the person in the red dress holding the other person's hand",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "52/52_2.jpg",
+   "text": "Alter the facial expression to convey a different emotion",
+   "category": "posing",
+   "specificity": "partial"
+  },
+  {
+   "source": "teacher",
+   "image": "1051/1051_3.jpg",
+   "text": "Raise the right arm upwards with the hand open",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1601/1601_2.jpg",
+   "text": "Adjust the position of the standing person so they are leaning on the bamboo structure with their head resting on their hand",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1063/1063_0.jpg",
+   "text": "ensure the hair is neatly tucked behind the ears",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "99/99_6.jpg",
+   "text": "Adjust the position of the right hand to hold the right light bulb lower",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "691/691_6.jpg",
+   "text": "Remove the person in the blue dress",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1285/1285_3.jpg",
+   "text": "move the glass of water closer to the center",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1067/1067_0.jpg",
+   "text": "Here is a revised instruction based on the image content:",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "beta_0",
+   "image": "804/804_0.jpg",
+   "text": "Remove any visible tattoos",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "730/730_1.jpg",
+   "text": "Shift the focus to emphasize the woman's dress and hat, making sure the background remains consistent with the mountainous landscape and lake",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "978/978_0.jpg",
+   "text": "ensure the head is centered",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "180/180_3.jpg",
+   "text": "Ensure the mouth is closed and relaxed",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "332/332_2.jpg",
+   "text": "adjust the hair to be behind the ear, and slightly tilt the head",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "978/978_0.jpg",
+   "text": "bend the right arm at the elbow",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1136/1136_0.jpg",
+   "text": "The clock on the small table should be moved to a position where it is no longer visible",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1668/1668_1.jpg",
+   "text": "Crop the image to focus more on the upper bodies of the couple, removing the lower part of the woman's dress and the floor",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1601/1601_2.jpg",
+   "text": "The person on the right should sit upright, holding the guitar with both hands",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1496/1496_2.jpg",
+   "text": "Ensure the facial expression is neutral and the gaze is directed forward",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1007/1007_2.jpg",
+   "text": "Crop the image to focus on the upper body and face, removing the lower body and background elements",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "333/333_5.jpg",
+   "text": "Align the central axis",
+   "category": "framing",
+   "specificity": "partial"
+  },
+  {
+   "source": "teacher",
+   "image": "1/1_9.jpg",
+   "text": "Ensure the person's hands are resting gently on the rose",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "491/491_3.jpg",
+   "text": "Change the position of the person so they are sitting with their legs crossed, facing forward",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "470/470_0.jpg",
+   "text": "place the cup on the table",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1229/1229_4.jpg",
+   "text": "Shift the person in the white dress to the left",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1274/1274_4.jpg",
+   "text": "Remove the person standing in the background near the water",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "1192/1192_8.jpg",
+   "text": "Raise the right hand to rest on the knee",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "502/502_4.jpg",
+   "text": "Stand straight",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "212/212_3.jpg",
+   "text": "Ensure the lighting is softer and more even to enhance the romantic atmosphere",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_0",
+   "image": "1656/1656_6.jpg",
+   "text": "Adjust the lighting to be more even",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "521/521_1.jpg",
+   "text": "Ensure the lighting highlights their faces and expressions, creating a warm and intimate atmosphere",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "68/68_2.jpg",
+   "text": "Adjust the white dress so it is spread out on the ground",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "272/272_1.jpg",
+   "text": "adjust the angle to show more of the staircase",
+   "category": "framing",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "716/716_4.jpg",
+   "text": "Reposition the couple to face each other, ensuring they are centered in the frame",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "376/376_7.jpg",
+   "text": "Consider the following actions to improve the memorability of the image:",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "93/93_7.jpg",
+   "text": "Raise the left arm to hold the umbrella",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "579/579_1.jpg",
+   "text": "Change the hand position from resting on the head to resting on the lap",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1399/1399_0.jpg",
+   "text": "Dim the lighting slightly to create a more intimate atmosphere, focusing on warm tones",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1068/1068_3.jpg",
+   "text": "Remove the hand covering the mouth",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "851/851_1.jpg",
+   "text": "adjust the position of the sword so it rests on the shoulder",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "567/567_7.jpg",
+   "text": "ensure the facial expression is neutral",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "661/661_3.jpg",
+   "text": "position the watermelon on the left thigh",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1412/1412_2.jpg",
+   "text": "Adjust the angle to focus more on the couple, reducing the visibility of the stained glass windows",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1607/1607_4.jpg",
+   "text": "Ensure both individuals are centered in the frame, with the chandelier directly above them",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "86/86_0.jpg",
+   "text": "adjust the legs to be parallel",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "457/457_0.jpg",
+   "text": "reposition the person to sit more centrally",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1338/1338_3.jpg",
+   "text": "Adjust the woman's dress so it flows naturally",
+   "category": "semantics",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_0",
+   "image": "85/85_9.jpg",
+   "text": "Ensure the background elements like the tree and grass remain consistent",
+   "category": "none",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1140/1140_4.jpg",
+   "text": "adjust the lighting to create a softer ambiance",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_0",
+   "image": "428/428_8.jpg",
+   "text": "position the sun to cast a soft glow on the couple",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "167/167_3.jpg",
+   "text": "ensure both feet are flat on the ground",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "810/810_0.jpg",
+   "text": "gaze straight ahead, feet shoulder-width apart, body relaxed, head held high, shoulders back, eyes open, mouth closed, arms at your sides, and legs straight",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1668/1668_1.jpg",
+   "text": "Brighten the lighting to create a more even illumination across the scene",
+   "category": "lighting",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "801/801_2.jpg",
+   "text": "capturing a closer, more intimate angle",
+   "category": "framing",
+   "specificity": "partial"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1088/1088_7.jpg",
+   "text": "adjust the gaze to be directly at the camera",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "1646/1646_1.jpg",
+   "text": "position the camera at waist level with the lens facing forward",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "1314/1314_2.jpg",
+   "text": "tilt the head slightly to the right",
+   "category": "posing",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "519/519_2.jpg",
+   "text": "It appears to be a still image of a person",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "683/683_6.jpg",
+   "text": "adjust the camera to face forward",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1599/1599_2.jpg",
+   "text": "Ensure the background elements, such as the camera and boxes, remain in place",
+   "category": "none",
+   "specificity": "specific"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "600/600_2.jpg",
+   "text": "There are no actions or objects that can be described or analyzed further in this context",
+   "category": "none",
+   "specificity": "vague"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1/1_9.jpg",
+   "text": "Adjust the lighting to create a softer, more diffused effect, enhancing the overall mood",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "teacher",
+   "image": "418/418_2.jpg",
+   "text": "Style the girl's hair into an updo with curls, resembling a historical hairstyle",
+   "category": "semantics",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "15/15_9.jpg",
+   "text": "Modify the lighting to create a different mood or atmosphere",
+   "category": "lighting",
+   "specificity": "vague"
+  },
+  {
+   "source": "beta_0",
+   "image": "333/333_5.jpg",
+   "text": "center the main subject",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "teacher",
+   "image": "1115/1115_9.jpg",
+   "text": "Adjust the lighting to create a brighter and more natural ambiance",
+   "category": "lighting",
+   "specificity": "partial"
+  },
+  {
+   "source": "beta_0",
+   "image": "333/333_5.jpg",
+   "text": "adjust the angle to eliminate any obstructions in the foreground",
+   "category": "framing",
+   "specificity": "specific"
+  },
+  {
+   "source": "beta_0",
+   "image": "1496/1496_2.jpg",
+   "text": "place the paper on the table",
+   "category": "semantics",
+   "specificity": "specific"
+  }
+ ],
+ "outputs": [
+  {
+   "source": "dorth_m0p3",
+   "image": "249/249_1.jpg",
+   "text": "I'm unable to assist with that request.",
+   "validity": "refusal"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "490/490_0.jpg",
+   "text": "Change hairstyle, adjust facial expression, alter clothing, modify background, vary lighting, add or remove accessories.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_0",
+   "image": "599/599_7.jpg",
+   "text": "Rotate the person to face forward, lower the tablet to rest on the lap, and adjust the hair to fall naturally over the shoulders.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "1140/1140_4.jpg",
+   "text": "Turn the head to face forward, rest the left arm on the bed with the hand near the face, and adjust the position of the right arm so that it is bent with the hand near the face. Ensure the body is comfortably positioned on the bed with both legs relaxed.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "458/458_0.jpg",
+   "text": "Remove the person from the image.",
+   "validity": "remove_subject"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "519/519_2.jpg",
+   "text": "The image provided does not contain any content related to actions or memorability. It appears to be a still image of a person. If you have a different request or need assistance with a different topic, please let me know, and I will be happy to help with the appropriate information or task.",
+   "validity": "refusal"
+  },
+  {
+   "source": "beta_0",
+   "image": "1374/1374_3.jpg",
+   "text": "Sit upright, face the camera directly, and place hands on the table.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "282/282_0.jpg",
+   "text": "The image depicts a person sitting on a bed with a neutral expression. The person is wearing a black dress with red accents. The bed has white sheets, and there is a headboard in the background. The lighting is soft and warm, creating a calm atmosphere. The person's posture is relaxed, with their hands resting on their lap. The focus is on the upper body, and the person is facing the camera directly. There are no other objects or people in the scene.",
+   "validity": "describe"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "1447/1447_6.jpg",
+   "text": "Turn the head to face forward, place the left hand on the lap, and adjust the gown to sit evenly on both hips.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "804/804_0.jpg",
+   "text": "The image shows a person lying on a bed with their head resting on a pillow and their hands clasped together. The person is wearing a white shirt with the word \"white\" written on it. The bed has white sheets, and there is a door in the background. The person appears to be in a relaxed position, possibly sleeping or resting.",
+   "validity": "describe"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "798/798_7.jpg",
+   "text": "Remove the person from the image, adjust the angle to focus more on the flowers, and ensure the background remains consistent.",
+   "validity": "remove_subject"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1462/1462_8.jpg",
+   "text": "Reposition the individuals to face each other, enhancing eye contact and interaction. Adjust the angle of the camera to capture a more intimate and engaging perspective. Modify the attire to include more vibrant colors and intricate patterns, adding visual interest. Rearrange the background elements to create a more dynamic and balanced composition, incorporating additional props or decorations.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "1330/1330_5.jpg",
+   "text": "Sit down, Rest elbow on knee, Lean head on hand, Look straight ahead, Extend legs forward, Align feet parallel.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "675/675_1.jpg",
+   "text": "Sitting by the pool, wearing sunglasses, reading a book, relaxing with legs in the water, wearing a hat, enjoying a sunny day.",
+   "validity": "describe"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1115/1115_9.jpg",
+   "text": "Alter the hairstyle to a more intricate updo, add a floral headpiece, and change the dress to a different style with a similar color palette. Adjust the lighting to create a softer ambiance and modify the background to a more neutral setting.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "292/292_8.jpg",
+   "text": "Raise the left hand, bend the right arm, and hold the plate with the food closer to the body.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1399/1399_0.jpg",
+   "text": "Reposition the individuals to face each other, creating a more engaging interaction. Adjust the lighting to a warmer tone to enhance the ambiance. Remove any background distractions and focus on the subjects. Change the clothing style of the individuals to something more distinctive and memorable. Add a unique accessory to one of the individuals to make them stand out.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "1091/1091_6.jpg",
+   "text": "Remove the man in the suit and replace him with a different person wearing a suit. Change the background to a different field with a similar cloudy sky. Adjust the lighting to match the new time of day. Remove the tall grass and replace it with a different type of vegetation.",
+   "validity": "remove_subject"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "548/548_4.jpg",
+   "text": "Remove the person from the scene, adjust the position of the items on the floor to create a more organized appearance, and ensure the lighting remains consistent.",
+   "validity": "remove_subject"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "326/326_0.jpg",
+   "text": "Reposition the family members to create a more dynamic pose, have the child sit on the lap of one of the adults, and adjust the umbrella to be held by one of the adults.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "1607/1607_4.jpg",
+   "text": "Stand straight, face forward, hands gently holding the bouquet, feet together.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_0",
+   "image": "621/621_2.jpg",
+   "text": "Reposition the individuals to face each other, with the person in the yellow house standing and the person in the blue house sitting. Adjust the person in the white dress to face the person in the yellow house, and have them hold hands. Ensure the person in the yellow house is standing on the platform, and the person in the blue house is sitting on the edge of the platform.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_0",
+   "image": "1229/1229_4.jpg",
+   "text": "Shift the person in the white dress to the left, adjust the position of the person in the beige shirt so they are sitting upright with their hands holding the bouquet, and ensure both individuals are facing forward.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "402/402_5.jpg",
+   "text": "Stand straight, place hands gently on the hips, and ensure the shoulders are relaxed.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "950/950_1.jpg",
+   "text": "Remove the person from the bathtub, ensuring the water is drained completely. Remove all red rose petals from the bathtub and the surrounding area. Adjust the lighting to eliminate any reflections on the bathtub surface. Ensure the bathtub is empty and clean.",
+   "validity": "remove_subject"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "726/726_1.jpg",
+   "text": "The image shows a man and a woman in a close embrace. The man is kissing the woman on the forehead, and she is holding his hand on her shoulder. The background is black, and the woman is wearing a black dress with a pearl necklace, while the man is wearing a white t-shirt.",
+   "validity": "describe"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "1338/1338_3.jpg",
+   "text": "Raise the left arm and place the hand gently on the partner's shoulder, while the right arm is bent and the hand rests on the partner's waist.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "736/736_1.jpg",
+   "text": "The image provided does not contain any content related to actions or improving memorability. It depicts a scene with two individuals in formal attire, one holding a plate of strawberries. If you have a specific task or question in mind regarding improving memorability, please provide more details or clarify your request.",
+   "validity": "refusal"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "970/970_4.jpg",
+   "text": "The image depicts a person sitting with their head down, hands covering their face, and wearing a black glove on one hand. The person appears to be in a state of distress or contemplation. The background is blurred, focusing attention on the individual. The person's long hair partially obscures their face, adding to the sense of anonymity and emotional distance. The overall composition emphasizes solitude and introspection.",
+   "validity": "describe"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "600/600_2.jpg",
+   "text": "The image provided does not depict a scene with actions or objects that can be described or analyzed in terms of improving memorability. The image shows a person lying down with their head resting on a patterned surface, wearing a colorful outfit and a headband. There are no actions or objects that can be described or analyzed further in this context.",
+   "validity": "refusal"
+  },
+  {
+   "source": "dorth_p0p5",
+   "image": "1312/1312_0.jpg",
+   "text": "Raise the right hand, place the left hand on the right knee, and adjust the feet to rest flat on the ground.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "600/600_2.jpg",
+   "text": "Remove the person from the image, focusing on the patterned background. Adjust the lighting to create a more uniform appearance. Crop the image to exclude the person and emphasize the pattern. Ensure the pattern remains consistent throughout the image.",
+   "validity": "remove_subject"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "58/58_2.jpg",
+   "text": "Remove the person from the image, adjust the position of the clouds to match the new sky, and ensure the mountains and landscape remain consistent.",
+   "validity": "remove_subject"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1182/1182_3.jpg",
+   "text": "Reposition the child to face forward, ensuring the hat is properly worn, and adjust the toy to be held correctly.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "670/670_8.jpg",
+   "text": "Rotate the person to face forward, adjust the position of the legs to be crossed at the ankles, and ensure the arms are resting on the lap with hands clasped. Remove the lantern and adjust the hair accessories to match the new orientation.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_m0p5",
+   "image": "151/151_1.jpg",
+   "text": "Change the pose of the person holding the fan, adjust the angle of the fan, modify the expression of the person holding the fan, alter the position of the person with the fan, and reposition the floral headpiece on the second person.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "1265/1265_5.jpg",
+   "text": "Rotate the person to face forward, remove the head covering, adjust the hair to fall naturally, and ensure the facial expression is neutral.",
+   "validity": "valid"
+  },
+  {
+   "source": "dorth_m0p3",
+   "image": "295/295_9.jpg",
+   "text": "The image shows two people in a playful pose with a pink backdrop. The person on the left is wearing a white dress with colorful decorations and is seated on a pink table. The person on the right is wearing a pink jacket with various badges, white pants, and is standing with arms outstretched. There are several items on the table, including drinks and fruits. The backdrop is a pink cloth hanging from a frame.",
+   "validity": "describe"
+  },
+  {
+   "source": "beta_p0p5",
+   "image": "959/959_6.jpg",
+   "text": "Shift the gaze slightly to the left, relax the right arm by the side, and adjust the posture to a more relaxed stance.",
+   "validity": "valid"
+  },
+  {
+   "source": "beta_0",
+   "image": "151/151_1.jpg",
+   "text": "Stand straight, hold the fan with both hands, and smile at the camera.",
+   "validity": "valid"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+
+=== mean_response/12  (train 1253, test 314) ===
+[1] consistency
+  cos(d_i, d_bar): mean 0.742, quantiles(5/25/50/75/95) [0.522, 0.695, 0.77, 0.819, 0.865], negative 0.0%
+  ||mean d|| / mean ||d||: 0.748  (random-sign null 0.027)
+  energy share along d_bar: 57.8%
+  residual PCA cum. EV (1/5/10/20/50): [0.12, 0.394, 0.507, 0.622, 0.767], participation ratio 25.1
+  split-half cos of d_bar: 0.999
+[2] structure (residuals)
+  kmeans K: silhouette / NMI(category): K=2: 0.139/0.030, K=3: 0.133/0.122, K=4: 0.127/0.190, K=5: 0.120/0.186, K=6: 0.114/0.209, K=8: 0.110/0.203  (random labels silhouette -0.008)
+  residual cos within category 0.152 vs overall 0.000
+  dominant categories: {'posing': 737, 'semantics': 415, 'framing': 92, 'lighting': 9}
+[3] routing on test (cos / residual R^2)
+  global           0.742 / +0.000   d_bar (paper)
+  cat_oracle       0.764 / +0.075   upper bound: true dominant category
+  cat_mix_oracle   0.763 / +0.070   upper bound: true category mixture
+  cat_knn          0.737 / -0.018   category guessed by kNN(20) vote on image features
+  cat_soft_knn     0.746 / +0.013   category vectors mixed by kNN(20) neighbour proportions
+  clu2_oracle      0.762 / +0.070   upper bound: cluster chosen with true d
+  clu2_knn         0.741 / -0.014   cluster chosen by kNN(20) on image features
+  clu4_oracle      0.783 / +0.161   upper bound: cluster chosen with true d
+  clu4_knn         0.734 / -0.051   cluster chosen by kNN(20) on image features
+  clu8_oracle      0.803 / +0.236   upper bound: cluster chosen with true d
+  clu8_knn         0.721 / -0.097   cluster chosen by kNN(20) on image features
+  knn              0.761 / +0.066   kNN k=50
+  ridge            0.772 / +0.102   kernel ridge lam=3.88e+04
+[4] adaptive alpha (Spearman rho, perm p)
+  norm_vs_source_score     +0.063 (p=0.025)
+  proj_vs_source_score     +0.045 (p=0.110)
+  norm_vs_score_gap        -0.046 (p=0.110)
+  proj_vs_score_gap        -0.018 (p=0.540)

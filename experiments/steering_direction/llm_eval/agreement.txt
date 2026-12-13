@@ -1,0 +1,82 @@
+CATEGORY (n=150, blank/unknown 0)
+  human vs Gemma     agree 0.90   kappa 0.87 [0.80, 0.93]   weighted agree 0.94
+  human vs keyword   agree 0.78   kappa 0.70 [0.61, 0.79]   weighted agree 0.90
+  Gemma vs keyword   agree 0.79   kappa 0.72 [0.63, 0.80]
+  human / Gemma       posing  semantics    framing   lighting       none
+  posing                  38          1          5          1          0
+  semantics                2         37          2          1          2
+  framing                  0          1         27          0          0
+  lighting                 0          0          0         24          0
+  none                     0          0          0          0          9
+    #2 human=semantics gemma=lighting [teacher] Switch the man's suit from black to a dark blue color
+    #9 human=semantics gemma=posing [beta_0] smooth the hair back
+    #20 human=posing gemma=framing [beta_0] hold the camera with both hands
+    #26 human=posing gemma=semantics [dorth_p0p5] adjust the hand position so the ring is more visible
+    #34 human=posing gemma=lighting [dorth_m0p3] hold the light bulbs closer to the face
+    #42 human=posing gemma=framing [teacher] Adjust the angle to a closer, more intimate perspective, emphasizing facial features
+    #69 human=semantics gemma=framing [beta_0] adjust the camera to be held at chest level
+    #79 human=posing gemma=framing [dorth_m0p3] move the woman slightly to the left
+    #90 human=semantics gemma=framing [beta_0] move the glass of water closer to the center
+    #93 human=framing gemma=semantics [teacher] Shift the focus to emphasize the woman's dress and hat, making sure the background remains consistent with the mountainous landscape and lake
+    #96 human=semantics gemma=posing [beta_0] adjust the hair to be behind the ear, and slightly tilt the head
+    #107 human=posing gemma=framing [beta_0] Shift the person in the white dress to the left
+    #128 human=posing gemma=framing [beta_m0p5] reposition the person to sit more centrally
+    #130 human=semantics gemma=none [beta_0] Ensure the background elements like the tree and grass remain consistent
+    #142 human=semantics gemma=none [beta_0] Ensure the background elements, such as the camera and boxes, remain in place
+
+SPECIFICITY (n=150, blank/unknown 0)
+  human vs Gemma     agree 0.75   kappa 0.35 [0.19, 0.49]   weighted agree 0.80
+  human / Gemma     specific    partial      vague
+  specific                98         32          4
+  partial                  2          5          0
+  vague                    0          0          9
+    #3 human=specific gemma=partial [beta_p0p5] Ensure the hat is positioned correctly on the head
+    #6 human=specific gemma=partial [dorth_m0p3] Adjust the lighting to create a softer shadow effect
+    #11 human=partial gemma=specific [dorth_m0p3] Remove any objects in the background that are not part of the scene
+    #14 human=specific gemma=partial [dorth_m0p3] ensure the lighting is consistent across the face
+    #17 human=specific gemma=vague [beta_0] reduce shadows
+    #27 human=specific gemma=partial [beta_m0p5] adjust the angle of the photo to capture a more intimate family moment
+    #29 human=specific gemma=partial [teacher] Adjust the lighting to create a softer, more intimate atmosphere
+    #30 human=specific gemma=vague [beta_m0p5] Adjust the lighting to create a warm and inviting atmosphere, highlighting the natural beauty of the surroundings
+    #31 human=specific gemma=partial [dorth_m0p3] adjust the lighting to eliminate shadows
+    #33 human=specific gemma=partial [beta_0] Adjust the lighting to create a warm, romantic ambiance
+    #42 human=specific gemma=partial [teacher] Adjust the angle to a closer, more intimate perspective, emphasizing facial features
+    #43 human=partial gemma=specific [dorth_m0p3] Ensure the background remains consistent with the park setting, but clear of any additional objects
+    #44 human=specific gemma=partial [teacher] Ensure the bouquet is held by the first person in a similar manner
+    #46 human=specific gemma=vague [dorth_m0p3] The background is blurred, focusing attention on the individual
+    #53 human=specific gemma=partial [beta_0] Adjust the dress so it falls naturally
+    #62 human=specific gemma=partial [beta_m0p5] Include other people or objects in the scene to add complexity
+    #68 human=specific gemma=partial [dorth_p0p5] bring the red envelope closer to the body
+    #71 human=specific gemma=partial [beta_m0p5] adjust the angle to capture a different perspective
+    #72 human=specific gemma=partial [beta_p0p5] adjust the dress to sit naturally
+    #73 human=specific gemma=partial [teacher] Adjust the hairstyle to appear slightly more voluminous and styled differently, with a focus on the bangs
+    #76 human=specific gemma=partial [dorth_m0p3] Remove or rearrange the items on the bed to create a different scene
+    #77 human=specific gemma=partial [beta_m0p5] adjust the lighting to be brighter
+    #81 human=specific gemma=partial [teacher] Shift the perspective to a more frontal view of the person
+    #82 human=specific gemma=partial [dorth_m0p3] adjust the angle to show more of the surroundings
+    #84 human=specific gemma=partial [beta_m0p5] Alter the facial expression to convey a different emotion
+    #103 human=specific gemma=partial [dorth_p0p5] Align the central axis
+    #111 human=specific gemma=partial [beta_m0p5] Ensure the lighting is softer and more even to enhance the romantic atmosphere
+    #112 human=specific gemma=partial [beta_0] Adjust the lighting to be more even
+    #113 human=specific gemma=partial [dorth_m0p3] Ensure the lighting highlights their faces and expressions, creating a warm and intimate atmosphere
+    #115 human=specific gemma=partial [beta_m0p5] adjust the angle to show more of the staircase
+    #129 human=specific gemma=partial [beta_0] Adjust the woman's dress so it flows naturally
+    #130 human=specific gemma=partial [beta_0] Ensure the background elements like the tree and grass remain consistent
+    #131 human=specific gemma=partial [beta_m0p5] adjust the lighting to create a softer ambiance
+    #132 human=specific gemma=partial [beta_0] position the sun to cast a soft glow on the couple
+    #136 human=specific gemma=partial [beta_m0p5] capturing a closer, more intimate angle
+    #144 human=specific gemma=partial [beta_m0p5] Adjust the lighting to create a softer, more diffused effect, enhancing the overall mood
+    #146 human=specific gemma=vague [beta_m0p5] Modify the lighting to create a different mood or atmosphere
+    #148 human=specific gemma=partial [teacher] Adjust the lighting to create a brighter and more natural ambiance
+
+VALIDITY (n=40, blank/unknown 0)
+  human vs Gemma     agree 0.97   kappa 0.96 [0.87, 1.00]   weighted agree 1.00
+  human vs keyword   agree 0.90   kappa 0.83 [0.65, 0.96]   weighted agree 1.00
+  Gemma vs keyword   agree 0.88   kappa 0.78 [0.61, 0.94]
+  human / Gemma        valid   describe    refusal remove_sub
+  valid                   23          0          0          0
+  describe                 0          6          1          0
+  refusal                  0          0          3          0
+  remove_subject           0          0          0          7
+    #6 human=describe gemma=refusal [dorth_m0p3] The image provided does not contain any content related to actions or memorability. It appears to be a still image of a person. If you have a differen
+

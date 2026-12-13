@@ -1,0 +1,1196 @@
+{
+  "key": "mean_response/12",
+  "n_train": 1253,
+  "decomposition": {
+    "var_teacher / var_residual": 0.7002139084394352,
+    "var_student / var_residual": 0.41866792593098295,
+    "-2cov / var_residual": -0.11888183437041822
+  },
+  "pcs": [
+    {
+      "pc": 1,
+      "explained_residual_var": 0.12003451086803985,
+      "teacher_share": 0.5260578474454637,
+      "covariate_spearman": {
+        "frac_pose_expression": 0.5195097346134822,
+        "frac_add_replace_object": -0.34902442721489424,
+        "frac_background_scene": -0.2643971596696767,
+        "n_student_actions": 0.24461711247498846,
+        "frac_remove_object": -0.22058879275398813,
+        "frac_interaction": -0.19148173062950166,
+        "frac_lighting_color": -0.18422903008031327,
+        "source_score": 0.1722169213465613,
+        "frac_attire": -0.15647582512359545,
+        "teacher_resp_tokens": -0.14700953100783137,
+        "frac_camera_composition": 0.08433736298281912,
+        "n_teacher_actions": -0.045368721099912135,
+        "student_resp_tokens": 0.02406856137239952,
+        "frac_other": 0.0004467572263394449
+      },
+      "teacher_words": {
+        "pos": [
+          [
+            "raise",
+            0.378
+          ],
+          [
+            "head",
+            0.364
+          ],
+          [
+            "shift",
+            0.321
+          ],
+          [
+            "rest",
+            0.284
+          ],
+          [
+            "gaze",
+            0.278
+          ],
+          [
+            "left",
+            0.277
+          ],
+          [
+            "hand",
+            0.273
+          ],
+          [
+            "leg",
+            0.267
+          ],
+          [
+            "body",
+            0.242
+          ],
+          [
+            "weight",
+            0.238
+          ],
+          [
+            "tilt",
+            0.236
+          ],
+          [
+            "arm",
+            0.219
+          ]
+        ],
+        "neg": [
+          [
+            "background",
+            -0.373
+          ],
+          [
+            "change",
+            -0.336
+          ],
+          [
+            "replace",
+            -0.318
+          ],
+          [
+            "setting",
+            -0.263
+          ],
+          [
+            "introduce",
+            -0.262
+          ],
+          [
+            "modify",
+            -0.257
+          ],
+          [
+            "scene",
+            -0.255
+          ],
+          [
+            "individuals",
+            -0.251
+          ],
+          [
+            "standing",
+            -0.24
+          ],
+          [
+            "remove",
+            -0.234
+          ],
+          [
+            "attire",
+            -0.232
+          ],
+          [
+            "suit",
+            -0.222
+          ]
+        ]
+      },
+      "student_words": {
+        "pos": [
+          [
+            "dynamic",
+            0.461
+          ],
+          [
+            "pose",
+            0.445
+          ],
+          [
+            "lighting",
+            0.434
+          ],
+          [
+            "include",
+            0.366
+          ],
+          [
+            "angle",
+            0.351
+          ],
+          [
+            "depth",
+            0.339
+          ],
+          [
+            "reposition",
+            0.284
+          ],
+          [
+            "modify",
+            0.277
+          ],
+          [
+            "interest",
+            0.263
+          ],
+          [
+            "introduce",
+            0.259
+          ],
+          [
+            "background",
+            0.258
+          ],
+          [
+            "outfit",
+            0.254
+          ]
+        ],
+        "neg": [
+          [
+            "increase",
+            -0.495
+          ],
+          [
+            "sharpen",
+            -0.453
+          ],
+          [
+            "image",
+            -0.451
+          ],
+          [
+            "bring",
+            -0.45
+          ],
+          [
+            "saturation",
+            -0.396
+          ],
+          [
+            "vignette",
+            -0.393
+          ],
+          [
+            "focus",
+            -0.346
+          ],
+          [
+            "brightness",
+            -0.335
+          ],
+          [
+            "center",
+            -0.297
+          ],
+          [
+            "colors",
+            -0.296
+          ],
+          [
+            "contrast",
+            -0.292
+          ],
+          [
+            "out",
+            -0.286
+          ]
+        ]
+      },
+      "examples_pos": [
+        "684/684_3.jpg",
+        "1565/1565_10.jpg",
+        "1357/1357_1.jpg",
+        "640/640_0.jpg"
+      ],
+      "examples_neg": [
+        "1517/1517_4.jpg",
+        "1150/1150_2.jpg",
+        "1302/1302_3.jpg",
+        "1562/1562_3.jpg"
+      ]
+    },
+    {
+      "pc": 2,
+      "explained_residual_var": 0.09815642355058025,
+      "teacher_share": 0.5404794757435464,
+      "covariate_spearman": {
+        "frac_pose_expression": 0.5196614036429715,
+        "frac_remove_object": -0.2955550549153411,
+        "n_student_actions": -0.2906407712255604,
+        "frac_add_replace_object": -0.23749757061187507,
+        "frac_lighting_color": -0.20309272525858557,
+        "frac_background_scene": -0.10270694504840093,
+        "source_score": 0.1006490299448102,
+        "n_teacher_actions": 0.094829006971608,
+        "frac_camera_composition": -0.0744798605989454,
+        "student_resp_tokens": -0.06086375261094181,
+        "frac_attire": -0.050213688144378515,
+        "frac_other": 0.024945277489966413,
+        "teacher_resp_tokens": -0.015562412154401227,
+        "frac_interaction": -0.011443818408894831
+      },
+      "teacher_words": {
+        "pos": [
+          [
+            "shift",
+            0.401
+          ],
+          [
+            "gaze",
+            0.364
+          ],
+          [
+            "head",
+            0.347
+          ],
+          [
+            "raise",
+            0.287
+          ],
+          [
+            "rest",
+            0.284
+          ],
+          [
+            "left",
+            0.281
+          ],
+          [
+            "hand",
+            0.26
+          ],
+          [
+            "position",
+            0.234
+          ],
+          [
+            "arm",
+            0.234
+          ],
+          [
+            "right",
+            0.22
+          ],
+          [
+            "forward",
+            0.214
+          ],
+          [
+            "tilt",
+            0.191
+          ]
+        ],
+        "neg": [
+          [
+            "remove",
+            -0.285
+          ],
+          [
+            "crop",
+            -0.278
+          ],
+          [
+            "image",
+            -0.273
+          ],
+          [
+            "white",
+            -0.256
+          ],
+          [
+            "background",
+            -0.242
+          ],
+          [
+            "replace",
+            -0.232
+          ],
+          [
+            "removing",
+            -0.222
+          ],
+          [
+            "upper",
+            -0.19
+          ],
+          [
+            "scene",
+            -0.187
+          ],
+          [
+            "change",
+            -0.186
+          ],
+          [
+            "attire",
+            -0.182
+          ],
+          [
+            "introduce",
+            -0.18
+          ]
+        ]
+      },
+      "student_words": {
+        "pos": [
+          [
+            "saturation",
+            0.464
+          ],
+          [
+            "sharpen",
+            0.402
+          ],
+          [
+            "vignette",
+            0.398
+          ],
+          [
+            "increase",
+            0.356
+          ],
+          [
+            "image",
+            0.341
+          ],
+          [
+            "draw",
+            0.333
+          ],
+          [
+            "against",
+            0.314
+          ],
+          [
+            "detail",
+            0.301
+          ],
+          [
+            "out",
+            0.28
+          ],
+          [
+            "focus",
+            0.272
+          ],
+          [
+            "stand",
+            0.259
+          ],
+          [
+            "colors",
+            0.243
+          ]
+        ],
+        "neg": [
+          [
+            "reposition",
+            -0.453
+          ],
+          [
+            "dynamic",
+            -0.36
+          ],
+          [
+            "angle",
+            -0.344
+          ],
+          [
+            "depth",
+            -0.338
+          ],
+          [
+            "pose",
+            -0.335
+          ],
+          [
+            "composition",
+            -0.302
+          ],
+          [
+            "include",
+            -0.261
+          ],
+          [
+            "engaging",
+            -0.251
+          ],
+          [
+            "lighting",
+            -0.245
+          ],
+          [
+            "camera",
+            -0.24
+          ],
+          [
+            "capture",
+            -0.195
+          ],
+          [
+            "context",
+            -0.192
+          ]
+        ]
+      },
+      "examples_pos": [
+        "932/932_0.jpg",
+        "279/279_2.jpg",
+        "70/70_1.jpg",
+        "489/489_0.jpg"
+      ],
+      "examples_neg": [
+        "1126/1126_0.jpg",
+        "218/218_1.jpg",
+        "807/807_3.jpg",
+        "501/501_2.jpg"
+      ]
+    },
+    {
+      "pc": 3,
+      "explained_residual_var": 0.07349679202969056,
+      "teacher_share": 0.9036575942301014,
+      "covariate_spearman": {
+        "frac_camera_composition": -0.5348566638994275,
+        "frac_lighting_color": -0.4787701819309407,
+        "frac_add_replace_object": 0.28012481626332203,
+        "teacher_resp_tokens": -0.22015914099356415,
+        "frac_remove_object": 0.2070805056821417,
+        "frac_pose_expression": 0.19618248586914386,
+        "frac_attire": 0.1547865133498506,
+        "student_resp_tokens": 0.12760519890068803,
+        "n_student_actions": 0.06861231700902083,
+        "frac_other": 0.04630174838086266,
+        "frac_interaction": 0.02460153364372793,
+        "source_score": 0.01976184152978684,
+        "frac_background_scene": -0.013548212856259225,
+        "n_teacher_actions": -0.0034005679216948183
+      },
+      "teacher_words": {
+        "pos": [
+          [
+            "replace",
+            0.256
+          ],
+          [
+            "white",
+            0.233
+          ],
+          [
+            "black",
+            0.229
+          ],
+          [
+            "change",
+            0.201
+          ],
+          [
+            "wearing",
+            0.194
+          ],
+          [
+            "sitting",
+            0.189
+          ],
+          [
+            "remove",
+            0.187
+          ],
+          [
+            "standing",
+            0.18
+          ],
+          [
+            "shirt",
+            0.176
+          ],
+          [
+            "introduce",
+            0.174
+          ],
+          [
+            "place",
+            0.169
+          ],
+          [
+            "suit",
+            0.166
+          ]
+        ],
+        "neg": [
+          [
+            "focus",
+            -0.424
+          ],
+          [
+            "angle",
+            -0.423
+          ],
+          [
+            "lighting",
+            -0.41
+          ],
+          [
+            "image",
+            -0.399
+          ],
+          [
+            "crop",
+            -0.392
+          ],
+          [
+            "enhance",
+            -0.368
+          ],
+          [
+            "upper",
+            -0.357
+          ],
+          [
+            "removing",
+            -0.354
+          ],
+          [
+            "subject",
+            -0.346
+          ],
+          [
+            "face",
+            -0.336
+          ],
+          [
+            "reposition",
+            -0.296
+          ],
+          [
+            "effect",
+            -0.295
+          ]
+        ]
+      },
+      "student_words": {
+        "pos": [
+          [
+            "dynamic",
+            0.108
+          ],
+          [
+            "context",
+            0.107
+          ],
+          [
+            "additional",
+            0.103
+          ],
+          [
+            "composition",
+            0.099
+          ],
+          [
+            "balanced",
+            0.098
+          ],
+          [
+            "softer",
+            0.095
+          ],
+          [
+            "angle",
+            0.091
+          ],
+          [
+            "diffused",
+            0.09
+          ],
+          [
+            "depth",
+            0.087
+          ],
+          [
+            "background",
+            0.086
+          ],
+          [
+            "lighting",
+            0.085
+          ],
+          [
+            "clothing",
+            0.084
+          ]
+        ],
+        "neg": [
+          [
+            "sharpen",
+            -0.099
+          ],
+          [
+            "exposure",
+            -0.081
+          ],
+          [
+            "sky",
+            -0.076
+          ],
+          [
+            "unique",
+            -0.073
+          ],
+          [
+            "increase",
+            -0.072
+          ],
+          [
+            "reveal",
+            -0.064
+          ],
+          [
+            "dress",
+            -0.063
+          ],
+          [
+            "foreground",
+            -0.061
+          ],
+          [
+            "vignette",
+            -0.06
+          ],
+          [
+            "framing",
+            -0.059
+          ],
+          [
+            "leaves",
+            -0.056
+          ],
+          [
+            "between",
+            -0.048
+          ]
+        ]
+      },
+      "examples_pos": [
+        "1126/1126_0.jpg",
+        "1075/1075_5.jpg",
+        "271/271_1.jpg",
+        "634/634_3.jpg"
+      ],
+      "examples_neg": [
+        "374/374_1.jpg",
+        "1039/1039_3.jpg",
+        "534/534_4.jpg",
+        "475/475_5.jpg"
+      ]
+    },
+    {
+      "pc": 4,
+      "explained_residual_var": 0.058770282982875316,
+      "teacher_share": 0.4279466751232231,
+      "covariate_spearman": {
+        "student_resp_tokens": -0.5354270633388464,
+        "frac_attire": -0.14183000369391144,
+        "frac_interaction": 0.12596666189200445,
+        "teacher_resp_tokens": 0.11398254920347171,
+        "frac_camera_composition": 0.08891475085408126,
+        "n_teacher_actions": -0.08721100853520321,
+        "frac_remove_object": 0.0842490976379623,
+        "frac_pose_expression": -0.06206683858956082,
+        "frac_other": -0.02922041572307588,
+        "n_student_actions": 0.019793446160042763,
+        "source_score": 0.015141510666023593,
+        "frac_background_scene": 0.009641420784564661,
+        "frac_add_replace_object": -0.009262023458047478,
+        "frac_lighting_color": -0.003766162431456189
+      },
+      "teacher_words": {
+        "pos": [
+          [
+            "person",
+            0.227
+          ],
+          [
+            "individuals",
+            0.195
+          ],
+          [
+            "right",
+            0.192
+          ],
+          [
+            "left",
+            0.188
+          ],
+          [
+            "move",
+            0.161
+          ],
+          [
+            "towards",
+            0.133
+          ],
+          [
+            "holding",
+            0.131
+          ],
+          [
+            "second",
+            0.129
+          ],
+          [
+            "other",
+            0.129
+          ],
+          [
+            "facing",
+            0.123
+          ],
+          [
+            "remaining",
+            0.122
+          ],
+          [
+            "standing",
+            0.122
+          ]
+        ],
+        "neg": [
+          [
+            "hairstyle",
+            -0.223
+          ],
+          [
+            "change",
+            -0.207
+          ],
+          [
+            "modify",
+            -0.205
+          ],
+          [
+            "replace",
+            -0.169
+          ],
+          [
+            "diffused",
+            -0.155
+          ],
+          [
+            "alter",
+            -0.155
+          ],
+          [
+            "softer",
+            -0.152
+          ],
+          [
+            "neutral",
+            -0.149
+          ],
+          [
+            "effect",
+            -0.148
+          ],
+          [
+            "facial",
+            -0.145
+          ],
+          [
+            "dress",
+            -0.135
+          ],
+          [
+            "style",
+            -0.133
+          ]
+        ]
+      },
+      "student_words": {
+        "pos": [
+          [
+            "clarity",
+            0.192
+          ],
+          [
+            "subjects",
+            0.165
+          ],
+          [
+            "vibrancy",
+            0.152
+          ],
+          [
+            "balance",
+            0.15
+          ],
+          [
+            "facial",
+            0.145
+          ],
+          [
+            "exposure",
+            0.114
+          ],
+          [
+            "adjusting",
+            0.113
+          ],
+          [
+            "highlights",
+            0.109
+          ],
+          [
+            "color",
+            0.105
+          ],
+          [
+            "pose",
+            0.1
+          ],
+          [
+            "modify",
+            0.097
+          ],
+          [
+            "depth",
+            0.094
+          ]
+        ],
+        "neg": [
+          [
+            "against",
+            -0.449
+          ],
+          [
+            "stand",
+            -0.437
+          ],
+          [
+            "face",
+            -0.393
+          ],
+          [
+            "out",
+            -0.33
+          ],
+          [
+            "background",
+            -0.299
+          ],
+          [
+            "towards",
+            -0.29
+          ],
+          [
+            "subject",
+            -0.257
+          ],
+          [
+            "dress",
+            -0.209
+          ],
+          [
+            "effect",
+            -0.193
+          ],
+          [
+            "draw",
+            -0.181
+          ],
+          [
+            "clothing",
+            -0.178
+          ],
+          [
+            "subtle",
+            -0.174
+          ]
+        ]
+      },
+      "examples_pos": [
+        "1608/1608_1.jpg",
+        "1469/1469_6.jpg",
+        "236/236_3.jpg",
+        "553/553_2.jpg"
+      ],
+      "examples_neg": [
+        "847/847_1.jpg",
+        "766/766_0.jpg",
+        "489/489_0.jpg",
+        "35/35_3.jpg"
+      ]
+    },
+    {
+      "pc": 5,
+      "explained_residual_var": 0.04307879915567115,
+      "teacher_share": 0.6834997661277505,
+      "covariate_spearman": {
+        "teacher_resp_tokens": -0.47561831767285395,
+        "student_resp_tokens": 0.3598531759359557,
+        "n_teacher_actions": -0.27897380136750927,
+        "frac_remove_object": 0.2757626687378973,
+        "frac_camera_composition": 0.25837151203119324,
+        "frac_attire": -0.20008264369423157,
+        "frac_pose_expression": -0.19369922580495916,
+        "frac_lighting_color": -0.18431408138664265,
+        "frac_interaction": 0.1017574545316243,
+        "frac_other": 0.05962699103712376,
+        "frac_background_scene": -0.05815713021191577,
+        "frac_add_replace_object": -0.026245125544481062,
+        "n_student_actions": 0.01651990653736334,
+        "source_score": 0.0049886527837828135
+      },
+      "teacher_words": {
+        "pos": [
+          [
+            "crop",
+            0.317
+          ],
+          [
+            "image",
+            0.314
+          ],
+          [
+            "removing",
+            0.246
+          ],
+          [
+            "remove",
+            0.238
+          ],
+          [
+            "focus",
+            0.236
+          ],
+          [
+            "remaining",
+            0.233
+          ],
+          [
+            "lower",
+            0.223
+          ],
+          [
+            "upper",
+            0.199
+          ],
+          [
+            "blur",
+            0.158
+          ],
+          [
+            "frame",
+            0.14
+          ],
+          [
+            "stand",
+            0.133
+          ],
+          [
+            "part",
+            0.127
+          ]
+        ],
+        "neg": [
+          [
+            "modify",
+            -0.389
+          ],
+          [
+            "change",
+            -0.346
+          ],
+          [
+            "lighting",
+            -0.315
+          ],
+          [
+            "softer",
+            -0.29
+          ],
+          [
+            "diffused",
+            -0.275
+          ],
+          [
+            "effect",
+            -0.23
+          ],
+          [
+            "one",
+            -0.227
+          ],
+          [
+            "resting",
+            -0.216
+          ],
+          [
+            "shift",
+            -0.208
+          ],
+          [
+            "reducing",
+            -0.194
+          ],
+          [
+            "relaxed",
+            -0.191
+          ],
+          [
+            "alter",
+            -0.191
+          ]
+        ]
+      },
+      "student_words": {
+        "pos": [
+          [
+            "draw",
+            0.251
+          ],
+          [
+            "effect",
+            0.247
+          ],
+          [
+            "out",
+            0.242
+          ],
+          [
+            "against",
+            0.215
+          ],
+          [
+            "bring",
+            0.206
+          ],
+          [
+            "stand",
+            0.198
+          ],
+          [
+            "saturation",
+            0.196
+          ],
+          [
+            "subtle",
+            0.195
+          ],
+          [
+            "vignette",
+            0.179
+          ],
+          [
+            "center",
+            0.16
+          ],
+          [
+            "subjects",
+            0.155
+          ],
+          [
+            "brightness",
+            0.152
+          ]
+        ],
+        "neg": [
+          [
+            "subject",
+            -0.151
+          ],
+          [
+            "better",
+            -0.123
+          ],
+          [
+            "reposition",
+            -0.122
+          ],
+          [
+            "reduce",
+            -0.116
+          ],
+          [
+            "facial",
+            -0.116
+          ],
+          [
+            "context",
+            -0.109
+          ],
+          [
+            "features",
+            -0.105
+          ],
+          [
+            "pose",
+            -0.099
+          ],
+          [
+            "angle",
+            -0.096
+          ],
+          [
+            "crop",
+            -0.089
+          ],
+          [
+            "vibrancy",
+            -0.089
+          ],
+          [
+            "lighting",
+            -0.088
+          ]
+        ]
+      },
+      "examples_pos": [
+        "784/784_2.jpg",
+        "1578/1578_2.jpg",
+        "1566/1566_4.jpg",
+        "1241/1241_1.jpg"
+      ],
+      "examples_neg": [
+        "1392/1392_4.jpg",
+        "646/646_2.jpg",
+        "322/322_6.jpg",
+        "1143/1143_1.jpg"
+      ]
+    }
+  ]
+}

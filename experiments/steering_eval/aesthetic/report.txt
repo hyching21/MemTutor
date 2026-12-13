@@ -1,0 +1,23 @@
+310 photos. LAION aesthetic score (about 1-10, higher = better looking)
+original photos: mean 5.51
+
+[1] by group                 mean   change vs orig        improved   change diff to paper_beta0
+  (teacher re-shoot)     5.54   +0.026 [-0.009, +0.064]     50%
+  paper_beta0            5.64   +0.128 [+0.100, +0.157]     67%
+  orig_fixed_m0p5        5.63   +0.116 [+0.075, +0.157]     69%     -0.012 [-0.053, +0.029]
+  dorth_fixed_m0p3       5.66   +0.148 [+0.114, +0.180]     70%     +0.019 [-0.010, +0.049]
+  orig_per_image         5.61   +0.101 [+0.067, +0.134]     64%     -0.028 [-0.059, +0.002]
+  dorth_per_image        5.62   +0.110 [+0.080, +0.141]     65%     -0.018 [-0.045, +0.010]
+  orig_per_image_cont    5.63   +0.117 [+0.080, +0.153]     66%     -0.012 [-0.046, +0.022]
+  flux_empty             5.55   +0.036 [+0.013, +0.060]     57%     -0.092 [-0.119, -0.066]
+
+[2] same-aspect run (100 photos): change vs original, square output on the same photos in brackets
+  paper_beta0            +0.063   [+0.127]
+  orig_per_image         +0.022   [+0.070]
+  flux_empty             -0.021   [+0.025]
+
+[3] relations (unique edits, within the same photo)
+  RM change per +1 aesthetic point          +8.36% [+5.61, +11.19]
+  aesthetic change per +0.1 DINO similarity -0.039 [-0.059, -0.019]
+  across all edits: corr(aesthetic change, RM) +0.18
+  corr(original aesthetic, original memorability) +0.21

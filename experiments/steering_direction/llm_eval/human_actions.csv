@@ -1,0 +1,151 @@
+﻿id,text,category,specificity :posing、semantics、framing、lighting none / specific、partial  vague
+1,ensure the person is looking directly at the camera,posing,specific
+2,Switch the man's suit from black to a dark blue color,semantics,specific
+3,Ensure the hat is positioned correctly on the head,semantics,specific
+4,The image provided does not contain any text or a scene that can be described or analyzed for actions to improve memorability,none,vague
+5,adjust the woman's hat to sit properly on her head,semantics,specific
+6,Adjust the lighting to create a softer shadow effect,lighting,specific
+7,ensure both individuals are seated with their bodies facing forward,posing,specific
+8,adjust the lighting to reduce shadows on the girl's face,lighting,specific
+9,smooth the hair back,semantics,specific
+10,Alter the pose to a more dynamic stance,posing,partial
+11,Remove any objects in the background that are not part of the scene,semantics,partial
+12,The image provided does not depict a scene with actions or objects that can be described or analyzed in terms of improving memorability,none,vague
+13,ensure both hands are down by the sides,posing,specific
+14,ensure the lighting is consistent across the face,lighting,specific
+15,lower the camera to rest on the tripod,framing,specific
+16,Ensure the shawl is draped over the shoulders with the hood covering the hair,semantics,specific
+17,reduce shadows,lighting,specific
+18,adjust the angle of the camera to a frontal view,framing,specific
+19,"Adjust the background elements, such as the trees and sky, to maintain consistency with the new perspective",semantics,partial
+20,hold the camera with both hands,posing,specific
+21,Ensure the head is centered,framing,specific
+22,reposition the red flowered pillow to the side,semantics,specific
+23,adjust the subject's pose to face slightly more towards the camera,posing,specific
+24,"Adjust the lighting to create a softer shadow on the face, enhancing the overall clarity and focus on the subject",lighting,specific
+25,Change the outfit to a different style and color,semantics,partial
+26,adjust the hand position so the ring is more visible,posing,specific
+27,adjust the angle of the photo to capture a more intimate family moment,framing,specific
+28,add different props or objects,semantics,partial
+29,"Adjust the lighting to create a softer, more intimate atmosphere",lighting,specific
+30,"Adjust the lighting to create a warm and inviting atmosphere, highlighting the natural beauty of the surroundings",lighting,specific
+31,adjust the lighting to eliminate shadows,lighting,specific
+32,Introduce a mural with Chinese characters and decorative elements in the background,semantics,specific
+33,"Adjust the lighting to create a warm, romantic ambiance",lighting,specific
+34,hold the light bulbs closer to the face,posing,specific
+35,face forward,posing,specific
+36,Turn the head to face the other person,posing,specific
+37,adjust the position of the hand holding the sword to rest at the side,posing,specific
+38,"The image shows a person with a beard and mustache, wearing a black beanie, holding a harmonica to their mouth with their right hand",none,vague
+39,bend the elbow,posing,specific
+40,Consider the following approach to improve the memorability of the image:,none,vague
+41,Shift the person's gaze slightly to the side to create a more contemplative expression,posing,specific
+42,"Adjust the angle to a closer, more intimate perspective, emphasizing facial features",posing,specific
+43,"Ensure the background remains consistent with the park setting, but clear of any additional objects",semantics,partial
+44,Ensure the bouquet is held by the first person in a similar manner,semantics,specific
+45,Shift the camera to the left,framing,specific
+46,"The background is blurred, focusing attention on the individual",framing,specific
+47,ensure the stupa is centered in the frame,framing,specific
+48,"Since the image does not depict a text-rich scenario, the previous instructions about analyzing text content do not apply",none,vague
+49,Remove any items that are not related to reading or studying,semantic,specific
+50,Ensure the shoulders are relaxed and the head is facing forward,posing,specific
+51,adjust the position of the daisy so it rests on the left hand,semantics,specific
+52,position the camera at waist level with the strap across the body,framing,specific
+53,Adjust the dress so it falls naturally,semantics,specific
+54,adjust the scarf to cover the shoulder,semantics,specific
+55,"Ensure the lighting is dimmer to emphasize the nighttime ambiance, with the Ferris wheel and city lights providing ambient illumination",lighting,specific
+56,"Maintain the snowy landscape and mountainous background, but shift the lighting to create a softer, more diffused effect due to the cloud cover",lighting,specific
+57,"Adjust the angle to show both individuals fully, ensuring their faces are clearly visible",framing,specific
+58,Ensure the child is standing straight with feet together,posing,specific
+59,Ensure the gaze is directed towards the left side,posing,specific
+60,Change the pose to a more engaging stance,posing,partial
+61,Remove the pillow,semantics,specific
+62,Include other people or objects in the scene to add complexity,semantics,specific
+63,Adjust the lighting to create a softer shadow on the ground,lighting,specific
+64,Remove the gloves and any other accessories,semantics,specific
+65,ensure the person is centered in the frame,framing,specific
+66,"Crop the image to emphasize the couple, removing the expansive view of the temple and sky",framing,specific
+67,Reorient the perspective to a frontal view,framing,specific
+68,bring the red envelope closer to the body,semantics,specific
+69,adjust the camera to be held at chest level,semantics,specific
+70,Ensure the lighting is even and soft to reduce shadows on their faces,lighting,specific
+71,adjust the angle to capture a different perspective,framing,specific
+72,adjust the dress to sit naturally,semantics,specific
+73,"Adjust the hairstyle to appear slightly more voluminous and styled differently, with a focus on the bangs",semantics,specific
+74,adjust the dress so that it drapes evenly over the body,semantics,specific
+75,Ensure the left arm is bent at the elbow and positioned near the waist,posing,specific
+76,Remove or rearrange the items on the bed to create a different scene,semantics,specific
+77,adjust the lighting to be brighter,lighting,specific
+78,Remove any objects they are holding,semantics,specific
+79,move the woman slightly to the left,posing,specific
+80,Ensure the wedding dress is properly positioned with the train of the dress on the floor,semantics,specific
+81,Shift the perspective to a more frontal view of the person,framing,specific
+82,adjust the angle to show more of the surroundings,framing,specific
+83,"Reposition the individuals to face each other, with the person in the red dress holding the other person's hand",posing,specific
+84,Alter the facial expression to convey a different emotion,posing,specific
+85,Raise the right arm upwards with the hand open,posing,specific
+86,Adjust the position of the standing person so they are leaning on the bamboo structure with their head resting on their hand,posing,specific
+87,ensure the hair is neatly tucked behind the ears,semantics,specific
+88,Adjust the position of the right hand to hold the right light bulb lower,posing,specific
+89,Remove the person in the blue dress,semantics,specific
+90,move the glass of water closer to the center,semantics,specific
+91,Here is a revised instruction based on the image content:,none,vague
+92,Remove any visible tattoos,semantics,specific
+93,"Shift the focus to emphasize the woman's dress and hat, making sure the background remains consistent with the mountainous landscape and lake",framing,specific
+94,ensure the head is centered,framing,specific
+95,Ensure the mouth is closed and relaxed,posing,specific
+96,"adjust the hair to be behind the ear, and slightly tilt the head",semantics,specific
+97,bend the right arm at the elbow,posing,specific
+98,The clock on the small table should be moved to a position where it is no longer visible,semantics,specific
+99,"Crop the image to focus more on the upper bodies of the couple, removing the lower part of the woman's dress and the floor",framing,specific 
+100,"The person on the right should sit upright, holding the guitar with both hands",posing,specific
+101,Ensure the facial expression is neutral and the gaze is directed forward,posing,specific
+102,"Crop the image to focus on the upper body and face, removing the lower body and background elements",framing,specific
+103,Align the central axis,framing,specific
+104,Ensure the person's hands are resting gently on the rose,posing,specific
+105,"Change the position of the person so they are sitting with their legs crossed, facing forward",posing,specific
+106,place the cup on the table,semantics,specific
+107,Shift the person in the white dress to the left,posing,specific
+108,Remove the person standing in the background near the water,semantics,specific
+109,Raise the right hand to rest on the knee,posing,specific
+110,Stand straight,posing,specific
+111,Ensure the lighting is softer and more even to enhance the romantic atmosphere,lighting,specific
+112,Adjust the lighting to be more even,lighting,specific
+113,"Ensure the lighting highlights their faces and expressions, creating a warm and intimate atmosphere",lighting,specific
+114,Adjust the white dress so it is spread out on the ground,semantics,specific
+115,adjust the angle to show more of the staircase,framing,specific
+116,"Reposition the couple to face each other, ensuring they are centered in the frame",posing,specific
+117,Consider the following actions to improve the memorability of the image:,none,vague
+118,Raise the left arm to hold the umbrella,posing,specific
+119,Change the hand position from resting on the head to resting on the lap,posing,specific
+120,"Dim the lighting slightly to create a more intimate atmosphere, focusing on warm tones",lighting,specific
+121,Remove the hand covering the mouth,posing,specific
+122,adjust the position of the sword so it rests on the shoulder,semantics,specific
+123,ensure the facial expression is neutral,posing,specific
+124,position the watermelon on the left thigh,semantics,specific
+125,"Adjust the angle to focus more on the couple, reducing the visibility of the stained glass windows",framing,specific
+126,"Ensure both individuals are centered in the frame, with the chandelier directly above them",framing,specific
+127,adjust the legs to be parallel,posing,specific
+128,reposition the person to sit more centrally,posing,specific
+129,Adjust the woman's dress so it flows naturally,semantics,specific
+130,Ensure the background elements like the tree and grass remain consistent,semantics,specific
+131,adjust the lighting to create a softer ambiance,lighting,specific
+132,position the sun to cast a soft glow on the couple,lighting,specific
+133,ensure both feet are flat on the ground,posing,specific
+134,"gaze straight ahead, feet shoulder-width apart, body relaxed, head held high, shoulders back, eyes open, mouth closed, arms at your sides, and legs straight",posing,specific
+135,Brighten the lighting to create a more even illumination across the scene,lighting,specific
+136,"capturing a closer, more intimate angle",framing,specific
+137,adjust the gaze to be directly at the camera,posing,specific
+138,position the camera at waist level with the lens facing forward,framing,specific
+139,tilt the head slightly to the right,posing,specific
+140,It appears to be a still image of a person,none,vague
+141,adjust the camera to face forward,framing,specific
+142,"Ensure the background elements, such as the camera and boxes, remain in place",semantics,specific
+143,There are no actions or objects that can be described or analyzed further in this context,none,vague
+144,"Adjust the lighting to create a softer, more diffused effect, enhancing the overall mood",lighting,specific
+145,"Style the girl's hair into an updo with curls, resembling a historical hairstyle",semantics,specific
+146,Modify the lighting to create a different mood or atmosphere,lighting,specific
+147,center the main subject,framing,specific
+148,Adjust the lighting to create a brighter and more natural ambiance,lighting,specific
+149,adjust the angle to eliminate any obstructions in the foreground,framing,specific
+150,place the paper on the table,semantics,specific

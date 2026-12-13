@@ -204,3 +204,7 @@ pyrightconfig.json
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,python
+
+# Downloaded by hand, see README_PROJECT.md (ResMem is over GitHub's 100 MB limit)
+ckpt/resmem/
+ckpt/aesthetic/

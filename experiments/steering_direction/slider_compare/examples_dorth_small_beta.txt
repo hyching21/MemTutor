@@ -1,0 +1,183 @@
+Same test images across beta (orthogonal axis 'dorth', layer 12). Image id = PPR10K source image path.
+Group A: the 6 examples quoted in chat (images where beta=-0.3 has >=1 non-posing action).
+Group B: 14 random test images (no filtering), to judge typical quality.
+
+=== [A] 1093/1093_3.jpg   scene 1093   source_score 0.629   target 1093/1093_8.jpg
+  [teacher]    Adjust the position of the person on the left to face slightly more towards the person on the right. | Move the person on the right slightly to the left to create a closer proximity between the two individuals. | Ensure both individuals are standing with their shoulders aligned more closely together. | Adjust the angle of the head of the person on the left to look more towards the person on the right. | Reposition the arm of the person on the left to rest more naturally by their side.
+  [beta_0    ] Stand side by side, facing forward, with arms relaxed at the sides
+  [dorth_m0p1] Rotate the person on the left to face forward, adjust the person on the right to sit with their legs crossed, and ensure both individuals are standing upright
+  [dorth_m0p2] Rotate the person on the left to face forward, adjust the person on the right to sit with their legs crossed, and ensure both individuals are looking directly at the camera
+  [dorth_m0p3] Rotate the person on the left to face forward, adjust the person on the right to sit down, and ensure both are looking at the camera | Remove the red hat and the white outfit with black text, replacing it with a white outfit with black text and a red flower accessory
+  [beta_m0p5 ] Reposition the individuals to face each other, ensuring both are centered in the frame | Adjust the angle of the camera to capture a more frontal view of both individuals | Remove the red hat from the woman and replace it with a similar accessory that matches the theme | Ensure the man's jacket is buttoned up and the woman's dress is adjusted to show the same pattern | Brighten the overall lighting to create a more even exposure | Remove any background distractions to focus solely on the two individuals
+  [beta_p0p5 ] Stand straight, face forward, and place one hand on the hip while the other hangs by the side
+
+=== [A] 1246/1246_4.jpg   scene 1246   source_score 0.723   target 1246/1246_3.jpg
+  [teacher]    Reposition the couple to a closer, more intimate stance against a dark stone structure. | Adjust the angle to focus more on the couple, reducing the visibility of the background architecture. | Shift the lighting to create a softer, more subdued ambiance, highlighting the couple's attire. | Crop the image to emphasize the couple, removing the expansive view of the temple and sky.
+  [beta_0    ] Reposition the couple to face each other more directly, with the man slightly turning towards the woman | Adjust the woman's dress so it drapes more naturally over her arms | Ensure both individuals are standing upright with their feet flat on the ground | Remove any objects from the scene that are not part of the couple or the background structure
+  [dorth_m0p1] Reposition the couple to face each other, with the man in a suit and the woman in a red dress, standing in front of the temple structure
+  [dorth_m0p2] Reposition the couple to face each other, with the man in a suit and the woman in a red dress, standing in front of the temple entrance
+  [dorth_m0p3] Reposition the couple to face each other, with the man in a suit and the woman in a red dress, standing in front of the temple entrance | Remove any other people or objects from the scene | Adjust the lighting to be brighter and more even, simulating daylight | Ensure the temple is clearly visible in the background with its intricate carvings
+  [beta_m0p5 ] Reposition the couple to the center of the frame, facing each other directly | Remove the cloudy sky and replace it with a clear blue sky | Adjust the lighting to be brighter and more even | Remove the grass and replace it with a paved area | Add more architectural details to the background structure
+  [beta_p0p5 ] Stand straight, face each other directly, and hold hands gently in front of the body
+
+=== [A] 130/130_4.jpg   scene 130   source_score 0.717   target 130/130_2.jpg
+  [teacher]    Remove the autumn leaves from the top of the frame to clear the view. | Shift the perspective to a lower angle, focusing on the couple standing under the stone arches. | Replace the wooden bridge with a stone pathway leading to the arches. | Eliminate the castle in the background, introducing a more open sky with a hint of sunset. | Adjust the lighting to create a softer, more diffused effect, reducing shadows. | Reposition the couple to stand closer together, facing each other under the arches. | Introduce potted plants on either side of the pathway near the arches.
+  [beta_0    ] Move the couple closer to the center of the frame, adjust the angle to show more of the castle, and ensure the leaves are out of the way
+  [dorth_m0p1] Move the couple closer to the camera, have them face each other, and adjust the angle to capture more of the castle in the background
+  [dorth_m0p2] Reposition the couple to face each other, ensuring they are centered in the frame | Adjust the angle of the camera to a slightly lower perspective to capture more of the castle's architecture | Move the bride's hand to rest gently on the groom's shoulder | Ensure both individuals are looking directly at the camera with a slight smile | Adjust the lighting to reduce shadows on the faces and create a more even illumination
+  [dorth_m0p3] Reposition the couple to face each other, ensuring they are centered in the frame | Adjust the angle of the camera to a slightly lower perspective, capturing more of the castle's facade | Move the bride's bouquet to her left hand and have her hold the groom's arm with her right hand | Ensure both are looking directly at the camera | Remove any objects or distractions from the foreground and background to create a clear view of the couple and the castle
+  [beta_m0p5 ] Reposition the couple to the center of the bridge, ensuring they are facing each other | Adjust the angle of the camera to capture the castle from a slightly different perspective, emphasizing the archway | Remove the autumn leaves from the top of the image and replace them with a clear sky | Ensure the water in the moat reflects the castle and the couple accurately
+  [beta_p0p5 ] Raise the left arm, bend the right arm to hold the left hand, and position the left leg slightly forward
+
+=== [A] 670/670_8.jpg   scene 670   source_score 0.793   target 670/670_6.jpg
+  [teacher]    Replace the red lantern with a black umbrella adorned with red floral patterns. | Add large red feathered wings to the back of the outfit. | Adjust the pose to a more dynamic and slightly turned position, with one hand resting on the hip and the other near the face. | Enhance the headpiece with additional gold and red details, making it more elaborate. | Introduce a more dramatic and intense facial expression with bold makeup, focusing on dark eyes and red lips.
+  [beta_0    ] Stand up straight, place both hands on the hips, and adjust the red dress to cover the chest and lapels | Ensure the facial expression is neutral and direct | Remove the red lantern from the hand and let it hang by the side | Adjust the hair to fall naturally over the shoulders
+  [dorth_m0p1] Stand up straight, place hands on hips, and remove the red lantern | Adjust the red dress to cover the body properly, ensuring the headpiece is centered and secure
+  [dorth_m0p2] Change the position of the left hand to rest on the thigh, adjust the gaze to look directly at the camera, and ensure the red lantern is held in front with both hands
+  [dorth_m0p3] Rotate the person to face forward, adjust the position of the legs to be crossed at the ankles, and ensure the arms are resting on the lap with hands clasped | Remove the lantern and adjust the hair accessories to match the new orientation
+  [beta_m0p5 ] Remove the red lantern and adjust the woman's pose to be more centered | Change the expression to a neutral one | Remove the gold headpiece and replace it with a simpler design | Alter the lighting to reduce shadows and create a more even illumination | Remove the red curtain and replace it with a plain background | Adjust the woman's outfit to a different style while keeping the red color scheme | Remove any additional objects or decorations from the scene
+  [beta_p0p5 ] Raise the right hand to hold the red lantern, bend the left leg slightly, and position the left foot flat on the ground
+
+=== [A] 123/123_2.jpg   scene 123   source_score 0.662   target 123/123_1.jpg
+  [teacher]    Move the couple from the wooden bridge to a grassy area near a lake | Adjust the background to feature a rocky cliff and a clear blue lake instead of trees and mountains | Change the bride's pose so she is standing with her hand near her face, smiling | Ensure the groom is standing beside the bride with his hands clasped in front of him | Remove the wooden railing and pathway from the scene
+  [beta_0    ] Stand still, face each other, hold hands, gaze into each other's eyes, and smile
+  [dorth_m0p1] Reposition the bride and groom to face each other, with the groom holding the bride's hands and the bride holding her bouquet | Adjust the angle of the camera to capture them from a slightly lower perspective, emphasizing their expressions and connection | Ensure the background remains consistent, with the mountains and trees in the same positions
+  [dorth_m0p2] Reposition the bride and groom to face each other, have them hold hands, and adjust their attire to be more formal | Remove any objects they might be holding and ensure the background scenery remains consistent
+  [dorth_m0p3] Reposition the bride and groom to face each other, with the groom holding the bride's hands and the bride holding a bouquet | Adjust the background to show a clear view of the lake and mountains, with the wooden bridge in the foreground | Ensure the couple is centered in the frame, with the bride's dress flowing behind her | Remove any objects from the grass and have the groom's left hand holding the bride's right hand
+  [beta_m0p5 ] Reposition the bride and groom closer together, have them face each other, and adjust their attire to be more formal | Add a photographer capturing the moment and include a scenic background with mountains and a lake | Remove the stone wall and wooden bridge, and replace the grassy area with a wooden walkway | Ensure the lighting is consistent with a sunny day
+  [beta_p0p5 ] Stand straight, face forward, and hold the hands together in front of the body
+
+=== [A] 683/683_6.jpg   scene 683   source_score 0.831   target 683/683_1.jpg
+  [teacher]    Remove the camera from the person's hands | Adjust the person's gaze to look slightly off to the side | Shorten the hair length to shoulder-length | Change the background to a bright, blurred outdoor scene with visible greenery | Modify the lighting to create a softer, more diffused effect | Adjust the person's expression to a neutral or slightly contemplative look
+  [beta_0    ] Look directly at the camera, smile slightly, and adjust the camera to be held at chest level
+  [dorth_m0p1] Look directly at the camera, smile slightly, and adjust the camera to be held at chest level
+  [dorth_m0p2] Look directly at the camera, smile slightly, and adjust the camera to be held at eye level
+  [dorth_m0p3] Change the camera angle to a more direct view, adjust the facial expression to a smile, and ensure the flower is placed on the cheek instead of the forehead
+  [beta_m0p5 ] Change the camera angle, adjust the facial expression, alter the background, modify the hairstyle, and change the clothing
+  [beta_p0p5 ] Shift the camera to the left, lower the right hand, and adjust the gaze slightly to the right
+
+=== [B] 81/81_1.jpg   scene 81   source_score 0.694   target 81/81_3.jpg
+  [teacher]    Adjust the position of the hand to touch the hat gently. | Shift the gaze downward and slightly to the side. | Tilt the head slightly to the left. | Ensure the scarf drapes naturally over the shoulders. | Maintain the same lighting and background ambiance.
+  [beta_0    ] Look directly at the camera, maintain a neutral facial expression, and adjust the hand to rest on the hip
+  [dorth_m0p1] Look directly at the camera, maintain a neutral facial expression, and adjust the hand to rest naturally by the side
+  [dorth_m0p2] Rotate the person to face forward, adjust the hand to rest on the hip, and ensure the gaze is directed straight ahead
+  [dorth_m0p3] Rotate the person to face forward, adjust the hand position to rest on the hip, and ensure the gaze is directed straight ahead
+  [beta_m0p5 ] Enhance the lighting to create a more dramatic effect, adjust the angle to show more of the subject's face, and change the subject's pose to make them more engaged with the camera
+  [beta_p0p5 ] Raise the right hand to the mouth, tilt the head slightly to the left, and adjust the fur hat to sit more centrally on the head
+
+=== [B] 872/872_3.jpg   scene 872   source_score 0.762   target 872/872_4.jpg
+  [teacher]    Reposition the individuals so that they stand side by side, facing forward, with the person in the suit on the left and the person in the dress on the right. | Adjust the posture of the person in the suit to have their hands in their pockets and their head slightly tilted to the side. | Adjust the posture of the person in the dress to have one hand on their hip and the other arm relaxed by their side. | Ensure the dress flows naturally to the ground, maintaining its elegant drape. | Remove any additional figures from the scene to focus solely on the two main individuals. | Maintain the background and lighting to preserve the atmosphere and setting.
+  [beta_0    ] Stand closer together, gaze into each other's eyes, and hold hands
+  [dorth_m0p1] Reposition the couple to face each other, with the man holding the woman's waist and the woman holding the man's shoulders | Adjust the woman's dress so it flows naturally and they both look at each other | Ensure the background remains consistent with the wooden deck and cloudy sky
+  [dorth_m0p2] Reposition the couple to face each other, with the man holding the woman's waist and the woman holding the man's shoulders | Adjust the angle of the camera to a slightly lower perspective, capturing both individuals in the frame | Ensure the background remains consistent, with the wooden deck and cloudy sky
+  [dorth_m0p3] Reposition the couple to face each other, with the man gently holding the woman's waist and the woman holding the man's shoulders | Adjust the angle of the camera to a slightly lower perspective, capturing both individuals in the frame | Ensure the background remains consistent, with the wooden deck and cloudy sky still visible
+  [beta_m0p5 ] Reposition the couple to face each other more directly, ensuring the man is holding the woman closer | Adjust the woman's dress so it flows more naturally with the movement | Brighten the overall scene slightly to enhance visibility of details | Shift the perspective to a slightly lower angle to capture more of the wooden floor and less of the sky | Ensure the clouds in the background are more prominent and varied in size
+  [beta_p0p5 ] Turn the head to face forward, place the left hand gently on the right arm, and adjust the posture to stand straight
+
+=== [B] 851/851_1.jpg   scene 851   source_score 0.732   target 851/851_7.jpg
+  [teacher]    Adjust the angle of the subject to face more towards the right. | Shift the background to a more blurred and uniform blue tone, removing the rocky and green elements. | Reposition the subject's hands to rest on the lap, with fingers gently clasped. | Modify the lighting to create a softer, more diffused effect, reducing shadows on the face. | Enhance the blue hues in the attire, making the fabric appear more vibrant and translucent. | Add a delicate veil to the hairstyle, draping it over the shoulders and back.
+  [beta_0    ] Stand straight, gaze forward, hold the sword with both hands, and position the left hand on the hip
+  [dorth_m0p1] Stand still, gaze forward, hands clasped in front, hair neatly tied with a blue ribbon, wearing a blue robe with white sleeves, holding a white feather fan in the left hand, standing on a rock by a lake with greenery in the background
+  [dorth_m0p2] Rotate the person to face forward, adjust the position of the hand holding the sword to rest by the side, and ensure the gaze is directed straight ahead
+  [dorth_m0p3] Rotate the person to face forward, adjust the position of the hand holding the sword to rest at the side, and ensure the gaze is directed straight ahead
+  [beta_m0p5 ] Enhance the clarity and focus of the image, adjust the angle to capture a more engaging pose, incorporate a more vibrant background, and add subtle details to the attire for a unique look
+  [beta_p0p5 ] Raise the right hand to rest on the hip, bend the left arm slightly, and adjust the position of the sword so it rests on the shoulder
+
+=== [B] 648/648_4.jpg   scene 648   source_score 0.869   target 648/648_0.jpg
+  [teacher]    Move the individuals from standing in front of a wooden door to sitting on a stone bench against a wall with a mural. | Adjust the attire of the individuals to maintain consistency with the new setting. | Introduce a mural with Chinese characters and decorative elements in the background. | Position the individuals closer together, with one leaning towards the other affectionately. | Add a yellow fruit in the hand of the individual on the right. | Include a decorative stone pillar on the left side of the scene. | Ensure the lighting and shadows match the new environment, creating a cohesive look.
+  [beta_0    ] Stand straight, face forward, hands by your sides, eyes looking straight ahead
+  [dorth_m0p1] Reposition the individuals to face each other, with the person in the white dress holding a small bouquet and the other person standing with hands clasped | Adjust the background elements to create a more symmetrical composition, ensuring both individuals are centered
+  [dorth_m0p2] Reposition the individuals to face each other, with the person in the white dress holding a small bouquet and the other person standing with hands clasped | Adjust the background elements to create a more symmetrical composition, ensuring both individuals are centered
+  [dorth_m0p3] Reposition the individuals to face each other, engage in a conversation, and adjust the camera angle to capture both individuals from the waist up | Remove any objects that may be obstructing the view of the individuals | Ensure the background remains consistent while altering the positions and interactions of the individuals
+  [beta_m0p5 ] Reposition the individuals to face each other, creating a more engaging interaction | Adjust the lighting to be softer and more even, reducing harsh shadows | Remove the potted plants and replace them with a different type of greenery that complements the setting | Change the attire of the individuals to something more formal or themed, enhancing the overall atmosphere | Alter the background elements slightly to introduce new visual interest while maintaining the overall scene composition
+  [beta_p0p5 ] Shift the left foot slightly forward, align the body to the left, and turn the head to face forward | Raise the right hand to rest on the hip and adjust the left hand to hold the right arm | Ensure the shoulders are relaxed and the posture is upright
+
+=== [B] 1416/1416_3.jpg   scene 1416   source_score 0.718   target 1416/1416_4.jpg
+  [teacher]    Adjust the position of the couple to stand upright facing each other. | Dim the overall lighting to create a silhouette effect against the sunset. | Shift the sun's position lower in the sky to enhance the sunset ambiance. | Remove the foreground objects to create a clear view of the couple and the horizon. | Darken the sky to transition from day to evening, emphasizing the sunset colors.
+  [beta_0    ] Position the couple closer together, facing each other, with their foreheads touching | Adjust the woman's legs to be bent at the knees and her feet flat on the ground | Ensure both individuals are looking into each other's eyes
+  [dorth_m0p1] Move closer to the couple, adjust the camera angle to a lower position, focus on capturing the couple's embrace, and ensure the background is slightly blurred to emphasize the subjects
+  [dorth_m0p2] Reposition the couple to face each other, with their foreheads touching, and adjust their posture to be more relaxed | Remove the handbag from the scene | Ensure the background remains consistent with the sunset and the horizon
+  [dorth_m0p3] Reposition the couple to face each other, with their foreheads touching, and adjust their posture to be more relaxed | Remove the background elements such as the sunset and the distant mountains, replacing them with a plain, featureless background | Ensure the lighting is softer and more even, eliminating harsh shadows | Adjust the angle of the camera to a slightly lower perspective, capturing the couple from a more eye-level viewpoint
+  [beta_m0p5 ] Reposition the couple to face each other, ensuring they are both smiling and looking into the camera | Adjust the lighting to create a softer, more intimate atmosphere | Remove any objects in the foreground that might distract from the couple | Ensure the background remains consistent with the sunset and landscape
+  [beta_p0p5 ] Turn the head to face the other person, place the hands gently on the other person's shoulders, and lean in closer for a more intimate embrace
+
+=== [B] 1314/1314_2.jpg   scene 1314   source_score 0.890   target 1314/1314_1.jpg
+  [teacher]    Replace the person in the white suit with a woman wearing a white lace dress | Adjust the pose of the person to have one hand resting on the railing and the other hanging by the side | Ensure the woman is looking towards the right side | Modify the hairstyle to be styled in an updo | Change the background slightly to maintain consistency with the new pose and attire
+  [beta_0    ] Look straight ahead, hands in pockets, standing upright
+  [dorth_m0p1] Look straight ahead, hands in pockets, standing still
+  [dorth_m0p2] Rotate the person to face forward, adjust the suit jacket to be buttoned, and ensure the hands are in the pockets
+  [dorth_m0p3] Rotate the person to face forward, adjust the suit jacket to be buttoned, and ensure the hands are in the pockets
+  [beta_m0p5 ] Change the background to a more scenic view, adjust the person's pose to be more dynamic, and add a hat to the outfit
+  [beta_p0p5 ] Raise the right hand to the pocket, adjust the left hand to rest on the right arm, and slightly tilt the head to the right
+
+=== [B] 51/51_0.jpg   scene 51   source_score 0.868   target 51/51_2.jpg
+  [teacher]    Adjust the angle of the head to face slightly more to the side. | Raise the right arm and position the hand gracefully near the face. | Shift the gaze to look over the shoulder. | Tilt the body slightly to the right to create a more dynamic pose. | Enhance the lighting to create a brighter and more vibrant atmosphere. | Adjust the position of the hair accessories to maintain symmetry. | Modify the background focus to emphasize the subject more prominently.
+  [beta_0    ] Stand straight, face forward, hands clasped in front, gaze directly ahead, and maintain a neutral expression
+  [dorth_m0p1] Stand straight, face forward, hands clasped in front, eyes looking directly ahead, and maintain a neutral expression
+  [dorth_m0p2] Change the pose to a more engaging stance, adjust the facial expression to be more approachable, and modify the attire to something more distinctive and memorable
+  [dorth_m0p3] Change the pose to a more engaging stance, adjust the facial expression to be more approachable, and modify the attire to something more distinctive and memorable
+  [beta_m0p5 ] Enhance the clarity and focus of the person in traditional attire, adjust the angle to show more of the surroundings, and add more vibrant greenery in the background
+  [beta_p0p5 ] Shift the left arm to rest on the waist, bend the right elbow, and let the right hand gently touch the left arm
+
+=== [B] 1007/1007_2.jpg   scene 1007   source_score 0.804   target 1007/1007_1.jpg
+  [teacher]    Crop the image to focus on the upper body and face, removing the lower body and background elements. | Adjust the angle to a more frontal view, centering the face. | Enhance the lighting to create a softer, more even illumination on the face. | Remove any background distractions to create a blurred effect behind the subject. | Ensure the subject's hand is positioned near the forehead, with fingers slightly spread.
+  [beta_0    ] Stand up straight, place both hands on the yellow and black striped pole, and adjust the position of the legs to be closer together
+  [dorth_m0p1] Stand up, place hands on hips, and face forward with a neutral expression
+  [dorth_m0p2] Rotate the person to face forward, adjust the arm to rest by the side, and ensure the legs are crossed at the ankles
+  [dorth_m0p3] Rotate the person to face forward, adjust the arm to rest on the knee, and ensure the legs are crossed at the ankles
+  [beta_m0p5 ] Change the pose to a more dynamic one, add a distinctive accessory, alter the background to something more unique, and adjust the lighting to create a different mood
+  [beta_p0p5 ] Raise the left arm and bend it at the elbow, placing the hand on the head | Straighten the right leg and bend the right arm at the elbow, placing the hand on the thigh | Ensure both feet are flat on the ground
+
+=== [B] 344/344_0.jpg   scene 344   source_score 0.765   target 344/344_6.jpg
+  [teacher]    Crop the image to focus on the upper body of the person, removing the lower body and background elements. | Adjust the angle to capture a closer, more intimate portrait of the person's face and upper torso. | Reposition the person's head to face slightly upwards and to the side, creating a contemplative expression. | Reduce the visibility of the surrounding foliage, keeping only a few leaves in the frame to frame the person's face. | Enhance the lighting to create a softer, more diffused effect on the person's face and clothing.
+  [beta_0    ] Look at the camera, smile, and adjust your hair
+  [dorth_m0p1] Reposition the person to face forward, adjust the angle of the head to be more centered, ensure the arms are relaxed by the sides, and slightly alter the facial expression to a neutral or more engaging pose
+  [dorth_m0p2] Reposition the person to face forward, adjust the angle to show more of the front, and ensure the person is centered in the frame | Remove any objects they might be holding and have them stand with their hands by their sides | Ensure the background remains consistent with the same elements visible
+  [dorth_m0p3] Reposition the person to face forward, adjust the angle to show more of the front, and ensure the person is centered in the frame | Remove any objects they might be holding and have them stand with their hands by their sides | Ensure the background remains consistent with the same elements visible
+  [beta_m0p5 ] Alter the angle of the shot to capture more of the surroundings, include a variety of background elements, and adjust the subject's pose to face slightly more towards the camera
+  [beta_p0p5 ] Stand straight, face forward, and place hands gently on the sides of the dress
+
+=== [B] 987/987_1.jpg   scene 987   source_score 0.772   target 987/987_0.jpg
+  [teacher]    Adjust the position of the couple so they are standing side by side facing forward. | Ensure the man's left hand is in his pocket and the woman's right hand is resting on the railing. | Reposition the colorful prayer flags to appear more symmetrical and evenly distributed around the couple. | Shift the woman's gaze slightly to the left and adjust her posture to be more upright. | Move the man's head slightly to the left to look at the woman, and adjust his posture to stand more straight. | Ensure the background scenery, including the mountains and lake, remains consistent but adjust the angle slightly for a more centered view.
+  [beta_0    ] Face each other, arms around each other, standing close, smiling at each other
+  [dorth_m0p1] Pivot the couple to face each other directly, with the man's arm around the woman's shoulder and the woman's hand gently touching the man's chest | Adjust the woman's dress to be more centered and ensure both are looking at each other
+  [dorth_m0p2] Reposition the couple to face each other directly, with the man holding the woman's hand and the woman holding the man's arm | Adjust the angle of the camera to a slightly lower perspective, capturing both individuals in a more intimate pose | Ensure the background elements, such as the flags and landscape, remain consistent while focusing on the couple's interaction
+  [dorth_m0p3] Reposition the couple to face each other directly, with the man holding the woman's hand and the woman holding the man's arm | Adjust the angle of the camera to a slightly lower perspective, capturing both individuals in a more intimate pose | Ensure the background elements, such as the flags and landscape, remain consistent while focusing on the couple's interaction
+  [beta_m0p5 ] Reposition the couple to face each other more directly, ensuring both are fully visible and engaged in a close embrace | Adjust the angle of the camera to capture the scenic background more prominently, including the lake and mountains | Remove any objects that might be obstructing the view or detracting from the main subjects | Ensure the couple is centered in the frame, with the colorful flags and banners framing the scene on both sides
+  [beta_p0p5 ] Turn the head to face forward, lower the hand from the ear, and relax the arm by the side
+
+=== [B] 1064/1064_2.jpg   scene 1064   source_score 0.891   target 1064/1064_3.jpg
+  [teacher]    Adjust the pose to a side profile with a slight turn of the head and a gentle smile. | Lower the right arm and hold the ball in the left hand, resting it on the hip. | Shift the weight to the left leg, bending the right knee slightly. | Ensure the hair is styled similarly, with the same accessories in place. | Maintain the same outfit and background color.
+  [beta_0    ] Stand straight with feet together, hold the colorful ball in front with both hands, and look directly at the camera
+  [dorth_m0p1] Stand straight, hold the ball in front with both hands, and look directly at the camera
+  [dorth_m0p2] Stand straight, facing forward, holding the colorful ball in front with both hands, wearing the red outfit with white stripes on the socks, and looking directly at the camera
+  [dorth_m0p3] Rotate the person to face forward, adjust the pose to have both arms relaxed by the sides, and ensure the person is standing straight | Remove the colorful ball and the red outfit, replacing it with a white outfit | Ensure the person is wearing white socks and white shoes | Adjust the background to a plain setting without any additional objects
+  [beta_m0p5 ] Alter the pose to a more dynamic stance, change the outfit to something more unique, add distinctive accessories, modify the background to a more vibrant setting, and adjust the lighting to create a different mood
+  [beta_p0p5 ] Raise the right arm to hold the ball, bend the left leg slightly, and turn the head to the left
+
+=== [B] 422/422_5.jpg   scene 422   source_score 0.884   target 422/422_2.jpg
+  [teacher]    Straighten the back and lift the head to an upright position. | Lower the arms to rest on the floor beside the body. | Shift the weight to sit down on the heels with legs bent at the knees. | Adjust the legs to form a split position with one leg extended forward and the other bent to the side. | Place one hand on the extended leg and the other on the bent knee for support.
+  [beta_0    ] Stand straight with feet together, arms at sides, head facing forward
+  [dorth_m0p1] Stand straight with feet together, arms at sides, head facing forward
+  [dorth_m0p2] Stand straight with feet together, arms at sides, and head facing forward
+  [dorth_m0p3] Stand straight with feet together, hands by the sides, and head facing forward
+  [beta_m0p5 ] Stand straight with feet together, hands by sides, and head facing forward
+  [beta_p0p5 ] Bend the left leg, bend the torso to the left, and place the hands on the floor
+
+=== [B] 1409/1409_2.jpg   scene 1409   source_score 0.780   target 1409/1409_5.jpg
+  [teacher]    Reposition the subject from a leaning pose on a ledge to a seated position at a table. | Adjust the subject's gaze from looking into the distance to looking directly at the camera. | Replace the background from a blurred outdoor scene with a sunset to an indoor setting with a neutral backdrop. | Change the subject's hand position from resting on a ledge to holding a drink with a straw. | Modify the lighting from warm, golden hour light to a cooler, more diffused indoor light.
+  [beta_0    ] Look straight ahead, hands placed gently on the railing, with a calm and composed posture
+  [dorth_m0p1] Rotate the person to face forward, adjust the hand position to rest on the railing, and ensure the gaze is directed towards the camera
+  [dorth_m0p2] Rotate the person to face forward, adjust the hand position to rest on the railing, and ensure the gaze is directed towards the camera
+  [dorth_m0p3] Rotate the person to face forward, adjust the hand position to rest on the railing, and ensure the gaze is directed towards the camera
+  [beta_m0p5 ] Change the angle of the person's gaze, adjust the position of the hands, alter the background to a different scene, modify the lighting to create a different ambiance, and add or remove objects in the scene to create a new context
+  [beta_p0p5 ] Turn the head to face forward, lower the hand from the railing, and relax the arm by the side
+
+=== [B] 733/733_1.jpg   scene 733   source_score 0.708   target 733/733_0.jpg
+  [teacher]    Adjust the position of the head to face slightly more towards the left. | Move the right hand from the chin to rest on the knee. | Shift the body posture to a more seated position with legs crossed. | Ensure the left arm is resting on the lap with the hand gently holding the skirt. | Tilt the head slightly to the right to create a relaxed expression.
+  [beta_0    ] Adjust the hair to be neatly tucked behind the ear, ensure the sweater is properly buttoned, and position the hands on the lap with fingers relaxed
+  [dorth_m0p1] Look directly at the camera, adjust hair to be neatly tucked behind the ear, and ensure both hands are resting on the lap with fingers relaxed
+  [dorth_m0p2] Change the hairstyle to a different style, adjust the facial expression to a more neutral or engaging pose, and modify the clothing to a different outfit
+  [dorth_m0p3] Change the hairstyle to a different style, adjust the facial expression to a more neutral or engaging look, alter the clothing to something different, and modify the background to a different setting
+  [beta_m0p5 ] Change the hairstyle to a different style, adjust the facial expression to a more neutral or engaging look, alter the clothing to something more distinctive, and modify the background to a different setting
+  [beta_p0p5 ] Raise the right hand to the chin, rest the left hand on the right knee, and adjust the posture to sit more upright

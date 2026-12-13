@@ -1,0 +1,62 @@
+
+=== mean_response/12  (train 1253, test 314) ===
+[1] consistency
+  cos(d_i, d_bar): mean 0.742, quantiles(5/25/50/75/95) [0.522, 0.695, 0.77, 0.819, 0.865], negative 0.0%
+  ||mean d|| / mean ||d||: 0.748  (random-sign null 0.027)
+  energy share along d_bar: 57.8%
+  residual PCA cum. EV (1/5/10/20/50): [0.12, 0.394, 0.507, 0.622, 0.767], participation ratio 25.1
+  split-half cos of d_bar: 0.999
+[2] structure (residuals)
+  kmeans K: silhouette / NMI(category): K=2: 0.139/0.017, K=3: 0.133/0.067, K=4: 0.127/0.170, K=5: 0.120/0.160, K=6: 0.114/0.178, K=8: 0.110/0.166  (random labels silhouette -0.008)
+  residual cos within category 0.128 vs overall 0.000
+  dominant categories: {'pose_expression': 912, 'interaction': 40, 'camera_composition': 132, 'lighting_color': 19, 'attire': 19, 'background_scene': 11, 'add_replace_object': 84, 'remove_object': 32, 'other': 4}
+[3] routing on test (cos / residual R^2)
+  global           0.742 / +0.000   d_bar (paper)
+  cat_oracle       0.764 / +0.074   upper bound: true dominant category
+  cat_mix_oracle   0.763 / +0.072   upper bound: true category mixture
+  cat_knn          0.738 / -0.011   category guessed by kNN(20) vote on image features
+  cat_soft_knn     0.745 / +0.011   category vectors mixed by kNN(20) neighbour proportions
+  clu2_oracle      0.762 / +0.070   upper bound: cluster chosen with true d
+  clu2_knn         0.741 / -0.014   cluster chosen by kNN(20) on image features
+  clu4_oracle      0.783 / +0.161   upper bound: cluster chosen with true d
+  clu4_knn         0.734 / -0.051   cluster chosen by kNN(20) on image features
+  clu8_oracle      0.803 / +0.236   upper bound: cluster chosen with true d
+  clu8_knn         0.721 / -0.097   cluster chosen by kNN(20) on image features
+  knn              0.761 / +0.066   kNN k=50
+  ridge            0.772 / +0.102   kernel ridge lam=3.88e+04
+[4] adaptive alpha (Spearman rho, perm p)
+  norm_vs_source_score     +0.063 (p=0.025)
+  proj_vs_source_score     +0.045 (p=0.110)
+  norm_vs_score_gap        -0.046 (p=0.110)
+  proj_vs_score_gap        -0.018 (p=0.540)
+
+=== mean_prompt/12  (train 1253, test 314) ===
+[1] consistency
+  cos(d_i, d_bar): mean 0.666, quantiles(5/25/50/75/95) [0.4, 0.591, 0.699, 0.764, 0.831], negative 0.1%
+  ||mean d|| / mean ||d||: 0.668  (random-sign null 0.028)
+  energy share along d_bar: 46.5%
+  residual PCA cum. EV (1/5/10/20/50): [0.282, 0.523, 0.602, 0.688, 0.803], participation ratio 10.2
+  split-half cos of d_bar: 0.998
+[2] structure (residuals)
+  kmeans K: silhouette / NMI(category): K=2: 0.273/0.006, K=3: 0.201/0.043, K=4: 0.130/0.078, K=5: 0.129/0.086, K=6: 0.129/0.099, K=8: 0.120/0.127  (random labels silhouette -0.014)
+  residual cos within category 0.112 vs overall 0.000
+  dominant categories: {'pose_expression': 912, 'interaction': 40, 'camera_composition': 132, 'lighting_color': 19, 'attire': 19, 'background_scene': 11, 'add_replace_object': 84, 'remove_object': 32, 'other': 4}
+[3] routing on test (cos / residual R^2)
+  global           0.665 / +0.000   d_bar (paper)
+  cat_oracle       0.688 / +0.054   upper bound: true dominant category
+  cat_mix_oracle   0.690 / +0.054   upper bound: true category mixture
+  cat_knn          0.661 / -0.007   category guessed by kNN(20) vote on image features
+  cat_soft_knn     0.668 / +0.007   category vectors mixed by kNN(20) neighbour proportions
+  clu2_oracle      0.731 / +0.172   upper bound: cluster chosen with true d
+  clu2_knn         0.606 / -0.150   cluster chosen by kNN(20) on image features
+  clu4_oracle      0.745 / +0.227   upper bound: cluster chosen with true d
+  clu4_knn         0.608 / -0.168   cluster chosen by kNN(20) on image features
+  clu8_oracle      0.777 / +0.305   upper bound: cluster chosen with true d
+  clu8_knn         0.591 / -0.221   cluster chosen by kNN(20) on image features
+  knn              0.686 / +0.048   kNN k=100
+  ridge            0.698 / +0.078   kernel ridge lam=3.88e+04
+[4] adaptive alpha (Spearman rho, perm p)
+  norm_vs_source_score     +0.013 (p=0.620)
+  proj_vs_source_score     +0.023 (p=0.402)
+  norm_vs_score_gap        +0.004 (p=0.895)
+  proj_vs_score_gap        +0.000 (p=0.992)

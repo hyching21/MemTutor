@@ -1,0 +1,16 @@
+4609 clauses judged (460 control clauses with an unchanged photo)
+control (judge sees no change): yes 1% / partly 0% / no 95% / already 3%
+
+share of clauses FLUX carried out (yes / partly / no / already), by suggestion type, over all edits:
+  posing     n= 2784  55% / 14% / 31% / 0%
+  semantics  n= 1336  28% / 8% / 64% / 0%
+  framing    n=  229  20% / 29% / 51% / 0%
+  lighting   n=  260  27% / 12% / 61% / 0%
+
+by group (share 'yes'; per photo: mean over its clauses):
+  paper_beta0          n= 1009  yes 55%   posing 60%  semantics 30%  framing 39%  lighting 0%
+  orig_fixed_m0p5      n= 1413  yes 29%   posing 36%  semantics 26%  framing 18%  lighting 29%
+  dorth_fixed_m0p3     n= 1238  yes 41%   posing 54%  semantics 29%  framing 19%  lighting 25%
+  orig_per_image       n= 1256  yes 38%   posing 53%  semantics 23%  framing 16%  lighting 25%
+  dorth_per_image      n= 1227  yes 49%   posing 59%  semantics 28%  framing 23%  lighting 24%
+  orig_per_image_cont  n= 1294  yes 33%   posing 48%  semantics 24%  framing 17%  lighting 26%

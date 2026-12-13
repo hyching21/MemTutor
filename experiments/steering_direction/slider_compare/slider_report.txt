@@ -1,0 +1,28 @@
+axis: mean_response/12 layer 12, cos(u, paper vector) = +0.361
+images: 314   Spearman(beta, per-image posing share): axis=+0.748, axis_dorth=+0.691, axis_torth=+0.788
+
+run         kind         beta     posing share [95% CI]     change vs paper [95% CI]    sem   frm   lig  acts words empty vague concr  fail
+beta_m1     axis         -1.0  0.074 [0.059,0.091]   -0.791 [-0.828,-0.754]   0.73 0.04 0.16   4.5  13.3  0.00  0.30  0.13  0.58
+beta_m0p5   axis         -0.5  0.409 [0.367,0.456]   -0.456 [-0.505,-0.406]   0.40 0.06 0.13   2.7  17.1  0.00  0.35  0.20  0.10
+beta_0      axis         +0.0  0.865 [0.832,0.898]   +0.000 [+0.000,+0.000]   0.07 0.07 0.00   1.5  17.4  0.00  0.01  0.56  0.00
+beta_p0p5   axis         +0.5  0.962 [0.945,0.977]   +0.097 [+0.061,+0.135]   0.01 0.03 0.00   1.4  17.6  0.00  0.00  0.87  0.00
+beta_p1     axis         +1.0  0.968 [0.949,0.984]   +0.103 [+0.067,+0.140]   0.03 0.00 0.00   1.1  16.3  0.00  0.00  0.97  0.00
+dorth_m1    axis_dorth   -1.0  0.126 [0.110,0.141]   -0.739 [-0.775,-0.703]   0.71 0.08 0.08   5.7  14.6  0.00  0.14  0.24  0.81
+dorth_m0p5  axis_dorth   -0.5  0.218 [0.188,0.248]   -0.647 [-0.689,-0.604]   0.65 0.04 0.08   3.3  15.0  0.00  0.10  0.25  0.56
+dorth_m0p3  axis_dorth   -0.3  0.659 [0.619,0.698]   -0.206 [-0.253,-0.159]   0.26 0.04 0.03   2.2  19.0  0.00  0.12  0.38  0.05
+dorth_m0p2  axis_dorth   -0.2  0.765 [0.729,0.798]   -0.100 [-0.145,-0.055]   0.18 0.03 0.02   1.9  19.3  0.00  0.10  0.42  0.02
+dorth_m0p1  axis_dorth   -0.1  0.829 [0.794,0.861]   -0.036 [-0.071,-0.002]   0.12 0.05 0.01   1.7  18.3  0.00  0.04  0.51  0.00
+dorth_p0p5  axis_dorth   +0.5  0.965 [0.947,0.981]   +0.100 [+0.063,+0.137]   0.00 0.03 0.00   1.5  16.0  0.00  0.00  0.78  0.00
+torth_m1    axis_torth   -1.0  0.151 [0.136,0.167]   -0.714 [-0.750,-0.678]   0.68 0.11 0.06   7.0  14.7  0.00  0.11  0.22  0.91
+torth_m0p5  axis_torth   -0.5  0.205 [0.182,0.227]   -0.660 [-0.699,-0.621]   0.67 0.06 0.06   4.2  15.2  0.00  0.10  0.26  0.74
+torth_p0p5  axis_torth   +0.5  0.975 [0.960,0.988]   +0.109 [+0.076,+0.142]   0.00 0.02 0.00   1.5  16.0  0.01  0.00  0.79  0.00
+rand_m1     random       -1.0  0.465 [0.429,0.502]   -0.401 [-0.448,-0.354]   0.48 0.05 0.01   4.1  19.0  0.07  0.18  0.25  0.13
+rand_m0p5   random       -0.5  0.779 [0.741,0.817]   -0.086 [-0.131,-0.039]   0.17 0.04 0.01   1.7  18.1  0.00  0.07  0.46  0.02
+rand_p0p5   random       +0.5  0.832 [0.798,0.864]   -0.033 [-0.072,+0.004]   0.05 0.11 0.00   1.9  16.9  0.00  0.01  0.64  0.00
+rand_p1     random       +1.0  0.552 [0.517,0.585]   -0.319 [-0.360,-0.275]   0.35 0.07 0.03   5.7  13.1  0.04  0.09  0.38  0.11
+
+Read: an axis works as a slider if posing share rises with beta (Spearman > 0, CIs of
+change vs paper exclude 0 at |beta| > 0) while rand_* runs stay near 0. Check acts/words/
+empty for broken generations and vague/concr for generic advice (keyword proxies;
+teacher ~0.12/0.47, zero-shot student ~0.40/0.12). fail = share of images whose output describes
+the image, removes the main subject or refuses (regex proxy; per-type rates in the csv).

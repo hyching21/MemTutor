@@ -1,0 +1,24 @@
+teacher posing share (test) 0.421;  image-only predictor test R2 +0.232
+run set: dorth {-1.0: 'dorth_m1', -0.5: 'dorth_m0p5', -0.3: 'dorth_m0p3', -0.2: 'dorth_m0p2', -0.1: 'dorth_m0p1', 0.0: 'beta_0', 0.5: 'dorth_p0p5'}
+betas allowed for per-image policies: [-0.3, 0.0, 0.5]
+cross-fitted: 5 random half-splits x 2 (choose on one half, evaluate on the other)
+chosen on val halves: fixed beta {-0.3: 10}; oracle_bin (pos,neg) {(0.5, -0.3): 10}; pred_bin (pos,neg) {(0.5, -0.3): 9, (0.5, 0.0): 1}
+
+policy        posing          corr  agree    mae  fail   shuffled corr shuffled agree p(corr)
+fixed_-1.0     0.126 +0.004±0.084  0.403  0.333  0.81
+fixed_-0.5     0.219 +0.058±0.056  0.445  0.335  0.56
+fixed_-0.3     0.660 +0.109±0.086  0.487  0.390  0.05
+fixed_-0.2     0.762 +0.147±0.077  0.516  0.434  0.02
+fixed_-0.1     0.828 +0.204±0.073  0.532  0.471  0.00
+fixed_+0.0     0.863 +0.106±0.069  0.513  0.514  0.00
+fixed_+0.5     0.965 +0.080±0.055  0.535  0.556  0.00
+fixed_chosen   0.660 +0.109±0.086  0.487  0.390  0.05          +0.109          0.487   1.000
+oracle_bin     0.820 +0.524±0.047  0.597  0.416  0.01          +0.092          0.515   0.000
+oracle_cont    0.670 +0.163±0.067  0.494  0.384  0.04          +0.107          0.491   0.110
+pred_bin       0.775 +0.292±0.072  0.534  0.422  0.02          +0.083          0.510   0.003
+pred_cont      0.675 +0.157±0.073  0.504  0.386  0.04          +0.107          0.490   0.056
+
+corr ± = sd over the evaluation halves. A per-image policy carries real per-image
+information only if it beats its shuffled control (same betas, random images).
+fixed_chosen / *_bin pairs / calibration curve are picked on the other half only;
+pred_* use only train statistics for thresholds and quantile mapping.

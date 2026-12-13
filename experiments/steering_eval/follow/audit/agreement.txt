@@ -1,0 +1,55 @@
+Human blind audit vs follow judge. Sample: 30 posing + 30 semantics, each half judge-yes / half judge-not-yes.
+
+[all 60]  n=60
+  4-way exact agreement        67%   kappa +0.48
+  yes vs not-yes agreement     82% [72%, 90%]   kappa +0.63
+  judge yes  -> human yes 73%, yes+partly 77%  (n=30)
+  judge not-yes -> human yes 10%, yes+partly 40%  (n=30)
+
+[excluding 3 non-instruction clauses (#37 #39 #55)]  n=57
+  4-way exact agreement        67%   kappa +0.48
+  yes vs not-yes agreement     82% [72%, 91%]   kappa +0.65
+  judge yes  -> human yes 76%, yes+partly 79%  (n=29)
+  judge not-yes -> human yes 11%, yes+partly 43%  (n=28)
+
+[posing (excl. non-instructions)]  n=29
+  4-way exact agreement        72%   kappa +0.56
+  yes vs not-yes agreement     90% [76%, 100%]   kappa +0.79
+  judge yes  -> human yes 87%, yes+partly 87%  (n=15)
+  judge not-yes -> human yes 7%, yes+partly 43%  (n=14)
+
+[semantics (excl. non-instructions)]  n=28
+  4-way exact agreement        61%   kappa +0.39
+  yes vs not-yes agreement     75% [57%, 89%]   kappa +0.50
+  judge yes  -> human yes 64%, yes+partly 71%  (n=14)
+  judge not-yes -> human yes 14%, yes+partly 43%  (n=14)
+
+confusion (rows human, cols judge), excl. non-instructions
+                 yes   partly       no  already
+  yes             22        1        2        0
+  partly           1        2        7        0
+  no               3        0       14        0
+  already          3        1        1        0
+
+estimated true 'done' rate, reweighting the audit to the judge's real yes share (excl. non-instructions)
+  posing     judge yes 55% -> human-yes estimate 51%, yes+partly 67%
+  semantics  judge yes 28% -> human-yes estimate 28%, yes+partly 51%
+
+by steering version (yes vs not-yes agreement, excl. non-instructions)
+  beta_0       n=13  77%
+  beta_m0p5    n=17  100%
+  beta_p0p5    n= 6  67%
+  dorth_m0p3   n=18  78%
+  dorth_p0p5   n= 3  67%
+
+disagreements (id, category, version, human -> judge, p_yes)
+  #04 posing    beta_p0p5   no      -> yes     0.44
+  #14 posing    dorth_p0p5  no      -> yes     0.81
+  #20 semantics dorth_m0p3  yes     -> no      0.09
+  #23 semantics beta_0      no      -> yes     0.47
+  #25 posing    beta_p0p5   yes     -> partly  0.34
+  #26 semantics dorth_m0p3  partly  -> yes     0.49
+  #27 semantics beta_0      yes     -> no      0.05
+  #29 semantics beta_0      already -> yes     0.68
+  #46 semantics dorth_m0p3  already -> yes     0.94
+  #51 semantics dorth_m0p3  already -> yes     0.69

@@ -1,0 +1,9 @@
+310 photos (perplexity of the suggestion; lower = more natural for the plain model)
+group                   mean  median     mean log-ppl diff to paper_beta0
+paper_beta0            11.95    7.84
+orig_fixed_m0p5         5.49    4.06    -0.688 [-0.779, -0.596]  (x0.50)
+dorth_fixed_m0p3        5.46    4.93    -0.558 [-0.644, -0.475]  (x0.57)
+orig_per_image          7.21    5.17    -0.406 [-0.504, -0.303]  (x0.67)
+dorth_per_image         7.09    5.43    -0.382 [-0.478, -0.287]  (x0.68)
+orig_per_image_cont     6.40    4.68    -0.516 [-0.603, -0.429]  (x0.60)
+teacher                 5.27    4.81    -0.573 [-0.655, -0.493]  (x0.56)

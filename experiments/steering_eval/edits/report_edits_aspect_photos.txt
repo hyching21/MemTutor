@@ -1,0 +1,5 @@
+100 photos
+group                    IR      RM         IR diff to paper_beta0         RM diff to paper_beta0
+paper_beta0           77.0%  +7.36%
+orig_per_image        80.0%  +6.76%       +3.00 [  -7.00,  +13.00]       -0.61 [  -2.68,   +1.45]
+flux_empty            71.0%  +4.19%       -6.00 [ -15.00,   +3.00]       -3.18 [  -4.91,   -1.53]

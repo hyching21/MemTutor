@@ -1,3 +1,5 @@
+> **Course project:** this copy of MemCoach adds input-dependent steering and a re-examination of the evaluation. Start with [README_PROJECT.md](README_PROJECT.md). Below is the authors' original README.
+
 <div align="center">
     
 <a href="https://laitifranz.github.io/MemCoach/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Project_Page-green" alt="Project Page"></a>

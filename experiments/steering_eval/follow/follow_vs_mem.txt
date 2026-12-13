@@ -1,0 +1,28 @@
+1202 unique edits with >=1 posing/semantics clause (judge 'yes' = carried out)
+RM_src: % change vs original photo.  d_empty: score(edit) - score(empty-instruction edit), x100.
+win: share of edits scoring above the empty-instruction edit of the same photo.
+empty-instruction edit itself: RM_src +3.82%
+
+[1] by status (unique edits)
+  status        n                     RM_src                    d_empty   win
+  followed    208    +7.34% [ +5.83,  +8.96]    +2.51 [ +1.50,  +3.55]   62%
+  partial     715    +7.32% [ +6.28,  +8.41]    +2.61 [ +1.88,  +3.33]   62%
+  failed      279    +5.32% [ +4.09,  +6.55]    +1.04 [ +0.19,  +1.87]   59%
+
+[2] within the same photo (photo fixed effect): score change per +1.0 follow share
+  RM_src (%)    +2.25 [ +1.02,  +3.63]   (302 photos with differing follow shares)
+  score x100    +1.65 [ +0.64,  +2.64]   (302 photos with differing follow shares)
+
+[3] by group (per photo, each group's own edit)
+  group                 fail follow      RM_src followed+partial              RM_src failed     d_empty followed+partial             d_empty failed
+  paper_beta0            16%    57%      +7.02% [ +5.89,  +8.16]    +6.48% [ +4.78,  +8.15]       +2.66 [ +1.84,  +3.47]     +0.90 [ -0.42,  +2.19]
+  orig_fixed_m0p5        39%    29%      +8.03% [ +6.11,  +9.93]    +5.22% [ +3.31,  +7.21]       +2.97 [ +1.65,  +4.31]     +0.96 [ -0.53,  +2.35]
+  dorth_fixed_m0p3       24%    42%      +8.17% [ +6.82,  +9.50]    +5.73% [ +3.60,  +8.01]       +3.42 [ +2.39,  +4.47]     +1.29 [ +0.18,  +2.42]
+  orig_per_image         28%    42%      +7.48% [ +5.98,  +9.01]    +5.09% [ +3.08,  +7.12]       +2.63 [ +1.65,  +3.58]     +0.96 [ -0.25,  +2.22]
+  dorth_per_image        19%    50%      +7.22% [ +5.78,  +8.71]    +4.50% [ +2.41,  +6.73]       +2.33 [ +1.35,  +3.35]     +1.01 [ -0.32,  +2.32]
+  orig_per_image_cont    34%    36%      +8.47% [ +6.78, +10.20]    +5.28% [ +3.54,  +7.06]       +3.51 [ +2.34,  +4.67]     +0.88 [ -0.22,  +1.98]
+  (followed vs failed compares different photos and suggestions: descriptive, not causal)
+
+[4] by clause category: mean d_empty of edits by whether a clause of that category was carried out
+  posing     carried out n= 810  +2.69 [ +2.02,  +3.38]   not carried out n= 323  +1.71 [ +0.97,  +2.45]
+  semantics  carried out n= 270  +3.10 [ +1.92,  +4.35]   not carried out n= 385  +2.17 [ +1.37,  +2.93]

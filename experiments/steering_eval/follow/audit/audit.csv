@@ -1,0 +1,61 @@
+id,category,clause,human (yes/partly/no/already)
+1,semantics,adjust the hat to rest on their lap,yes
+2,posing,adjust the position of the left hand so that it rests on the right knee,already
+3,posing,ensure the facial expression is neutral,partly
+4,posing,adjust the position of the right foot to rest on the ground,no
+5,semantics,remove the cans from the hair,yes
+6,semantics,adjust the position of the clouds to match the new sky,no
+7,semantics,change the background to a more vibrant setting,yes
+8,posing,lower the hand holding the fan,no
+9,semantics,adjust the angle of the fan,yes
+10,posing,Reposition the child to face forward,no
+11,semantics,Add or remove objects in the scene to change the context,no
+12,posing,Ensure the person is looking directly at the camera with a neutral expression,yes
+13,posing,Look directly at the camera,no
+14,posing,Straighten the left arm,no
+15,semantics,Remove any empty chairs from the scene,partly
+16,posing,adjust the head to a neutral position,partly
+17,semantics,modify the background to a darker theme,no
+18,posing,face forward,partly
+19,posing,"Reposition the person to sit upright, facing the camera directly",yes
+20,semantics,Remove the fan,yes
+21,posing,"Look straight ahead, hands in pockets, standing upright",yes
+22,semantics,ensure the bench is empty,yes
+23,semantics,adjust the hair to fall neatly,no
+24,posing,position the hands on the lap with fingers relaxed,yes
+25,posing,Straighten the left arm,yes
+26,semantics,Remove all red rose petals from the bathtub and the surrounding area,partly
+27,semantics,Reposition the hammock so it is centered and both individuals are comfortably seated,yes
+28,semantics,Modify the background to include more distinctive or memorable elements,no
+29,semantics,place the plant on the table,already
+30,semantics,Remove the white wedding dress and veil from the bride,partly
+31,posing,"bend it at the elbow, placing the hand on the hip",yes
+32,posing,"Reposition the couple to face each other, with the man holding the umbrella over both of them",partly
+33,semantics,Change the attire of the individuals to different outfits while keeping the formal theme,no
+34,semantics,replace the drink with a different beverage,partly
+35,semantics,"Alter the attire to more formal, elegant clothing, with the person on the left wearing a suit and the person on the right in a long, flowing dress",yes
+36,posing,bend the right arm slightly,yes
+37,semantics,There are no other objects or people in the scene,no
+38,posing,place both hands on the wall,partly
+39,semantics,"The person is wearing a white shirt with the word ""white"" written on it",no
+40,posing,Rotate the person to face forward,yes
+41,posing,Reposition the hand to rest on the hip,no
+42,semantics,"Change the hairstyle to a shorter, more casual look",yes
+43,posing,make sure the hands are holding the scroll correctly,no
+44,posing,adjust the hands to rest on the knees,yes
+45,semantics,Remove the hat,yes
+46,semantics,ensure the veil is flowing behind them,already
+47,posing,adjust the right hand to hold the left arm,no
+48,semantics,Rearrange the people and houses to create a more dynamic scene,no
+49,posing,Sit up straight,yes
+50,posing,Adjust the boy's posture so he is standing straight with his hands by his sides,already
+51,semantics,ensure the dog is wearing a collar,already
+52,semantics,adjust the hair to be more styled,no
+53,posing,place the hand on the hip,yes
+54,semantics,"Remove the woman in the blue dress, the staircase, and the surrounding area to clear the scene",partly
+55,posing,The image shows a person in a specific pose with a unique arrangement of white spherical objects,no
+56,posing,Lower the hand from the chin,yes
+57,semantics,switch the yellow pillow with a pink one,yes
+58,posing,shift the gaze slightly to the side,yes
+59,posing,Shift the left arm to rest on the hip,yes
+60,semantics,change the person's outfit to a different style,no
