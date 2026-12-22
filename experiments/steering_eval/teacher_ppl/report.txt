@@ -1,0 +1,10 @@
+310 photos. Perplexity of the TEACHER's suggestion under the steered model (the paper's definition; lower = better)
+group                          mean  median     mean diff to paper_beta0
+plain model (no steering)      5.27    4.82    +0.28 [+0.17, +0.40]
+paper_beta0                    4.99    4.62
+orig_fixed_m0p5                4.67    4.28    -0.33 [-0.40, -0.25]
+dorth_fixed_m0p3               4.83    4.41    -0.16 [-0.21, -0.10]
+orig_per_image                 5.93    5.16    +0.94 [+0.72, +1.18]
+dorth_per_image                5.60    4.92    +0.61 [+0.47, +0.77]
+orig_per_image_cont            4.76    4.33    -0.23 [-0.31, -0.14]
+dorth_fallback                 4.83    4.42    -0.16 [-0.20, -0.11]

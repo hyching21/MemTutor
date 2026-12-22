@@ -1,5 +1,6 @@
-"""Perplexity of each comparison group's suggestions, as in the authors' evaluation
-(src/pipelines/evaluation/perplexity/runner.py): the plain InternVL3.5-8B (no steering)
+"""Perplexity of each comparison group's OWN suggestions. This is not the paper's definition (the
+steered model reading the teacher's suggestion): see teacher_ppl.py for that. It follows the
+released runner and config (src/pipelines/evaluation/perplexity/runner.py): the plain InternVL3.5-8B (no steering)
 reads the photo plus the suggestion as its answer; perplexity of the answer tokens.
 Lower = the suggestion reads more like something the model itself would write.
 

@@ -1,0 +1,26 @@
+310 photos. Means over photos; differences are paired, with 95% bootstrap intervals.
+Teacher: advice metrics = the teacher's text; image metrics = the real target photo of the scene.
+FLUX edits from the teacher's advice (published by the authors, 309 of these photos): IR 85.4%, RM +11.92%
+followed by FLUX, pooled over clauses: paper_beta0 55%, dorth_fixed_m0p3 41%, dorth_fallback 44%
+
+metric                               paper  dorth -0.3  fall-back  teacher      dorth -0.3 minus paper       fall-back minus paper
+IR %                                 77.42       78.06      79.03    99.68        +0.65 [-4.19, +5.48]        +1.61 [-2.90, +6.13]
+RM %                                  6.93        7.55       8.13    20.38        +0.63 [-0.49, +1.74]        +1.21 [+0.15, +2.26]
+IR % (ResMem)                        65.16       67.74      67.10    55.48        +2.58 [-3.55, +8.39]        +1.94 [-3.55, +7.74]
+RM % (ResMem)                         4.55        4.45       4.33     2.28        -0.10 [-1.19, +0.89]        -0.22 [-1.20, +0.72]
+perplexity                            4.99        4.83       4.83        -        -0.16 [-0.21, -0.10]        -0.16 [-0.21, -0.11]
+posing share %                       86.70       54.09      62.92    41.83     -32.61 [-35.87, -29.32]     -23.86 [-27.17, -20.50]
+content share %                      10.98       35.36      27.67    37.18     +24.40 [+21.31, +27.44]     +16.81 [+13.86, +19.77]
+framing share %                       1.95        6.67       6.62     9.36        +4.70 [+3.03, +6.41]        +4.63 [+3.01, +6.27]
+lighting share %                      0.37        3.88       2.79    11.63        +3.51 [+2.47, +4.62]        +2.42 [+1.50, +3.40]
+unusable advice %                     1.29       25.81       0.00    34.84     +24.52 [+19.68, +29.36]        -1.29 [-2.58, -0.32]
+followed by FLUX %                   56.89       40.38      44.89        -     -16.73 [-21.73, -11.80]      -12.59 [-17.40, -7.74]
+posing share, corr with teacher      +0.11       +0.18      +0.28        1        +0.07 [-0.08, +0.22]        +0.17 [+0.03, +0.32]
+repeated clauses (low)               0.213       0.193      0.182     .003      -0.020 [-0.056,+0.015]      -0.031 [-0.066,+0.004]
+cross-photo similarity (low)         0.779       0.714      0.749     .848      -0.065 [-0.086,-0.045]      -0.030 [-0.047,-0.013]
+own-photo rank (high)                0.803       0.852      0.839     .873      +0.048 [+0.022,+0.076]      +0.036 [+0.010,+0.062]
+own photo in top 10 (high)           0.342       0.458      0.448     .494      +0.116 [+0.048,+0.181]      +0.106 [+0.042,+0.171]
+DINO similarity (high)               0.837       0.790      0.818     .569      -0.047 [-0.065,-0.029]      -0.020 [-0.034,-0.006]
+CLIP similarity (high)               0.914       0.895      0.908        -      -0.019 [-0.027,-0.011]      -0.006 [-0.013,+0.001]
+aesthetic change (high)              0.128       0.148      0.140    +.026      +0.019 [-0.010,+0.048]      +0.012 [-0.015,+0.038]
+words per suggestion                26.752      40.981     37.626        -   +14.229 [+11.787,+16.710]    +10.874 [+8.558,+13.152]

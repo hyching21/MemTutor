@@ -91,7 +91,8 @@ Inside `experiments/steering_eval/`:
 | `<group>/dataset.jsonl` | the suggestions of each group |
 | `edits/`, `edits_aspect/` | FLUX images (**images not in git**), scores; `edits_aspect` keeps the photo's aspect ratio (100 photos) |
 | `compare/` | original next to all edits, one sheet per photo (**not in git**) |
-| `perplexity/`, `template/` | fluency; repeated suggestions |
+| `perplexity/`, `template/` | perplexity of our own suggestions under the unsteered model (not the paper's definition); repeated suggestions |
+| `teacher_ppl/` | perplexity as the paper defines it: the teacher's suggestion under the steered model |
 | `follow/` | did FLUX follow the suggestion, and the human check (`audit/`) |
 | `crop_baseline/`, `resmem/`, `preserve/`, `aesthetic/` | crop only; second predictor; similarity to the original; aesthetics |
 
@@ -111,7 +112,8 @@ In order of use. Each file starts with a description and its usage.
 | `assemble_groups.py` | writes the `dataset.jsonl` of the groups | no |
 | `run_edit_eval.sh`, `edit_eval.py` | edits the photos with FLUX and scores them | yes |
 | `edit_report.py`, `edit_index.py` | IR / RM table; `index.csv` and `compare/` sheets | no |
-| `ppl_eval.py`, `template_eval.py` | perplexity; repeated suggestions | first one |
+| `ppl_eval.py`, `template_eval.py` | perplexity of our own suggestions; repeated suggestions | first one |
+| `teacher_ppl.py` | perplexity as the paper defines it | yes |
 | `follow_eval.py`, `follow_vs_mem.py` | did FLUX follow the suggestion; effect on memorability | first one |
 | `follow_audit_make.py`, `follow_audit_agreement.py` | sheets for the human check; agreement | no |
 | `crop_baseline.py`, `resmem_eval.py`, `preserve_eval.py` | extra evaluations (run `preserve_eval.py` before `aesthetic_eval.py`) | yes |
