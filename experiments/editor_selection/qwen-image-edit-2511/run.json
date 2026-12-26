@@ -1,0 +1,21 @@
+{
+  "model": "qwen-image-edit-2511",
+  "repo": "Qwen/Qwen-Image-Edit-2511",
+  "revision": "6f3ccc0b56e431dc6a0c2b2039706d7d26f22cb9",
+  "precision": "unsloth/Qwen-Image-Edit-2511-GGUF@52838251db242ddd8e8d0118de36c71006d7c397/qwen-image-edit-2511-Q6_K.gguf (text encoder and VAE bf16)",
+  "pipeline": "QwenImageEditPlusPipeline",
+  "params": {
+    "num_inference_steps": 40,
+    "true_cfg_scale": 4.0,
+    "negative_prompt": " "
+  },
+  "size": "pipeline default",
+  "seed": 0,
+  "prompt_rewriting": false,
+  "offload": "model_cpu_offload",
+  "versions": {
+    "torch": "2.14.1+cu126",
+    "diffusers": "0.43.0",
+    "transformers": "5.27.1"
+  }
+}

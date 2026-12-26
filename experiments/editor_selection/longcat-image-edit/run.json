@@ -1,0 +1,21 @@
+{
+  "model": "longcat-image-edit",
+  "repo": "meituan-longcat/LongCat-Image-Edit",
+  "revision": "7b54ef423aa7854be7861600024be5c56ab7875a",
+  "precision": "bf16",
+  "pipeline": "LongCatImageEditPipeline",
+  "params": {
+    "num_inference_steps": 50,
+    "guidance_scale": 4.5,
+    "negative_prompt": ""
+  },
+  "size": "pipeline default",
+  "seed": 0,
+  "prompt_rewriting": false,
+  "offload": "model_cpu_offload",
+  "versions": {
+    "torch": "2.14.1+cu126",
+    "diffusers": "0.43.0",
+    "transformers": "5.27.1"
+  }
+}
