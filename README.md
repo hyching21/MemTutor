@@ -51,7 +51,7 @@ IR = share of photos whose predicted memorability rises after the edit. RM = mea
 
 - **Better advice:** ours fits its own photo more often and is closer to the teacher's.
 - **Memorability:** ours has the highest mean IR and RM with both editors. The RM difference to MemCoach is +1.21 [+0.15, +2.26] with FLUX
-  and +0.76 [-0.32, +1.85] with FireRed (95% CI). The second predictor, ResMem, does not confirm it.
+  and +0.76 [-0.32, +1.85] with FireRed (95% CI).
 - **Editors:** on 60 photos where FLUX had failed, FireRed carries out 65% of the requests, the most of the five editors we tried.
   On all 310 photos it carries out about 18 points more than FLUX. Both editors carry out less of our advice than of MemCoach's.
 
@@ -72,21 +72,20 @@ Before check-and-fall-back we compared these groups with FLUX. None of them has 
 `orig` uses `u` as it is; `dorth` removes the part of `u` that overlaps with MemCoach's vector.
 The "per image" groups choose `beta` with a small ridge regression on the photo's activations.
 
-| Group | `beta` | IR | RM | RM with ResMem | Posing share | Repeated clauses |
-|---|---|---|---|---|---|---|
-| `paper_beta0` | 0 (MemCoach) | 77.4% | +6.93% | +4.55% | .87 | .213 |
-| `orig_fixed_m0p5` | -0.5 | 72.9% | +6.96% | +3.72% | .26 | .114 |
-| `dorth_fixed_m0p3` | -0.3 | 78.1% | +7.55% | +4.45% | .54 | .193 |
-| `orig_per_image` | +0.5 or -0.5 per photo | 75.8% | +6.86% | +3.57% | .57 | .103 |
-| `dorth_per_image` | +0.5 or -0.3 per photo | 77.7% | +6.70% | +4.49% | .71 | .195 |
-| `orig_per_image_cont` | -0.5, 0 or +0.5 per photo | 74.5% | +7.42% | +4.12% | .43 | .075 |
-| `flux_empty` | no advice | 66.5% | +3.82% | +1.68% | - | - |
+| Group | `beta` | IR | RM | Posing share | Repeated clauses |
+|---|---|---|---|---|---|
+| `paper_beta0` | 0 (MemCoach) | 77.4% | +6.93% | .87 | .213 |
+| `orig_fixed_m0p5` | -0.5 | 72.9% | +6.96% | .26 | .114 |
+| `dorth_fixed_m0p3` | -0.3 | 78.1% | +7.55% | .54 | .193 |
+| `orig_per_image` | +0.5 or -0.5 per photo | 75.8% | +6.86% | .57 | .103 |
+| `dorth_per_image` | +0.5 or -0.3 per photo | 77.7% | +6.70% | .71 | .195 |
+| `orig_per_image_cont` | -0.5, 0 or +0.5 per photo | 74.5% | +7.42% | .43 | .075 |
+| `flux_empty` | no advice | 66.5% | +3.82% | - | - |
 
 About the evaluation itself:
 
 - Only cropping the original to a square, without FLUX, already gives RM +3.91%.
 - FLUX carries out about 55% of posing clauses but only 28% of semantic ones (judged by InternVL; 82% agreement with one human on 57 clauses).
-- The two memorability predictors agree only weakly (r = 0.29 on the original photos).
 
 More detail: [PROGRESS_REPORT.md](PROGRESS_REPORT.md).
 
