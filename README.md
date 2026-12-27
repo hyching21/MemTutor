@@ -50,8 +50,8 @@ IR = share of photos whose predicted memorability rises after the edit. RM = mea
 | Requests carried out by FLUX / FireRed (high) | 55% / 72% | 41% / 59% | 44% / 63% | - |
 
 - **Better advice:** ours fits its own photo more often and is closer to the teacher's.
-- **Memorability:** ours has the highest mean IR and RM with both editors. The RM difference to MemCoach is +1.21 [+0.15, +2.26] with FLUX
-  and +0.76 [-0.32, +1.85] with FireRed (95% CI).
+- **Memorability:** ours has the highest mean IR and RM with both editors. The RM difference to MemCoach is +1.20 [+0.15, +2.26] with FLUX
+  and +0.77 [-0.32, +1.85] with FireRed (95% CI).
 - **Editors:** on 60 photos where FLUX had failed, FireRed carries out 65% of the requests, the most of the five editors we tried.
   On all 310 photos it carries out about 18 points more than FLUX. Both editors carry out less of our advice than of MemCoach's.
 
