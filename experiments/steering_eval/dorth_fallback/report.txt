@@ -24,3 +24,29 @@
   fallback - paper_beta0         IR +12.00 [ -4.00, +28.00]  RM  +0.11 [ -2.83,  +2.48]
   fallback - dorth_fixed_m0p3    IR +12.00 [-12.00, +36.00]  RM  +2.14 [ -1.86,  +6.74]
 
+=== scored by ResMem ===
+[all photos]  310 photos
+  paper_beta0        IR  65.2%  RM  +4.55%
+  dorth_fixed_m0p3   IR  67.7%  RM  +4.45%
+  dorth_fallback     IR  67.1%  RM  +4.33%
+  fallback - paper_beta0         IR  +1.94 [ -3.87,  +7.74]  RM  -0.22 [ -1.19,  +0.71]
+  fallback - dorth_fixed_m0p3    IR  -0.65 [ -3.23,  +2.26]  RM  -0.11 [ -0.85,  +0.70]
+[replaced suggestions only]  80 photos
+  paper_beta0        IR  61.2%  RM  +4.56%
+  dorth_fixed_m0p3   IR  67.5%  RM  +4.85%
+  dorth_fallback     IR  65.0%  RM  +4.41%
+  fallback - paper_beta0         IR  +3.75 [ -6.25, +13.75]  RM  -0.15 [ -2.15,  +1.53]
+  fallback - dorth_fixed_m0p3    IR  -2.50 [-13.75,  +8.75]  RM  -0.44 [ -3.25,  +2.62]
+[  replaced by beta -0.2]  55 photos
+  paper_beta0        IR  65.5%  RM  +5.02%
+  dorth_fixed_m0p3   IR  72.7%  RM  +6.12%
+  dorth_fallback     IR  63.6%  RM  +4.54%
+  fallback - paper_beta0         IR  -1.82 [-14.55, +10.91]  RM  -0.49 [ -3.44,  +1.80]
+  fallback - dorth_fixed_m0p3    IR  -9.09 [-21.82,  +3.64]  RM  -1.58 [ -4.89,  +1.08]
+[  replaced by beta -0.1 or 0]  25 photos
+  paper_beta0        IR  52.0%  RM  +3.53%
+  dorth_fixed_m0p3   IR  56.0%  RM  +2.05%
+  dorth_fallback     IR  68.0%  RM  +4.12%
+  fallback - paper_beta0         IR +16.00 [ +4.00, +32.00]  RM  +0.59 [ -1.34,  +2.33]
+  fallback - dorth_fixed_m0p3    IR +12.00 [ -8.00, +32.00]  RM  +2.07 [ -3.18,  +9.62]
+

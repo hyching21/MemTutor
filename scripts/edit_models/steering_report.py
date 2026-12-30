@@ -8,6 +8,7 @@ stay paired (all 310 once the run is complete; the summary says how many).
 Scores
   ours    FLUX: experiments/steering_eval/edits/scores_*.jsonl; source = source_score in dataset.jsonl
           FireRed: experiments/steering_firered/mem/scores.jsonl (score_mem.py, same predictor call)
+  resmem  FLUX and source: experiments/steering_eval/resmem/scores.jsonl; FireRed: ours, same call
   IR = share of photos whose score went up; RM = mean relative change (%).
   CIs: 95% paired bootstrap over photos, 10,000 resamples, seed 0.
 FireRed is scored as produced (its own aspect ratio, about 1 MP) and as the central square of it; FLUX
@@ -63,6 +64,7 @@ def load():
     for f in [SE / "edits/partial_scores.jsonl", *sorted(glob.glob(str(SE / "edits/scores_*.jsonl")))]:
         if Path(f).exists():
             flux_ours.update({(r := json.loads(l))["key"]: r["score"] for l in open(f)})
+    rm = {(r := json.loads(l))["name"]: r["score"] for l in open(SE / "resmem/scores.jsonl")}
     crop = {(r["photo"]): r["score"] for l in open(SE / "crop_baseline/scores.jsonl")
             if (r := json.loads(l))["version"] == "center_crop"}
     mine = {}
@@ -73,11 +75,12 @@ def load():
         for p in photos:
             k = G[g][p]["key"]
             S.setdefault(("ours", "flux"), {}).setdefault(g, {})[p] = flux_ours.get(k)
-            for pred in ("ours",):
+            S.setdefault(("resmem", "flux"), {}).setdefault(g, {})[p] = rm.get(f"edit/{k}")
+            for pred in ("ours", "resmem"):
                 S.setdefault((pred, "firered"), {}).setdefault(g, {})[p] = mine.get((pred, f"edit/firered/{k}"))
                 S.setdefault((pred, "firered_sq"), {}).setdefault(g, {})[p] = mine.get((pred, f"square/firered/{k}"))
-    src = {"ours": {p: G[BASE][p]["source_score"] for p in photos}}
-    crops = {"ours": crop}
+    src = {"ours": {p: G[BASE][p]["source_score"] for p in photos}, "resmem": {p: rm[f"orig/{p}"] for p in photos}}
+    crops = {"ours": crop, "resmem": {p: rm.get(f"crop/{p}") for p in photos}}
     return G, photos, S, src, crops, mine
 
 
@@ -105,8 +108,8 @@ def main():
     EDS = ["flux", "firered", "firered_sq"]
     ED_NAME = {"flux": "FLUX.1-Kontext", "firered": "FireRed (native)", "firered_sq": "FireRed (square crop)"}
 
-    # photos complete for every group, both editors
-    ok = [p for p in photos if all(S[(pr, e)][g][p] is not None for pr in ("ours",) for e in EDS for g in GROUPS)]
+    # photos complete for every group, both editors, both predictors
+    ok = [p for p in photos if all(S[(pr, e)][g][p] is not None for pr in ("ours", "resmem") for e in EDS for g in GROUPS)]
     P = ok
     lines = [f"# Steering groups under FLUX.1-Kontext vs FireRed-Image-Edit-1.1", "",
              f"{len(P)} of {len(photos)} photos complete for all {len(GROUPS)} groups under both editors "
@@ -125,7 +128,7 @@ def main():
 
     # ---- [1] IR / RM per editor and predictor
     res = {}
-    for pred, pname in (("ours", "SigLIP+MLP (paper's predictor)"),):
+    for pred, pname in (("ours", "SigLIP+MLP (paper's predictor)"), ("resmem", "ResMem")):
         lines += [f"## [1] {pname}: IR / RM, difference to Original MemCoach (paired 95% CI)", ""]
         for e in EDS:
             lines += [f"**{ED_NAME[e]}**", "", "| group | IR | RM | IR − MemCoach | RM − MemCoach |", "|---|---|---|---|---|"]
@@ -150,7 +153,7 @@ def main():
               "Difference of differences: (group − MemCoach) under FireRed minus the same under FLUX, RM, paired CI.", "",
               "| group | pred | FLUX: RM − MemCoach | FireRed: RM − MemCoach | FireRed − FLUX |", "|---|---|---|---|---|"]
     for g in STEER + ["flux_empty"]:
-        for pred in ("ours",):
+        for pred in ("ours", "resmem"):
             df = rel(pred, "flux", g)[0] - rel(pred, "flux", BASE)[0]
             dr = rel(pred, "firered", g)[0] - rel(pred, "firered", BASE)[0]
             lines.append(f"| {g} | {pred} | {fmt(*boot(df))} | {fmt(*boot(dr))} | {fmt(*boot(dr - df))} |")
@@ -159,18 +162,18 @@ def main():
     # ---- [3] ranking
     lines += ["## [3] Ranking of the methods by RM (1 = highest), MemCoach and the 6 steering variants", ""]
     meth = [BASE] + STEER
-    hdr = "| method | " + " | ".join(f"{ED_NAME[e]} {pr}" for pr in ("ours",) for e in EDS) + " |"
-    lines += [hdr, "|---" * (1 + len(EDS)) + "|"]
+    hdr = "| method | " + " | ".join(f"{ED_NAME[e]} {pr}" for pr in ("ours", "resmem") for e in EDS) + " |"
+    lines += [hdr, "|---" * (1 + 2 * len(EDS)) + "|"]
     rank = {}
-    for pr in ("ours",):
+    for pr in ("ours", "resmem"):
         for e in EDS:
             v = [res[(pr, e, g)][1] for g in meth]
             order = np.argsort(np.argsort(-np.array(v))) + 1
             rank[(pr, e)] = dict(zip(meth, order))
     for g in meth:
-        lines.append(f"| {g} | " + " | ".join(f"{rank[(pr, e)][g]} ({res[(pr, e, g)][1]:+.2f})" for pr in ("ours",) for e in EDS) + " |")
+        lines.append(f"| {g} | " + " | ".join(f"{rank[(pr, e)][g]} ({res[(pr, e, g)][1]:+.2f})" for pr in ("ours", "resmem") for e in EDS) + " |")
     lines.append("")
-    for pr in ("ours",):
+    for pr in ("ours", "resmem"):
         a = [res[(pr, "flux", g)][1] for g in meth]
         for e in ("firered", "firered_sq"):
             b = [res[(pr, e, g)][1] for g in meth]
@@ -181,7 +184,7 @@ def main():
     lines += ["## [4] FireRed native output vs its central square (RM, paired CI)", "",
               "| group | pred | native | square | square − native |", "|---|---|---|---|---|"]
     for g in GROUPS:
-        for pred in ("ours",):
+        for pred in ("ours", "resmem"):
             a, b = rel(pred, "firered", g)[0], rel(pred, "firered_sq", g)[0]
             lines.append(f"| {g} | {pred} | {a.mean():+.2f}% | {b.mean():+.2f}% | {fmt(*boot(b - a))} |")
     lines.append("")
@@ -240,7 +243,7 @@ def main():
 
     # ---- [6] does better following give more memorability?
     lines += ["## [6] Instruction following vs memorability", ""]
-    for pred in ("ours",):
+    for pred in ("ours", "resmem"):
         xs, ys = [], []
         for g in meth:
             fy = follow[("firered", g)][0] - follow[("flux", g)][0]
@@ -250,7 +253,7 @@ def main():
         lines.append(f"- {pred}: per method, change of clause-yes rate (FireRed − FLUX, points) vs change of RM: "
                      + "; ".join(f"{g} {x:+.0f} pt / {y:+.2f}" for g, x, y in zip(meth, xs, ys)))
     # within edit: same (photo, suggestion), FireRed vs FLUX
-    for pred in ("ours",):
+    for pred in ("ours", "resmem"):
         dF, dR, who = [], [], []
         for g in meth:
             for j, p in enumerate(P):
@@ -274,7 +277,7 @@ def main():
         lines.append(f"- {pred}: same suggestion, FireRed minus FLUX (n={len(dF)} edits, 7 methods): RM change per +100 pt "
                      f"clause-yes rate {slope:+.2f} [{np.percentile(bs, 2.5):+.2f}, {np.percentile(bs, 97.5):+.2f}] "
                      f"(bootstrap over photos, 2,000); corr {np.corrcoef(dF, dR)[0, 1]:+.2f}")
-    for pred in ("ours",):
+    for pred in ("ours", "resmem"):
         for e in ("flux", "firered"):
             full, part = [], []
             for g in meth:
@@ -297,9 +300,9 @@ def main():
     # ---- per-case CSV
     with open(ROOT / "report/per_case.csv", "w", newline="") as f:
         w = csv.writer(f)
-        hdr = ["photo", "group", "key", "suggestion", "src_ours", "crop_ours"]
+        hdr = ["photo", "group", "key", "suggestion", "src_ours", "src_resmem", "crop_ours", "crop_resmem"]
         for e in EDS:
-            hdr += [f"{e}_ours"]
+            hdr += [f"{e}_ours", f"{e}_resmem"]
         for e in ("flux", "firered"):
             hdr += [f"{e}_clauses", f"{e}_clause_yes", f"{e}_complete", f"{e}_people_photo", f"{e}_people_edit",
                     f"{e}_identity_changed", f"{e}_background", f"{e}_dino", f"{e}_clip"]
@@ -309,9 +312,9 @@ def main():
                 r = G[g][p]
                 k = r["key"]
                 row = [p, g, k, " ".join(r["actions"]) if isinstance(r["actions"], list) else r["actions"],
-                       src["ours"][p], crops["ours"].get(p)]
+                       src["ours"][p], src["resmem"][p], crops["ours"].get(p), crops["resmem"].get(p)]
                 for e in EDS:
-                    row += [S[("ours", e)][g][p]]
+                    row += [S[("ours", e)][g][p], S[("resmem", e)][g][p]]
                 for e in ("flux", "firered"):
                     a = by_edit.get((e, k)) if g != "flux_empty" else None
                     c0, c1 = single.get(("photo", "count", p)), single.get((e, "count", k))

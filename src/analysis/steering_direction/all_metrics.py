@@ -44,14 +44,17 @@ def main(root: str = "experiments/steering_eval"):
     M = {}  # metric -> group -> one value per photo (nan = none)
     put = lambda m, g, x: M.setdefault(m, {}).__setitem__(g, np.array(x, float))
 
-    # images
-    S = read_scores(root / "edits")
+    # images: both predictors
+    S, rs = read_scores(root / "edits"), {r["name"]: r["score"] for r in jl(root / "resmem" / "scores.jsonl")}
     src = np.array([R[G[0]][p]["source_score"] for p in photos])
     tgt = np.array([R[G[0]][p]["target_score"] for p in photos])
+    rsrc, rtgt = (np.array([rs[f"{k}/{p}"] for p in photos]) for k in ("orig", "tgt"))
     for g in G:
-        a = np.array([S[k] for k in key[g]])
+        a, b = np.array([S[k] for k in key[g]]), np.array([rs[f"edit/{k}"] for k in key[g]])
         put("IR %", g, 100 * (a > src)), put("RM %", g, 100 * (a - src) / src)
+        put("IR % (ResMem)", g, 100 * (b > rsrc)), put("RM % (ResMem)", g, 100 * (b - rsrc) / rsrc)
     put("IR %", "teacher", 100 * (tgt > src)), put("RM %", "teacher", 100 * (tgt - src) / src)
+    put("IR % (ResMem)", "teacher", 100 * (rtgt > rsrc)), put("RM % (ResMem)", "teacher", 100 * (rtgt - rsrc) / rsrc)
     pub = {r["entry_input"]["source_image_path"]: r["target_score"] for r in jl(root / "paper_artifact" / "teacher_oracle.jsonl")}
     e = np.array([pub.get(p, np.nan) for p in photos])
     ok = ~np.isnan(e)

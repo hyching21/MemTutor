@@ -1,0 +1,24 @@
+310 photos. ResMem memorability (0-1). Original mean 0.801 (paper predictor 0.780)
+
+[1] agreement with the paper's predictor
+  originals: Pearson +0.29
+  relative change of every edit (all groups): Pearson +0.15
+  same direction (both up or both down): 60%
+
+[2] by group (ResMem)      IR      RM            RM diff to paper_beta0    RM diff to flux_empty   | paper predictor IR / RM
+  paper_beta0             65.2%   +4.55%                             +2.87 [+1.93, +3.82]   |  77.4% / +6.93%
+  orig_fixed_m0p5         65.5%   +3.72%   -0.83 [-1.96, +0.24]   +2.04 [+1.12, +2.94]   |  72.9% / +6.96%
+  dorth_fixed_m0p3        67.7%   +4.45%   -0.10 [-1.16, +0.89]   +2.77 [+1.80, +3.76]   |  78.1% / +7.55%
+  orig_per_image          65.5%   +3.57%   -0.98 [-1.99, -0.02]   +1.89 [+1.08, +2.73]   |  75.8% / +6.86%
+  dorth_per_image         68.4%   +4.49%   -0.06 [-1.07, +0.90]   +2.81 [+1.84, +3.79]   |  77.7% / +6.70%
+  orig_per_image_cont     67.1%   +4.12%   -0.43 [-1.43, +0.51]   +2.44 [+1.59, +3.30]   |  74.5% / +7.42%
+  flux_empty              58.7%   +1.68%   -2.87 [-3.82, -1.93]                             |  66.5% / +3.82%
+
+[3] no FLUX
+  center square of original    IR  54.8%   RM  +1.09% [+0.38, +1.78]
+  teacher re-shoot             IR  55.5%   RM  +2.28% [+0.97, +3.66]
+
+[4] same-aspect run (100 photos): ResMem IR / RM, square output on the same photos in brackets
+  paper_beta0             64.0% /  +2.04%   [ 62.0% /  +3.26%]
+  orig_per_image          59.0% /  +1.72%   [ 61.0% /  +2.93%]
+  flux_empty              56.0% /  +0.12%   [ 50.0% /  +0.95%]

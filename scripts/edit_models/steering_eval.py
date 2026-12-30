@@ -9,9 +9,9 @@ steering variants, flux_empty = empty instruction), 310 photos each, suggestions
 
 Everything goes to experiments/steering_firered/ (ROOT; set STEERING_FIRERED_ROOT for another folder). The scores,
 judgements and tables there are in git, the images are not. Reused, never recomputed:
-  FLUX scores (edits/scores_*.jsonl), FLUX clause judgements
+  FLUX scores (ours: edits/scores_*.jsonl, ResMem: resmem/scores.jsonl), FLUX clause judgements
   (follow/judged.jsonl, and its control clauses, which do not depend on the editor), FLUX DINO/CLIP
-  (preserve/emb.npz), the crop baseline (crop_baseline/scores.jsonl), all from
+  (preserve/emb.npz), the crop baseline (crop_baseline/scores.jsonl, resmem crop/*), all from
   experiments/steering_eval; and the judgements of the 60 cases of experiments/editor_selection (same
   questions, same settings) for both editors.
 
