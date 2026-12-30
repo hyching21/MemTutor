@@ -146,7 +146,7 @@ Inside `experiments/steering_eval/`:
 | `perplexity/`, `template/` | perplexity of our own suggestions under the unsteered model (not the paper's definition); repeated suggestions |
 | `teacher_ppl/` | perplexity as the paper defines it: the teacher's suggestion under the steered model |
 | `follow/` | did FLUX follow the suggestion, and the human check (`audit/`) |
-| `crop_baseline/`, `resmem/`, `preserve/`, `aesthetic/` | crop only; second predictor; similarity to the original; aesthetics |
+| `crop_baseline/`, `preserve/`, `aesthetic/` | crop only; similarity to the original; aesthetics |
 
 ## Scripts
 
@@ -171,7 +171,7 @@ The scripts for the image editors are listed in [`scripts/edit_models/README.md`
 | `teacher_ppl.py` | perplexity as the paper defines it | yes |
 | `follow_eval.py`, `follow_vs_mem.py` | did FLUX follow the suggestion; effect on memorability | first one |
 | `follow_audit_make.py`, `follow_audit_agreement.py` | sheets for the human check; agreement | no |
-| `crop_baseline.py`, `resmem_eval.py`, `preserve_eval.py` | extra evaluations (run `preserve_eval.py` before `aesthetic_eval.py`) | yes |
+| `crop_baseline.py`, `preserve_eval.py` | extra evaluations (run `preserve_eval.py` before `aesthetic_eval.py`) | yes |
 | `aesthetic_eval.py`, `category_vs_memorability.py` | aesthetics; kind of advice vs memorability | no |
 | `fallback_labels.py`, `fallback_metrics.py`, `fallback_compare.py` | topic labels and follow rate, text and image metrics, comparison sheets for `dorth_fallback` | no (slow on CPU) |
 | `all_metrics.py` | the table with every metric | no |
@@ -200,12 +200,6 @@ Only for `aesthetic_eval.py`:
 
 ```bash
 mkdir -p ckpt/aesthetic && curl -L -o "ckpt/aesthetic/sac+logos+ava1-l14-linearMSE.pth" "https://github.com/christophschuhmann/improved-aesthetic-predictor/raw/main/sac%2Blogos%2Bava1-l14-linearMSE.pth"
-```
-
-Only for `resmem_eval.py` (about 490 MB):
-
-```bash
-mkdir -p ckpt/resmem && curl -L -o resmem.zip "https://files.pythonhosted.org/packages/03/2d/4f163c5ff98d1557191ff3d09d2ca843f7b9a75d8939a7cbb14670d2a4ac/resmem-1.1.6-py3-none-any.whl" && unzip resmem.zip "resmem/*" -d ckpt/resmem && rm resmem.zip
 ```
 
 ## How to run
@@ -249,7 +243,7 @@ bash scripts/schedule_python.sh src/analysis/steering_direction/assemble_groups.
 bash scripts/schedule_python.sh src/analysis/steering_direction/fallback.py --build
 ```
 
-Then edit the advice of our method and rebuild its tables (needs `preserve/emb.npz` and the ResMem weights):
+Then edit the advice of our method and rebuild its tables (needs `preserve/emb.npz`):
 
 ```bash
 EXTRA_ARGS="--groups=dorth_fallback" bash src/analysis/steering_direction/run_edit_eval.sh "0 1"
@@ -273,7 +267,7 @@ These commands overwrite the results that are in git. `flux_empty/dataset.jsonl`
 | image embeddings `preserve/emb.npz` | 15 MB | `preserve_eval.py` |
 | `experiments/target_predictor/`: memorability scores of the original photos, needed by `run_slider.sh` | 13 MB | `generate_target_scores.py`, see above |
 | `experiments/steering_repro/`: three reruns of `beta = 0` that check reproducibility, not used by any script | 1 MB | not needed |
-| ResMem and aesthetic weights | 500 MB | see Setup |
+| aesthetic weights | - | see Setup |
 
 MemBench is licensed CC BY-NC-ND 4.0, so please do not publish the photos or edited versions of them.
 

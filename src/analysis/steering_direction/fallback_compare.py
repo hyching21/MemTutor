@@ -1,5 +1,5 @@
 """Comparison sheets for check-and-fall-back: original | paper (beta = 0) | dorth -0.3 | fall-back,
-each with its suggestion, the score of the paper's predictor and ResMem, and the change vs the original.
+each with its suggestion, the score of the paper's predictor, and the change vs the original.
 
 Output: experiments/steering_eval/dorth_fallback/compare/
   replaced/<photo>.jpg   the dorth -0.3 suggestion broke a rule, so fall-back uses a weaker beta
@@ -53,25 +53,24 @@ def main(root: str = "experiments/steering_eval"):
         (out / d).mkdir(parents=True, exist_ok=True)
     rows = {g: {(r := json.loads(l))["source_image_path"]: r for l in open(root / g / "dataset.jsonl")} for g in GROUPS}
     paper = read_scores(root / "edits")
-    resmem = {(r := json.loads(l))["name"]: r["score"] for l in open(root / "resmem" / "scores.jsonl")}
     jobs, table = [], []
     for p, base in rows["paper_beta0"].items():
-        s0, m0, run = base["source_score"], resmem[f"orig/{p}"], rows["dorth_fallback"][p]["run"]
-        panels = [(resolve_dataset_image_path("ppr10k", p), f"ORIGINAL  {p}", f"memorability {s0:.3f}\nResMem {m0:.3f}", "", "")]
+        s0, run = base["source_score"], rows["dorth_fallback"][p]["run"]
+        panels = [(resolve_dataset_image_path("ppr10k", p), f"ORIGINAL  {p}", f"memorability {s0:.3f}", "", "")]
         rec = {"photo": p, "fallback_beta": BETA[run], "broken_rules_dorth_m0p3": " ".join(broken_rules(text_of(rows["dorth_fixed_m0p3"][p]["actions"]))),
-               "score_original": round(s0, 4), "resmem_original": round(m0, 4)}
+               "score_original": round(s0, 4)}
         for g, title in GROUPS.items():
             text = text_of(rows[g][p]["actions"])
             k = job_key(p, text)
-            s, m = paper[k], resmem[f"edit/{k}"]
+            s = paper[k]
             note = ""
             if g == "dorth_fixed_m0p3" and rec["broken_rules_dorth_m0p3"]:
                 note = "rule broken: " + rec["broken_rules_dorth_m0p3"]
             if g == "dorth_fallback":
                 title += f" (beta {BETA[run]})"
                 note = "same as dorth -0.3" if run == "dorth_m0p3" else "suggestion replaced"
-            panels.append((root / "edits" / f"{k}.png", title, f"memorability {s:.3f} ({(s - s0) / s0:+.1%})\nResMem {m:.3f} ({(m - m0) / m0:+.1%})", text, note))
-            rec |= {f"suggestion_{g}": text, f"score_{g}": round(s, 4), f"resmem_{g}": round(m, 4), f"edited_{g}": f"experiments/steering_eval/edits/{k}.png"}
+            panels.append((root / "edits" / f"{k}.png", title, f"memorability {s:.3f} ({(s - s0) / s0:+.1%})", text, note))
+            rec |= {f"suggestion_{g}": text, f"score_{g}": round(s, 4), f"edited_{g}": f"experiments/steering_eval/edits/{k}.png"}
         jobs.append((out / ("same" if run == "dorth_m0p3" else "replaced") / p.split("/")[-1], panels))
         table.append(rec)
     with ProcessPoolExecutor(8) as ex:

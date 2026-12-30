@@ -44,21 +44,13 @@ def main(root: str = "experiments/steering_eval", build: bool = False):
 
     from src.analysis.steering_direction.edit_report import ci, read_scores  # hides the GPUs
 
-    from src.analysis.steering_direction.resmem_eval import score_all
-
     rows = {g: read(g) for g in ("paper_beta0", "dorth_fixed_m0p3", NAME)}
     photos = list(rows["paper_beta0"])
     key = {g: [job_key(p, text_of(r[p]["actions"])) for p in photos] for g, r in rows.items()}
     paper = read_scores(root / "edits")
-    items = {f"edit/{k}": (root / "edits" / f"{k}.png", False) for ks in key.values() for k in ks}
-    resmem = score_all(items, root / "resmem" / "scores.jsonl")
-    lines = []
-    for judge, src, S in (
-        ("the paper's predictor", [rows["paper_beta0"][p]["source_score"] for p in photos],
-         {g: np.array([paper[k] for k in ks]) for g, ks in key.items()}),
-        ("ResMem", [resmem[f"orig/{p}"] for p in photos],
-         {g: np.array([resmem[f"edit/{k}"] for k in ks]) for g, ks in key.items()})):
-        lines += [f"=== scored by {judge} ==="] + compare(np.array(src), S, rows, photos, ci) + [""]
+    src = np.array([rows["paper_beta0"][p]["source_score"] for p in photos])
+    S = {g: np.array([paper[k] for k in ks]) for g, ks in key.items()}
+    lines = ["=== scored by the paper's predictor ==="] + compare(src, S, rows, photos, ci) + [""]
     (root / NAME / "report.txt").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 

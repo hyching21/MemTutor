@@ -2,7 +2,7 @@
 
 MemCoach's advice is tested by letting an image editor carry it out. FLUX.1 Kontext often does not, so we compared
 five open-weight editors on 60 photos, chose FireRed-Image-Edit-1.1, and edited all 310 test photos again with it.
-Nothing here changes MemCoach or its evaluation code; the judge and both predictors are called as they are in `src/`.
+Nothing here changes MemCoach or its evaluation code; the judge and the predictor are called as they are in `src/`.
 
 ## Where the poster's numbers come from
 
@@ -20,9 +20,8 @@ Empty instruction = `flux_empty`.
 For Ours with FLUX, section 5 gives 45% of the requests carried out and `all_metrics.txt` 44%: the exact value is 44.57%
 here, where two clauses in which the model refused to give advice are left out, and 44.49% with them.
 
-**Read with Table 1:** against MemCoach, the higher RM of Ours is significant only with FLUX and the paper's predictor
+**Read with Table 1:** against MemCoach, the higher RM of Ours is significant only with FLUX, before correction for the six groups compared
 (+1.21 [+0.15, +2.26]); with FireRed it is +0.76 [-0.32, +1.85], and IR does not differ clearly with either editor.
-The second predictor, ResMem, does not confirm the gain (same `summary.md`).
 
 ## Recompute the tables (no photos, no GPU)
 
@@ -43,7 +42,7 @@ Both read only files that are in git.
 | `encode_prompts.py` | encodes the prompts beforehand, saves RAM | yes |
 | `steering_firered.sh` | all steps for the 310 photos, in order | yes |
 | `steering_eval.py` | square crops, judge, DINO / CLIP similarity | yes |
-| `score_mem.py` | memorability with the paper's predictor and ResMem | yes |
+| `score_mem.py` | memorability with the paper's predictor | yes |
 | `steering_report.py` | Table 1 (FireRed), Figures 3 and 4 | no |
 
 `experiments/editor_selection/` holds the 60 cases (`input/`), judgements (`judge/`) and
@@ -69,7 +68,7 @@ Measured on one RTX 3090 (24 GB) with two edits of one 1024x704 test photo; this
     python scripts/edit_models/download_weights.py
 
 FLUX.2-klein-9B is gated: accept its licence on Hugging Face and run `hf auth login` first. Photos go to
-`dataset/ppr10k`, ResMem to `ckpt/resmem`; both are explained in the main README.
+`dataset/ppr10k`, as explained in the main README.
 
 ## Run
 

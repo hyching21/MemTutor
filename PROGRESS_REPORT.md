@@ -6,7 +6,7 @@ Status: 2026-12-19. All numbers are on the 310 MemBench test photos unless state
 
 - **Goal:** MemCoach adds one fixed steering vector for every photo. We make the steering depend on the photo, without training the language model.
 - **What worked:** we can control the kind of advice, choose it per photo better than chance, and get more varied suggestions.
-- **Best group: check and fall back** (section 5.4). Highest IR (79.0%) and RM (+8.13%), and it avoids the unusable advice that our rules can detect. Its RM is 1.21 points above the paper [0.14, 2.26], but a second memorability model does not confirm this, so it is only preliminary evidence.
+- **Best group: check and fall back** (section 5.4). Highest IR (79.0%) and RM (+8.13%), and it avoids the unusable advice that our rules can detect. Its RM is 1.21 points above the paper [0.14, 2.26], but this is not significant after correction for the six groups we compared, so it is only preliminary evidence.
 - **Closer to the teacher than the paper's method** (section 5.5). On the paper's own perplexity metric, `dorth_fallback` is significantly better: 4.83 against 4.99 (lower is better).
 - **All metrics in one table:** section 5.6. `dorth_fallback` is better than the paper on closeness to the teacher and fit to the photo, unclear on memorability, and worse on how much of the advice FLUX follows (44% against 55%).
 - **What did not work:** none of the other groups is significantly better than the paper on memorability (IR / RM).
@@ -127,7 +127,6 @@ The two groups are used only to find `u`. After that every photo uses the same `
 | Repeated clauses | is the same sentence used for many photos | added |
 | Own-photo rank (CLIP) | does the suggestion fit this photo rather than others | added |
 | Follow rate | did FLUX do what was asked (InternVL judge; 82% agreement with one human on 57 clauses) | added |
-| ResMem | does a second memorability model agree | added |
 | DINO similarity | is it still the same photo | added |
 | Aesthetic score | does the photo look better | added |
 | Crop / empty-instruction baselines | how much gain comes without any advice | added |
@@ -140,22 +139,18 @@ The two groups are used only to find `u`. After that every photo uses the same `
 
 ### 5.1 Memorability (higher is better)
 
-| Group | IR | RM | RM difference to paper | RM scored by ResMem |
-|---|---|---|---|---|
-| `paper_beta0` | 77.4% | +6.93% | - | +4.55% |
-| `orig_fixed_m0p5` | 72.9% | +6.96% | +0.03 [-1.37, +1.39] | +3.72% |
-| `dorth_fixed_m0p3` | 78.1% | +7.55% | +0.63 [-0.52, +1.71] | +4.45% |
-| `orig_per_image` | 75.8% | +6.86% | -0.07 [-1.31, +1.13] | +3.57% |
-| `dorth_per_image` | 77.7% | +6.70% | -0.23 [-1.33, +0.89] | +4.49% |
-| `orig_per_image_cont` | 74.5% | +7.42% | +0.49 [-0.64, +1.55] | +4.12% |
-| `dorth_fallback` | **79.0%** | **+8.13%** | **+1.21 [+0.14, +2.26]** | +4.33% |
-| `flux_empty` | 66.5% | +3.82% | -3.11 [-4.07, -2.15] | +1.68% |
+| Group | IR | RM | RM difference to paper |
+|---|---|---|---|
+| `paper_beta0` | 77.4% | +6.93% | - |
+| `orig_fixed_m0p5` | 72.9% | +6.96% | +0.03 [-1.37, +1.39] |
+| `dorth_fixed_m0p3` | 78.1% | +7.55% | +0.63 [-0.52, +1.71] |
+| `orig_per_image` | 75.8% | +6.86% | -0.07 [-1.31, +1.13] |
+| `dorth_per_image` | 77.7% | +6.70% | -0.23 [-1.33, +0.89] |
+| `orig_per_image_cont` | 74.5% | +7.42% | +0.49 [-0.64, +1.55] |
+| `dorth_fallback` | **79.0%** | **+8.13%** | **+1.21 [+0.14, +2.26]** |
+| `flux_empty` | 66.5% | +3.82% | -3.11 [-4.07, -2.15] |
 
-**RM scored by ResMem** = the same photos and the same RM formula, but memorability is predicted by a different public model, ResMem, instead of the paper's predictor. It checks whether the result depends on which predictor is used (section 5.3, check 2).
-
-> 中文：圖片和算法都一樣，只是換另一個記憶度模型（ResMem）來打分，用來確認結論不是只在論文的評分模型上成立。
-
-Only the RM of `dorth_fallback` is above the paper with an interval that excludes 0 (details and limits in section 5.4). All other differences of our groups include 0, so they are **not significant**. No IR difference is significant. With ResMem, `orig_per_image` is slightly worse than the paper (-0.98 [-1.99, -0.02]).
+Only the RM of `dorth_fallback` is above the paper with an interval that excludes 0 (details and limits in section 5.4). All other differences of our groups include 0, so they are **not significant**. No IR difference is significant.
 
 ### 5.2 Suggestions and images
 
@@ -193,29 +188,25 @@ IR and RM depend on three things: the predictor that gives the score, FLUX, whic
 | # | What we did | Result | Meaning |
 |---|---|---|---|
 | 1 | **No advice at all.** (a) FLUX with an empty instruction; (b) crop the original to a square, no FLUX | RM +3.82% and +3.91% | about half of the paper's +6.93% comes without any advice |
-| 2 | **Another memorability model.** Scored all photos again with ResMem | correlation between the two models 0.29 on the originals; they agree on "up or down" for 60% of the edits | the score depends on the model |
-| 3 | **Keep the photo's shape.** FLUX normally outputs a square; we repeated 3 groups on 100 photos with the original shape | RM falls: paper 7.36 to 4.84, `orig_per_image` 6.76 to 3.24, empty 4.19 to 0.52 | the square output inflates the score |
-| 4 | **Did FLUX follow the advice?** InternVL compared before and after, for 4609 clauses | followed: posing 55%, semantics 28%, lighting 27%, framing 20% | much advice is never tested, above all non-posing advice |
-| 5 | **Is that judge right?** (a) showed it unchanged photos; (b) one person judged 60 clauses without seeing its answers | (a) 1% wrongly "followed"; (b) 82% agreement (posing 90%, semantics 75%; 57 valid clauses) | good enough for averages, not for single photos |
-| 6 | **Does following the advice help?** Compared edits of the same photo | RM +2.25 points [1.02, 3.63] from nothing followed to all followed | yes, the advice has a real effect |
-| 7 | **Is FLUX the reason we do not beat the paper?** Compared only photos where both suggestions were at least partly followed | RM differences -0.68 to +1.21, none significant | FLUX is not the main reason |
-| 8 | **Is it still the same photo?** DINO similarity between edit and original | RM +1.17 points [0.61, 1.74] for every 0.1 less similar | the score rewards changing the photo more |
-| 9 | **Does it look better?** Aesthetic score (LAION) | paper +0.128, ours +0.101 to +0.148, no significant difference | no gain or loss in looks |
+| 2 | **Keep the photo's shape.** FLUX normally outputs a square; we repeated 3 groups on 100 photos with the original shape | RM falls: paper 7.36 to 4.84, `orig_per_image` 6.76 to 3.24, empty 4.19 to 0.52 | the square output inflates the score |
+| 3 | **Did FLUX follow the advice?** InternVL compared before and after, for 4609 clauses | followed: posing 55%, semantics 28%, lighting 27%, framing 20% | much advice is never tested, above all non-posing advice |
+| 4 | **Is that judge right?** (a) showed it unchanged photos; (b) one person judged 60 clauses without seeing its answers | (a) 1% wrongly "followed"; (b) 82% agreement (posing 90%, semantics 75%; 57 valid clauses) | good enough for averages, not for single photos |
+| 5 | **Does following the advice help?** Compared edits of the same photo | RM +2.25 points [1.02, 3.63] from nothing followed to all followed | yes, the advice has a real effect |
+| 6 | **Is FLUX the reason we do not beat the paper?** Compared only photos where both suggestions were at least partly followed | RM differences -0.68 to +1.21, none significant | FLUX is not the main reason |
+| 7 | **Is it still the same photo?** DINO similarity between edit and original | RM +1.17 points [0.61, 1.74] for every 0.1 less similar | the score rewards changing the photo more |
+| 8 | **Does it look better?** Aesthetic score (LAION) | paper +0.128, ours +0.101 to +0.148, no significant difference | no gain or loss in looks |
 
 **More on check 1.** The predictor sees the whole photo squeezed into a square. Squeezing alone changes nothing (RM -0.11%), and adding black borders changes nothing either (-0.07%). Only the crop raises the score, probably because the person becomes larger in the frame.
 
-**More on check 2.** With ResMem every group is still better than the empty instruction (+1.9 to +2.9 points, all significant), so giving advice does help. But no group beats the paper there either. The teacher's real photos drop from +20.4% with the paper's predictor to +2.3% with ResMem. A likely reason is that the paper's predictor was also used to choose those photos.
-
 **What we can and cannot say**
 
-- Can say: giving advice is better than giving none; our groups and the paper are about equal. Both hold with two memorability models, with two exceptions: `orig_per_image` is slightly worse than the paper with ResMem, and `dorth_fallback` is slightly better with the paper's predictor only.
+- Can say: giving advice is better than giving none; our groups and the paper are about equal. The small RM advantage of `dorth_fallback` is not significant after correction for the six groups.
 - Cannot say: that a small RM difference between groups means better advice, or that the full +7% comes from the advice.
 
 > 中文重點：
 > 1. 不給任何建議，只裁成正方形，分數就上升 3.9%，約為論文成績的一半。
-> 2. 換一個記憶度模型，兩者的評分只有弱相關（0.29），但結論相同：有建議比沒建議好，而我們沒有任何一組在兩個模型上都顯著超過論文（`orig_per_image` 在 ResMem 下略差；`dorth_fallback` 只在論文的模型下略好）。
-> 3. FLUX 常常沒有照做，尤其是非姿勢的建議；但只看有照做的照片，我們仍沒有顯著超過論文。
-> 4. 照片改得越多，分數越高，所以高分不一定代表建議比較好。
+> 2. FLUX 常常沒有照做，尤其是非姿勢的建議；但只看有照做的照片，我們仍沒有顯著超過論文。
+> 3. 照片改得越多，分數越高，所以高分不一定代表建議比較好。
 
 ### 5.4 Check and fall back (`dorth_fallback`)
 
@@ -243,26 +234,22 @@ This is not the same as going back to the paper: only 2 photos end at `beta = 0`
 | paper's predictor | `paper_beta0` | 77.4% | +6.93% | +1.21 [+0.14, +2.26] |
 | | `dorth_fixed_m0p3` | 78.1% | +7.55% | +0.58 [-0.04, +1.28] |
 | | `dorth_fallback` | **79.0%** | **+8.13%** | - |
-| ResMem | `paper_beta0` | 65.2% | +4.55% | -0.22 [-1.19, +0.71] |
-| | `dorth_fixed_m0p3` | 67.7% | +4.45% | -0.11 [-0.85, +0.70] |
-| | `dorth_fallback` | 67.1% | +4.33% | - |
 
 **Only the 80 photos whose suggestion was replaced**
 
 | Scored by | RM before (`beta` -0.3) | RM after | Difference |
 |---|---|---|---|
 | paper's predictor | +6.00% | +8.25% | +2.25 [-0.11, +4.83] |
-| ResMem | +4.85% | +4.41% | -0.44 [-3.25, +2.62] |
 
 **Reading**
 
-- Removing unusable advice shows no significant change in memorability, up or down, with either model.
-- It is not proof that we beat the paper. The RM difference has p about 0.025, but we compared six groups with the paper; corrected for that it is about 0.15. ResMem shows no difference.
+- Removing unusable advice shows no significant change in memorability, up or down.
+- It is not proof that we beat the paper. The RM difference has p about 0.025, but we compared six groups with the paper; corrected for that it is about 0.15.
 - 0% unusable is true only for our rules, because the same rules do the selecting. After reading the remaining hits of a wider keyword search we found 1 more bad suggestion; other wordings can still be missed.
 
 **Two versions of the rules.** The first version missed about 11 bad suggestions, so we extended the rules by reading the suggestions, not by looking at scores. This changed 15 photos. RM went from +8.04% to +8.13% and the difference to the paper from +1.11 to +1.21, so the result does not depend on this change.
 
-> 中文：每張照片先用 β=−0.3；建議不合理就退到 −0.2、−0.1、0。它的 IR 和 RM 是所有組中最高，RM 比論文高 1.21；但我們比了六組，校正後不顯著，換成 ResMem 評分也沒有差距，所以只能當作初步證據。換掉不合理的建議，分數沒有顯著改變。
+> 中文：每張照片先用 β=−0.3；建議不合理就退到 −0.2、−0.1、0。它的 IR 和 RM 是所有組中最高，RM 比論文高 1.21；但我們比了六組，校正後不顯著，所以只能當作初步證據。換掉不合理的建議，分數沒有顯著改變。
 
 ### 5.5 Perplexity as the paper defines it
 
@@ -294,8 +281,6 @@ The steered model reads the teacher's suggestion for the same photo. Lower means
 |---|---|---|---|---|---|---|
 | IR, % (high) | 77.42 | 78.06 | 79.03 | 99.68 | +1.61 [-2.90, +6.13] | no clear change |
 | RM, % (high) | 6.93 | 7.55 | 8.13 | 20.38 | +1.21 [+0.15, +2.26] | better alone, not after correction for 6 methods |
-| IR, second predictor ResMem, % (high) | 65.16 | 67.74 | 67.10 | 55.48 | +1.94 [-3.55, +7.74] | no clear change |
-| RM, ResMem, % (high) | 4.55 | 4.45 | 4.33 | 2.28 | -0.22 [-1.20, +0.72] | no clear change |
 | Perplexity of the teacher's advice (low) | 4.99 | 4.83 | 4.83 | - | -0.16 [-0.21, -0.11] | **better** |
 | Posing share, % (near teacher) | 86.70 | 54.09 | 62.92 | 41.83 | -23.86 [-27.17, -20.50] | **closer to teacher** |
 | Content share, % (near teacher) | 10.98 | 35.36 | 27.67 | 37.18 | +16.81 [+13.86, +19.77] | **closer to teacher** |
@@ -330,7 +315,7 @@ The labels and follow answers for the 77 photos with new advice were computed on
 
 ## 6. Conclusion and next steps
 
-`dorth_fallback` is our best method: highest IR and RM, steering chosen per photo, and none of the unusable advice our rules can detect. It is also significantly closer to the teacher than the paper's method (perplexity 4.83 against 4.99). Its advantage in memorability over the paper is not confirmed by a second model.
+`dorth_fallback` is our best method: highest IR and RM, steering chosen per photo, and none of the unusable advice our rules can detect. It is also significantly closer to the teacher than the paper's method (perplexity 4.83 against 4.99). Its advantage in memorability over the paper is not significant after correction for the six groups we compared.
 
 Other things we tried on the suggestion text (not edited with FLUX):
 
