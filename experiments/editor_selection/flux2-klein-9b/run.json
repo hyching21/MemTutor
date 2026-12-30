@@ -1,0 +1,20 @@
+{
+  "model": "flux2-klein-9b",
+  "repo": "black-forest-labs/FLUX.2-klein-9B",
+  "revision": "1498bcb8aaebb230bae82c34b02ecc4087beebac",
+  "precision": "bf16",
+  "pipeline": "Flux2KleinPipeline",
+  "params": {
+    "num_inference_steps": 4,
+    "guidance_scale": 1.0
+  },
+  "size": "pipeline default",
+  "seed": 0,
+  "prompt_rewriting": false,
+  "offload": "model_cpu_offload",
+  "versions": {
+    "torch": "2.14.1+cu126",
+    "diffusers": "0.43.0",
+    "transformers": "5.27.1"
+  }
+}
